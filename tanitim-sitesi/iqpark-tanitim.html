@@ -1,0 +1,362 @@
+<title>IQPark</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+/* Tek sütun, buz beyazı akan zemin; her bölüm bir simge + kısa metin, ekranlar cam çerçevede */
+:root{
+  --ice:#f3f8fb; --ice-2:#e6f1f7; --frost:#ffffffcc;
+  --ink:#10283a; --ink-2:#4a6475; --line:#d6e5ee;
+  --glacier:#0d6b8c; --glacier-soft:#d9eef6; --amber:#c27a12;
+  --display:"Unbounded", "Golos Text", system-ui, sans-serif;
+  --body:"Golos Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ice);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;overflow-x:hidden}
+/* akan buz zemini */
+.flow{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;background:linear-gradient(180deg,#f7fbfd 0%,var(--ice) 60%,#eef6fa 100%)}
+.flow i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;animation:drift 26s ease-in-out infinite alternate}
+.flow i:nth-child(1){width:46vw;height:46vw;left:-10vw;top:-8vw;background:#dbeef8}
+.flow i:nth-child(2){width:38vw;height:38vw;right:-8vw;top:20vh;background:#e4f4f1;animation-duration:32s}
+.flow i:nth-child(3){width:50vw;height:50vw;left:25vw;bottom:-25vw;background:#e3ecfa;animation-duration:38s}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(6vw,4vh) scale(1.08)}100%{transform:translate(-4vw,8vh) scale(.95)}}
+@media (prefers-reduced-motion:reduce){.flow i{animation:none}html{scroll-behavior:auto}}
+.wrap{position:relative;z-index:1}
+.in{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--frost)}
+
+/* menü */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--frost);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--display);font-weight:600;font-size:19px;color:var(--ink);text-decoration:none}
+.logo svg{width:30px;height:30px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:15px;padding:8px 12px;border-radius:8px}
+nav a:hover,nav a:focus-visible{background:var(--glacier-soft);color:var(--glacier);outline:none}
+@media (max-width:760px){nav a:not(.cta){display:none}}
+.cta{background:var(--glacier);color:#fff!important}
+.cta:hover{background:#0a5873!important;color:#fff!important}
+
+/* giriş */
+.hero .in{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:72px 56px}
+@media (max-width:900px){.hero .in{grid-template-columns:1fr;padding-block:40px}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--glacier);font-weight:600}
+h1{font-family:var(--display);font-weight:600;font-size:clamp(32px,4.6vw,52px);line-height:1.12;margin:14px 0 18px;text-wrap:balance;letter-spacing:-.01em}
+.lead{font-size:19px;color:var(--ink-2);max-width:56ch;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.p{background:var(--glacier);color:#fff}
+.btn.s{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.btn:focus-visible{outline:3px solid #7cc3dc;outline-offset:2px}
+.hero-pills{display:flex;gap:18px;flex-wrap:wrap;margin-top:30px;color:var(--ink-2);font-size:14px}
+.hero-pills span{display:flex;align-items:center;gap:7px}
+.hero-pills svg{width:18px;height:18px;color:var(--glacier)}
+
+/* ekran çerçevesi */
+.shot{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -24px #0d4a6640;overflow:hidden}
+.shot .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:1px solid var(--line);background:#f8fbfd}
+.shot .bar b{width:9px;height:9px;border-radius:50%;background:#d3e2ea}
+.shot img{display:block;width:100%;height:auto}
+
+section{padding-block:72px}
+h2{font-family:var(--display);font-weight:600;font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+.sub{color:var(--ink-2);max-width:62ch;margin:0 0 40px}
+
+/* değerler */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:#ffffffb3;border:1px solid var(--line);border-radius:16px;padding:26px;min-width:0}
+.ic{width:52px;height:52px;border-radius:14px;background:var(--glacier-soft);color:var(--glacier);display:grid;place-items:center;margin-bottom:16px}
+.ic svg{width:28px;height:28px}
+.card h3{font-size:18px;margin:0 0 8px;font-weight:600}
+.card p{margin:0;color:var(--ink-2);font-size:15.5px}
+
+/* ekranlar */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.tabs button{font:inherit;font-size:15px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink-2);padding:9px 16px;border-radius:999px;cursor:pointer;display:flex;align-items:center;gap:8px}
+.tabs button svg{width:17px;height:17px}
+.tabs button[aria-selected="true"]{background:var(--glacier);color:#fff;border-color:var(--glacier)}
+.tabs button:focus-visible{outline:3px solid #7cc3dc;outline-offset:2px}
+.view{display:grid;grid-template-columns:1fr 2fr;gap:32px;align-items:start}
+@media (max-width:860px){.view{grid-template-columns:1fr}}
+.view h3{font-size:22px;margin:4px 0 10px}
+.view p{color:var(--ink-2);margin:0 0 14px}
+.view ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.view li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px}
+.view li svg{flex:none;width:20px;height:20px;color:var(--glacier);margin-top:2px}
+.note{font-size:13px;color:var(--ink-2);margin-top:12px}
+
+/* kimin için */
+.who{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media (max-width:900px){.who{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.who{grid-template-columns:1fr}}
+.who div{background:#ffffffb3;border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.who svg{width:34px;height:34px;color:var(--glacier);margin-bottom:12px}
+.who h3{font-size:16.5px;margin:0 0 6px}
+.who p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+/* bağlantılar */
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.links span{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 14px;font-size:14.5px;font-weight:500}
+.links svg{width:17px;height:17px;color:var(--glacier)}
+
+/* başlarken: gerçek sıra */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:22px;border-radius:16px;background:#fff;border:1px solid var(--line)}
+.step .n{font-family:var(--display);font-size:13px;color:var(--glacier);font-weight:600;letter-spacing:.06em}
+.step h3{font-size:16.5px;margin:8px 0 6px}
+.step p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+/* iletişim */
+.contact{background:linear-gradient(135deg,#0d6b8c,#0b4f6b);color:#eaf6fb;border-radius:22px;padding:44px;display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center}
+@media (max-width:760px){.contact{grid-template-columns:1fr;padding:28px}}
+.contact h2{color:#fff}
+.contact p{color:#cfe8f2;margin:0}
+.contact .box{background:#ffffff14;border:1px solid #ffffff30;border-radius:14px;padding:20px;display:grid;gap:12px}
+.contact .row{display:flex;gap:10px;align-items:center;font-size:15.5px}
+.contact .row svg{width:20px;height:20px;flex:none}
+.ph{background:#ffffff22;border-radius:6px;padding:2px 8px}
+footer{padding-block:32px 40px;color:var(--ink-2);font-size:14px}
+footer .in{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+.hub svg{width:100%;height:auto;max-width:520px;display:block;margin:0 auto}
+.hub .node{animation:bob 6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+.hub .dash{animation:flowdash 3s linear infinite}
+@keyframes flowdash{to{stroke-dashoffset:-24}}
+@media (prefers-reduced-motion:reduce){.hub .node,.hub .dash{animation:none}}
+.ic{width:64px;height:64px;border-radius:18px}
+.ic svg{width:34px;height:34px}
+.grid .card:nth-child(2) .ic,.grid .card:nth-child(5) .ic{background:#dcf1ec;color:#2f8f83}
+.grid .card:nth-child(3) .ic{background:#f7ead6;color:#a8660c}
+.grid .card:nth-child(4) .ic{background:#e2e8f6;color:#4f6fb8}
+.flowline{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;position:relative}
+.flowline::before{content:"";position:absolute;left:10%;right:10%;top:40px;border-top:2px dashed #9cc8da}
+@media (max-width:860px){.flowline{grid-template-columns:1fr 1fr}.flowline::before{display:none}}
+@media (max-width:480px){.flowline{grid-template-columns:1fr}}
+.fstep{position:relative;text-align:center;min-width:0}
+.fic{width:80px;height:80px;margin:0 auto 14px;border-radius:50%;background:#fff;border:1.5px solid var(--line);display:grid;place-items:center;color:var(--glacier);box-shadow:0 10px 30px -14px #0d4a6640}
+.fic svg{width:36px;height:36px}
+.fstep h3{font-size:17px;margin:0 0 6px}
+.fstep p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.who svg{width:44px;height:44px}
+.links span{padding:11px 16px}
+.links svg{width:20px;height:20px}
+
+.site-box{background:#ffffffc7;border:1px solid var(--line);border-radius:24px;padding:40px;display:grid;gap:32px}
+@media (max-width:600px){.site-box{padding:22px}}
+.site-head{display:flex;gap:22px;align-items:flex-start}
+@media (max-width:600px){.site-head{flex-direction:column}}
+.site-badge{flex:none;width:84px;height:84px;border-radius:24px;background:#c27a12;color:#fff;display:grid;place-items:center;box-shadow:0 14px 34px -14px #c27a1299}
+.site-badge svg{width:84px;height:84px}
+#iqsite .eyebrow{color:#a8660c}
+.scale{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media (max-width:600px){.scale{grid-template-columns:1fr}}
+.scale div{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center;background:#fbf4ea;border-radius:14px;padding:16px 18px;min-width:0}
+.scale svg{grid-row:span 2;width:30px;height:30px;color:#a8660c}
+.scale b{font-family:var(--display);font-weight:600;font-size:18px}
+.scale span{font-size:14px;color:var(--ink-2)}
+.sfeats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 26px}
+@media (max-width:860px){.sfeats{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.sfeats{grid-template-columns:1fr}}
+.sf{display:flex;gap:14px;align-items:flex-start;min-width:0}
+.sic{flex:none;width:52px;height:52px;border-radius:50%;border:1.5px solid #ecd6b5;background:#fff;color:#a8660c;display:grid;place-items:center}
+.sic svg{width:26px;height:26px}
+.sf h3{font-size:16.5px;margin:2px 0 4px}
+.sf p{margin:0;font-size:14.5px;color:var(--ink-2)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:14px;border-top:1px solid var(--line);padding-top:26px}
+@media (max-width:700px){.vs{grid-template-columns:1fr}}
+.vs>div{display:flex;gap:14px;align-items:flex-start}
+.vs svg{flex:none;width:34px;height:34px;color:var(--glacier)}
+.vs>div:last-child svg{color:#a8660c}
+.vs b{display:block;font-size:16.5px}
+.vs span{font-size:14.5px;color:var(--ink-2)}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6"/><path d="M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3l9.4-9.4"/><path d="M14.7 6.3 17 4l3 3-2.3 2.3"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3Z"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8 7.5l3 8M16 7.5l-3 8M8.5 6h7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.7 2.7L16 10"/></symbol>
+    <symbol id="i-factory" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V5h3l1 16Z"/><path d="M7 18h2M12 18h2"/></symbol>
+    <symbol id="i-chip" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+    <symbol id="i-build" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V5l8-2v18M12 8l8 3v10"/><path d="M7 8h2M7 12h2M7 16h2M15 14h2M15 18h2M2 21h20"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+    <symbol id="i-sign" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16"/><path d="m6 16 9.5-9.5a2.1 2.1 0 0 1 3 3L9 19H6Z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></symbol>
+    <symbol id="i-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h9M8.5 3v2M6 5c.6 3 2.6 5.6 5 7M11 5c-.7 3.6-3 6.6-6 8"/><path d="m13 21 4-9 4 9M14.5 18h5"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m10 8.5 5 3.5-5 3.5Z"/></symbol>
+    <symbol id="i-shop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 10 5 4h14l2 6c0 1.4-1.1 2.5-2.5 2.5S16 11.4 16 10c0 1.4-1.1 2.5-2.5 2.5S11 11.4 11 10c0 1.4-1.1 2.5-2.5 2.5S6 11.4 6 10c0 1.4-1.1 2.5-2.5 2.5"/><path d="M10 20v-5h4v5"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="i-meter" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z"/><path d="M12 8v4l2.5 1.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-4 6-6 9-7"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V4M4 20h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  </defs>
+</svg>
+
+<div class="flow" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="wrap">
+
+<header>
+  <div class="in">
+    <a class="logo" href="#ust" aria-label="IQPark ana sayfa">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0d6b8c"/><line x1="24" y1="24" x2="24.0" y2="10.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="10.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="35.7" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="17.2" r="3.6" fill="#9fe0f2"/><line x1="24" y1="24" x2="35.7" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="24.0" y2="37.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="37.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="17.2" r="3.6" fill="#fff"/><circle cx="24" cy="24" r="6.5" fill="#fff"/></svg>
+      <span><span style="color:#0d6b8c">IQ</span>Park</span>
+    </a>
+    <nav aria-label="Ana menü">
+      <a href="#ne-yapar">Ne yapar</a>
+      <a href="#nasil">Nasıl çalışır</a>
+      <a href="#kimin-icin">Kimin için</a>
+      <a href="#iqsite">IQSite</a>
+      <a href="#baslarken">Başlarken</a>
+      <a class="cta" href="#iletisim">Demo iste</a>
+    </nav>
+  </div>
+</header>
+
+<main id="ust">
+<div class="hero">
+  <div class="in">
+    <div>
+      <span class="eyebrow"><svg width="16" height="16"><use href="#i-factory"/></svg>Sanayi bölgesi işletmecileri için</span>
+      <h1>Bölgenizin bütün işi tek ekranda</h1>
+      <p class="lead">IQPark; kira ve aidat, parsel ve harita, saha ekipleri, firmalar ve ihracat gibi bugün Excel, 1C ve kâğıt arasında dağılan işleri tek bir yönetim platformunda toplar.</p>
+      <div class="btns">
+        <a class="btn p" href="#iletisim"><svg width="18" height="18"><use href="#i-play"/></svg>Demo iste</a>
+        <a class="btn s" href="#nasil">Nasıl çalışır</a>
+      </div>
+      <div class="hero-pills">
+        <span><svg><use href="#i-lang"/></svg>Özbekçe, Rusça, İngilizce, Türkçe</span>
+        <span><svg><use href="#i-sign"/></svg>E-IMZO ile imza</span>
+        <span><svg><use href="#i-link"/></svg>1C ve e-faktura bağlantısı</span>
+      </div>
+    </div>
+    <figure class="hub" style="margin:0"><svg viewBox="0 0 520 520" role="img" aria-label="IQPark merkezde; gelir, harita, saha, yatırımcı, ihracat ve ERP çevresinde tek sistemde bağlı">
+<circle cx="260" cy="250" r="175" fill="none" stroke="#d6e5ee" stroke-width="1.5"/>
+<circle cx="260" cy="250" r="105" fill="none" stroke="#e3eef4" stroke-width="1.5"/>
+<line x1="260" y1="250" x2="260" y2="75" stroke="#9cc8da" stroke-width="2" stroke-dasharray="5 7" class="dash"/><line x1="260" y1="250" x2="412" y2="162" stroke="#9cc8da" stroke-width="2" stroke-dasharray="5 7" class="dash"/><line x1="260" y1="250" x2="412" y2="338" stroke="#9cc8da" stroke-width="2" stroke-dasharray="5 7" class="dash"/><line x1="260" y1="250" x2="260" y2="425" stroke="#9cc8da" stroke-width="2" stroke-dasharray="5 7" class="dash"/><line x1="260" y1="250" x2="108" y2="338" stroke="#9cc8da" stroke-width="2" stroke-dasharray="5 7" class="dash"/><line x1="260" y1="250" x2="108" y2="162" stroke="#9cc8da" stroke-width="2" stroke-dasharray="5 7" class="dash"/>
+<circle cx="260" cy="250" r="62" fill="#0d6b8c"/><circle cx="260" cy="250" r="74" fill="none" stroke="#0d6b8c" stroke-opacity=".18" stroke-width="10"/>
+<svg x="222" y="212" width="76" height="76" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0d6b8c"/><line x1="24" y1="24" x2="24.0" y2="10.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="10.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="35.7" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="17.2" r="3.6" fill="#9fe0f2"/><line x1="24" y1="24" x2="35.7" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="24.0" y2="37.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="37.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="17.2" r="3.6" fill="#fff"/><circle cx="24" cy="24" r="6.5" fill="#fff"/></svg>
+<g class="node" style="animation-delay:0.0s"><circle cx="260" cy="75" r="44" fill="#fff" stroke="#d6e5ee" stroke-width="1.5"/><circle cx="260" cy="75" r="30" fill="#0d6b8c" opacity=".12"/><use href="#i-coin" x="243" y="58" width="34" height="34" style="color:#0d6b8c"/><text x="260" y="141" text-anchor="middle" font-size="15" font-weight="600" fill="#10283a" font-family="Golos Text, system-ui, sans-serif">Gelir</text></g><g class="node" style="animation-delay:0.6s"><circle cx="412" cy="162" r="44" fill="#fff" stroke="#d6e5ee" stroke-width="1.5"/><circle cx="412" cy="162" r="30" fill="#2f8f83" opacity=".12"/><use href="#i-map" x="395" y="146" width="34" height="34" style="color:#2f8f83"/><text x="412" y="228" text-anchor="middle" font-size="15" font-weight="600" fill="#10283a" font-family="Golos Text, system-ui, sans-serif">Harita</text></g><g class="node" style="animation-delay:1.2s"><circle cx="412" cy="338" r="44" fill="#fff" stroke="#d6e5ee" stroke-width="1.5"/><circle cx="412" cy="338" r="30" fill="#c27a12" opacity=".12"/><use href="#i-wrench" x="395" y="320" width="34" height="34" style="color:#c27a12"/><text x="412" y="404" text-anchor="middle" font-size="15" font-weight="600" fill="#10283a" font-family="Golos Text, system-ui, sans-serif">Saha</text></g><g class="node" style="animation-delay:1.7999999999999998s"><circle cx="260" cy="425" r="44" fill="#fff" stroke="#d6e5ee" stroke-width="1.5"/><circle cx="260" cy="425" r="30" fill="#4f6fb8" opacity=".12"/><use href="#i-user" x="243" y="408" width="34" height="34" style="color:#4f6fb8"/><text x="260" y="491" text-anchor="middle" font-size="15" font-weight="600" fill="#10283a" font-family="Golos Text, system-ui, sans-serif">Yatırımcı</text></g><g class="node" style="animation-delay:2.4s"><circle cx="108" cy="338" r="44" fill="#fff" stroke="#d6e5ee" stroke-width="1.5"/><circle cx="108" cy="338" r="30" fill="#0d6b8c" opacity=".12"/><use href="#i-globe" x="91" y="320" width="34" height="34" style="color:#0d6b8c"/><text x="108" y="404" text-anchor="middle" font-size="15" font-weight="600" fill="#10283a" font-family="Golos Text, system-ui, sans-serif">İhracat</text></g><g class="node" style="animation-delay:3.0s"><circle cx="108" cy="162" r="44" fill="#fff" stroke="#d6e5ee" stroke-width="1.5"/><circle cx="108" cy="162" r="30" fill="#2f8f83" opacity=".12"/><use href="#i-doc" x="91" y="146" width="34" height="34" style="color:#2f8f83"/><text x="108" y="228" text-anchor="middle" font-size="15" font-weight="600" fill="#10283a" font-family="Golos Text, system-ui, sans-serif">ERP</text></g>
+</svg></figure>
+  </div>
+</div>
+
+<section id="ne-yapar">
+  <div class="in">
+    <h2>Ne yapar</h2>
+    <p class="sub">Bölge yönetiminin altı işi aynı veritabanında. Bir firmanın kirası, sayacı, personeli ve ihracatı aynı kartta görünür.</p>
+    <div class="grid">
+      <div class="card"><div class="ic"><svg><use href="#i-coin"/></svg></div><h3>Gelir ve tahsilat</h3><p>Kira, aidat, sayaç ve hizmet faturaları tek yerde. Geciken tahsilat, biten sözleşme ve boş alan kendiliğinden öne çıkar.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-map"/></svg></div><h3>Parsel ve harita</h3><p>Parseller, binalar ve altı şebeke (gaz, su, elektrik, kanalizasyon, yağmur suyu, fiber) tek haritada. Bir hatta tıklayınca etkilenecek firmalar çıkar.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-wrench"/></svg></div><h3>Saha ve bakım</h3><p>Arıza her kanaldan tek kuyruğa düşer, doğru ekibe iş emri olarak gider. İş fotoğrafla kapanır; periyodik bakım kendiliğinden açılır.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-user"/></svg></div><h3>Yatırımcıdan üretime</h3><p>Başvuru, parsel önerisi, sözleşme, inşaat ve üretime geçiş tek hatta izlenir. Yatırımcı dosyasının nerede beklediğini kendi ekranında görür.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-globe"/></svg></div><h3>İhracat ve kümelenme</h3><p>Firmaların ihracatı hedefe karşı izlenir. Aynı bölgedeki tedarikçi ve alıcı eşleştirilir; zincirdeki boş halka bir sonraki yatırımcınızı gösterir.</p></div>
+      <div class="card"><div class="ic"><svg><use href="#i-doc"/></svg></div><h3>ERP ve belgeler</h3><p>Muhasebe, bütçe, nakit akışı, İK ve özlük dosyaları, satınalma ve teminat mektupları bölge verisiyle aynı sistemde.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="nasil">
+  <div class="in">
+    <h2>Nasıl çalışır</h2>
+    <p class="sub">Bir arızanın bildirimden kapanışa yolu. Aynı düzen kira, başvuru ve satınalma işlerinde de geçerli.</p>
+    <div class="flowline"><div class="fstep"><div class="fic"><svg><use href="#i-phone"/></svg></div><h3>Bildirim</h3><p>Firma arızayı portaldan, Telegram'dan ya da telefonla bildirir.</p></div><div class="fstep"><div class="fic"><svg><use href="#i-chip"/></svg></div><h3>Tek kuyruk</h3><p>Her kanal tek listeye düşer; öncelik ve tür kendiliğinden belirlenir.</p></div><div class="fstep"><div class="fic"><svg><use href="#i-wrench"/></svg></div><h3>İş emri</h3><p>Doğru ekip, araç ve cihazla tek tıkla atanır.</p></div><div class="fstep"><div class="fic"><svg><use href="#i-pin"/></svg></div><h3>Sahada</h3><p>Ekip yola çıkar; konum, saat ve kişi her adımda kaydolur.</p></div><div class="fstep"><div class="fic"><svg><use href="#i-check"/></svg></div><h3>Kapanış</h3><p>İş fotoğrafla kapanır, firma Telegram'dan haber alır.</p></div></div>
+  </div>
+</section>
+
+<section id="kimin-icin">
+  <div class="in">
+    <h2>Kimin için</h2>
+    <p class="sub">Bölgeyi işleten, gelirini kira, aidat ve hizmet satışından elde eden kurumlar için.</p>
+    <div class="who">
+      <div><svg><use href="#i-factory"/></svg><h3>Sanayi bölgesi yönetim şirketleri</h3><p>Doluluğu artırmak, tahsilatı düzenli tutmak isteyen işletmeciler.</p></div>
+      <div><svg><use href="#i-chip"/></svg><h3>Teknopark idareleri</h3><p>Rezident firmaları, ortak alanları ve hizmetleri yöneten ekipler.</p></div>
+      <div><svg><use href="#i-build"/></svg><h3>Özel sanayi parkı geliştiricileri</h3><p>Sıfırdan kurulan, parsel satan ya da kiralayan yatırımcılar.</p></div>
+      <div><svg><use href="#i-flag"/></svg><h3>Devlete ait işletmeciler</h3><p>Kira ve tesis hizmetinden gelir elde eden bölge direksiyonları.</p></div>
+    </div>
+    <div class="links" aria-label="Bağlandığı sistemler">
+      <span><svg><use href="#i-sign"/></svg>E-IMZO</span>
+      <span><svg><use href="#i-doc"/></svg>Soliq e-faktura</span>
+      <span><svg><use href="#i-coin"/></svg>1C</span>
+      <span><svg><use href="#i-map"/></svg>E-auksion</span>
+      <span><svg><use href="#i-user"/></svg>InvestPark</span>
+      <span><svg><use href="#i-phone"/></svg>Telegram bildirimleri</span>
+    </div>
+  </div>
+</section>
+
+<section id="iqsite">
+  <div class="in">
+    <div class="site-box">
+      <div class="site-head">
+        <div class="site-badge"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#c27a12"/><line x1="24" y1="24" x2="24.0" y2="10.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="10.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="35.7" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="17.2" r="3.6" fill="#ffe0b0"/><line x1="24" y1="24" x2="35.7" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="24.0" y2="37.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="37.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="17.2" r="3.6" fill="#fff"/><circle cx="24" cy="24" r="6.5" fill="#fff"/></svg></div>
+        <div>
+          <span class="eyebrow">Küçük sanayi siteleri için</span>
+          <h2>IQSite</h2>
+          <p class="sub" style="margin-bottom:0">IQPark'ın sade ve hızlı kardeşi. Esnaf dükkanlarından oluşan küçük sanayi sitelerini işleten şirketler için yapıldı.</p>
+        </div>
+      </div>
+      <div class="scale">
+        <div><svg><use href="#i-map"/></svg><b>3 · 5 · 7 ha</b><span>site büyüklüğü</span></div>
+        <div><svg><use href="#i-shop"/></svg><b>100 m²'den</b><span>esnaf dükkanı</span></div>
+        <div><svg><use href="#i-user"/></svg><b>4 rol</b><span>müdür, tahsilat, teknik, güvenlik</span></div>
+      </div>
+      <div class="sfeats"><div class="sf"><div class="sic"><svg><use href="#i-grid"/></svg></div><div><h3>Site planı</h3><p>Blok ve dükkan planı tek bakışta: kirada, boş, ilanda, borçlu.</p></div></div><div class="sf"><div class="sic"><svg><use href="#i-coin"/></svg></div><div><h3>Toplu kira ve ortak gider</h3><p>Yüzlerce dükkanın aylık kirası tek tuşla çıkar; ortak gider paylaştırılır.</p></div></div><div class="sf"><div class="sic"><svg><use href="#i-meter"/></svg></div><div><h3>Sayaçlar</h3><p>Dükkan alt sayaçları aylık okunur, faturaya kendiliğinden geçer.</p></div></div><div class="sf"><div class="sic"><svg><use href="#i-wrench"/></svg></div><div><h3>Arıza ve bakım</h3><p>Arıza teknik görevliye düşer; yangın tüpü ve bakım takvimi kaçmaz.</p></div></div><div class="sf"><div class="sic"><svg><use href="#i-shield"/></svg></div><div><h3>Güvenlik ve gece turu</h3><p>Kapı kaydı ve QR noktalarıyla gece turu; olaylar kayıt altında.</p></div></div><div class="sf"><div class="sic"><svg><use href="#i-chart"/></svg></div><div><h3>Aylık site raporu</h3><p>Doluluk, tahsilat ve arıza özeti her ay kendiliğinden hazırlanır.</p></div></div></div>
+      <div class="vs">
+        <div><svg><use href="#i-factory"/></svg><div><b>IQPark</b><span>Büyük sanayi bölgeleri: parsel, yatırımcı, saha ekipleri, ihracat ve ERP.</span></div></div>
+        <div><svg><use href="#i-shop"/></svg><div><b>IQSite</b><span>Küçük sanayi siteleri: dükkan, kira, sayaç, arıza ve güvenlik. Tek menü, kısa kurulum.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="baslarken">
+  <div class="in">
+    <h2>Başlarken</h2>
+    <p class="sub">Kurulum, bölgenizin mevcut verisiyle başlar. Ekibiniz ilk günden kendi parsel ve firma listesini görür.</p>
+    <div class="steps">
+      <div class="step"><span class="n">ADIM 1</span><h3>Tanışma ve demo</h3><p>Bölgenizin en çok zaman alan işini konuşuruz, o ekranı demoda gösteririz.</p></div>
+      <div class="step"><span class="n">ADIM 2</span><h3>Veri aktarımı</h3><p>Parsel, firma, sözleşme ve sayaç listeleri Excel ve 1C'den aktarılır.</p></div>
+      <div class="step"><span class="n">ADIM 3</span><h3>Ekip eğitimi</h3><p>Her rol kendi ekranıyla eğitilir: muhasebe, saha, yatırım, yönetim.</p></div>
+      <div class="step"><span class="n">ADIM 4</span><h3>Canlı kullanım</h3><p>Firmalar portala, saha ekibi telefona geçer; ilk ay birlikte izleriz.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim">
+  <div class="in">
+    <div class="contact">
+      <div>
+        <h2>Bölgenizle bir demo yapalım</h2>
+        <p>Bir saatlik görüşmede bölgenizin kendi parsel ve firma sayılarıyla platformu gösteririz.</p>
+      </div>
+      <div class="box">
+        <div class="row"><svg><use href="#i-mail"/></svg><span class="ph">[e-posta]</span></div>
+        <div class="row"><svg><use href="#i-phone"/></svg><span class="ph">[telefon]</span></div>
+        <div class="row"><svg><use href="#i-pin"/></svg><span class="ph">[adres], Taşkent</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="in"><span>© 2026 IQPark</span><span>Sanayi bölgeleri için yönetim platformu</span></div>
+</footer>
+</div>
+
+

@@ -1,0 +1,750 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>IQPark Site</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* Düzen: solda kısa menü, sağda tek sütun iş alanı; dükkanlar blok blok kare karolar. Telefonda menü üstte yatay şerit. */
+:root {
+  --bg: #f3f4f1;
+  --panel: #ffffff;
+  --panel2: #eceee9;
+  --line: #d9dcd4;
+  --ink: #1d2420;
+  --muted: #5f6a63;
+  --accent: #1f6a55;
+  --accent-soft: #dcebe4;
+  --accent-ink: #ffffff;
+  --warn: #a96a06;
+  --warn-soft: #f6e8cc;
+  --bad: #b23a2b;
+  --bad-soft: #f6dcd7;
+  --info: #2f5f93;
+  --info-soft: #dde7f3;
+  --closed: #8b918c;
+  --f-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --r: 10px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #151a17; --panel: #1d2420; --panel2: #252d28; --line: #35403a; --ink: #e8ece8; --muted: #9ba79f;
+  --accent: #5cc29e; --accent-soft: #1f3a30; --accent-ink: #0d1a14; --warn: #e2a63b; --warn-soft: #3d2f15;
+  --bad: #ec7a69; --bad-soft: #43221d; --info: #7fb0e6; --info-soft: #1c2c3e; --closed: #6f7872; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #151a17; --panel: #1d2420; --panel2: #252d28; --line: #35403a; --ink: #e8ece8; --muted: #9ba79f;
+  --accent: #5cc29e; --accent-soft: #1f3a30; --accent-ink: #0d1a14; --warn: #e2a63b; --warn-soft: #3d2f15;
+  --bad: #ec7a69; --bad-soft: #43221d; --info: #7fb0e6; --info-soft: #1c2c3e; --closed: #6f7872; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--f-body); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; letter-spacing: -.01em; }
+h1 { font-size: 1.55rem; font-weight: 700; }
+h2 { font-size: 1.15rem; font-weight: 700; }
+h3 { font-size: .98rem; font-weight: 600; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mono { font-family: var(--f-mono); }
+.num { font-variant-numeric: tabular-nums; }
+.muted { color: var(--muted); }
+.small { font-size: .84rem; }
+.label { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600; }
+
+/* giriş */
+.login { min-height: 100%; padding-block: 32px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; align-items: center; gap: 24px; }
+.lg-in { width: 100%; max-width: 860px; display: grid; gap: 22px; }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand .mk { width: 34px; height: 34px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; font: 800 .95rem var(--f-display); }
+.brand b { font: 800 1.15rem var(--f-display); }
+.edtag { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-size: .78rem; font-weight: 600; background: var(--accent-soft); }
+.sitehead { display: grid; gap: 6px; }
+.sitehead .facts { display: flex; flex-wrap: wrap; gap: 6px 18px; color: var(--muted); font-size: .88rem; }
+.ulist { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 10px; }
+.ucard { display: grid; grid-template-columns: 42px 1fr; gap: 12px; align-items: center; text-align: left; padding: 14px; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); }
+.ucard:hover { border-color: var(--accent); }
+.av { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font: 700 .85rem var(--f-display); background: var(--accent-soft); color: var(--accent); }
+.ucard b { display: block; }
+.ucard .rl { color: var(--accent); font-size: .86rem; font-weight: 600; }
+.ucard .ds { color: var(--muted); font-size: .8rem; }
+.lgfoot { display: flex; justify-content: center; gap: 12px; color: var(--muted); font-size: .85rem; }
+.linkbtn { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; }
+
+/* uygulama kabuğu */
+.shell { display: grid; grid-template-columns: 232px 1fr; min-height: 100%; }
+.side { background: var(--panel); border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 14px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+.side .brand { padding: 0 6px; }
+.side .sname { padding: 0 6px; font-size: .8rem; color: var(--muted); line-height: 1.35; }
+.nav { display: grid; gap: 2px; }
+.nav button { display: flex; align-items: center; justify-content: space-between; gap: 8px; border: 0; background: none; padding: 8px 10px; border-radius: 8px; text-align: left; color: var(--ink); font-size: .92rem; }
+.nav button:hover { background: var(--panel2); }
+.nav button.on { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.cnt { min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--warn-soft); color: var(--warn); font: 600 .72rem var(--f-mono); display: inline-grid; place-items: center; }
+.cnt.bad { background: var(--bad-soft); color: var(--bad); }
+.side .me { margin-top: auto; border-top: 1px solid var(--line); padding: 12px 6px 0; display: grid; gap: 8px; font-size: .85rem; }
+.main { min-width: 0; padding-block: 22px 60px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.main-in { max-width: 1120px; margin: 0 auto; display: grid; gap: 18px; }
+.topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.mtop { display: none; }
+
+@media (max-width: 820px) {
+  .shell { grid-template-columns: 1fr; }
+  .side { display: none; }
+  .mtop { display: grid; gap: 8px; position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding-block: 10px 8px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+  body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--panel); }
+  .mtop .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .mnav { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+  .mnav button { flex: none; border: 1px solid var(--line); background: var(--panel); border-radius: 999px; padding: 5px 12px; font-size: .84rem; white-space: nowrap; }
+  .mnav button.on { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .main { padding-block: 16px 60px; }
+}
+
+/* parçalar */
+.btn { border: 1px solid var(--line); background: var(--panel); border-radius: 8px; padding: 7px 13px; font-size: .88rem; font-weight: 500; }
+.btn:hover { border-color: var(--accent); }
+.btn.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 600; }
+.btn.pri:hover { filter: brightness(1.07); }
+.btn.sm { padding: 4px 10px; font-size: .8rem; }
+.btn:disabled { opacity: .5; cursor: default; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: grid; gap: 12px; min-width: 0; align-content: start; }
+.grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: grid; gap: 2px; }
+.kpi .v { font: 700 1.45rem var(--f-display); font-variant-numeric: tabular-nums; }
+.kpi .s { font-size: .78rem; color: var(--muted); }
+.kpi.warn .v { color: var(--warn); } .kpi.bad .v { color: var(--bad); } .kpi.ok .v { color: var(--accent); }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+.tabs button { border: 0; background: none; padding: 8px 12px; border-bottom: 2px solid transparent; color: var(--muted); font-weight: 500; white-space: nowrap; }
+.tabs button.on { color: var(--accent); border-bottom-color: var(--accent); }
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); }
+table { border-collapse: collapse; width: 100%; font-size: .88rem; }
+th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--line); vertical-align: middle; white-space: nowrap; }
+th { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; background: var(--panel2); }
+td.r, th.r { text-align: right; }
+td { font-variant-numeric: tabular-nums; }
+tr:last-child td { border-bottom: 0; }
+tr.click { cursor: pointer; } tr.click:hover td { background: var(--panel2); }
+.pill { display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px; border-radius: 999px; font-size: .76rem; font-weight: 600; white-space: nowrap; background: var(--panel2); color: var(--muted); }
+.pill.ok { background: var(--accent-soft); color: var(--accent); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.info { background: var(--info-soft); color: var(--info); }
+.list { display: grid; }
+.li { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.li:last-child { border-bottom: 0; }
+.li .t { min-width: 0; flex: 1 1 220px; }
+.li .t b { display: block; font-weight: 600; }
+.empty { color: var(--muted); font-size: .88rem; padding: 6px 0; }
+.field { display: grid; gap: 4px; font-size: .84rem; }
+.field span { color: var(--muted); font-weight: 500; }
+input[type=text], input[type=number], select, textarea { border: 1px solid var(--line); border-radius: 8px; padding: 7px 10px; background: var(--panel); min-width: 0; width: 100%; }
+textarea { min-height: 70px; resize: vertical; }
+.form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; align-items: end; }
+.note { font-size: .8rem; color: var(--muted); border-left: 3px solid var(--line); padding-left: 10px; }
+.sample { font-size: .74rem; color: var(--muted); }
+
+/* site planı */
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .8rem; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 5px; }
+.blocks { display: grid; gap: 14px; }
+.blk { display: grid; grid-template-columns: 70px 1fr; gap: 10px; align-items: start; }
+.blk .bh { display: grid; gap: 2px; padding-top: 4px; }
+.blk .bh b { font: 800 1.25rem var(--f-display); }
+.tiles { display: grid; grid-template-columns: repeat(15, minmax(0, 1fr)); gap: 4px; }
+.tile { aspect-ratio: 1 / 1; max-width: 100%; border-radius: 5px; border: 1px solid transparent; font: 600 .68rem var(--f-mono); display: grid; place-items: center; padding: 0; }
+.tile.kirada { background: var(--accent-soft); color: var(--accent); border-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+.tile.borclu { background: var(--warn-soft); color: var(--warn); border-color: var(--warn); }
+.tile.borclu60 { background: var(--bad-soft); color: var(--bad); border-color: var(--bad); }
+.tile.bos { background: var(--panel); color: var(--muted); border: 1px dashed var(--muted); }
+.tile.ilanda { background: var(--info-soft); color: var(--info); border-color: var(--info); }
+.tile.kapali { background: repeating-linear-gradient(45deg, var(--panel2), var(--panel2) 4px, var(--line) 4px, var(--line) 6px); color: var(--muted); }
+.tile:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
+.common { display: flex; flex-wrap: wrap; gap: 6px; }
+.common span { font-size: .78rem; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; color: var(--muted); background: var(--panel2); }
+@media (max-width: 620px) { .tiles { grid-template-columns: repeat(10, minmax(0, 1fr)); } .blk { grid-template-columns: 1fr; } .blk .bh { grid-auto-flow: column; justify-content: start; gap: 10px; align-items: baseline; } }
+
+/* modal ve bildirim */
+.ov { position: fixed; inset: 0; background: color-mix(in srgb, var(--ink) 40%, transparent); display: grid; place-items: center; z-index: 30; padding: max(16px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(16px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+.modal { background: var(--panel); border-radius: 12px; width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; padding: 18px; display: grid; gap: 14px; border: 1px solid var(--line); }
+.modal .mh { display: flex; justify-content: space-between; align-items: start; gap: 10px; }
+.x { border: 0; background: none; font-size: 1.3rem; line-height: 1; color: var(--muted); padding: 2px 6px; }
+.kv { display: grid; grid-template-columns: 140px 1fr; gap: 6px 12px; font-size: .88rem; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; min-width: 0; }
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom, 0px)); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 8px; font-size: .88rem; z-index: 40; max-width: calc(100% - 32px); box-shadow: 0 6px 24px rgba(0,0,0,.18); }
+
+/* rapor */
+.doc { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 28px; display: grid; gap: 16px; max-width: 820px; }
+.doc .dh { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; border-bottom: 2px solid var(--ink); padding-bottom: 10px; }
+@media (prefers-reduced-motion: no-preference) { .toast { animation: tin .2s ease-out; } @keyframes tin { from { opacity: 0; transform: translate(-50%, 6px); } } }
+</style>
+
+<div id="app"></div>
+
+<script>
+'use strict';
+// ===== Yardımcılar =====
+function h(tag, attrs, ...kids) {
+  const el = document.createElement(tag);
+  if (attrs) for (const k in attrs) {
+    const v = attrs[k];
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'style') el.style.cssText = v;
+    else if (k === 'value') el.value = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  kids.flat(Infinity).forEach(c => { if (c == null || c === false) return; el.append(c.nodeType ? c : document.createTextNode(String(c))); });
+  return el;
+}
+const TODAY = '2026-10-28';
+const MONTHS = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const perName = p => MONTHS[+p.slice(5, 7) - 1] + ' ' + p.slice(0, 4);
+const nextPer = p => { let y = +p.slice(0, 4), m = +p.slice(5, 7) + 1; if (m > 12) { m = 1; y++; } return y + '-' + String(m).padStart(2, '0'); };
+const dt = s => new Date(s + 'T00:00:00Z');
+const iso = d => d.toISOString().slice(0, 10);
+const addDays = (s, n) => { const d = dt(s); d.setUTCDate(d.getUTCDate() + n); return iso(d); };
+const days = (a, b) => Math.round((dt(b) - dt(a)) / 864e5);
+const fd = s => s ? s.slice(8, 10) + '.' + s.slice(5, 7) + '.' + s.slice(0, 4) : '—';
+const som = n => Math.round(n).toLocaleString('ru-RU').replace(/ | /g, ' ') + ' so’m';
+const mln = n => (n / 1e6).toLocaleString('tr-TR', { maximumFractionDigits: 1, minimumFractionDigits: 1 }) + ' mln so’m';
+const pct = (a, b) => b ? Math.round(a * 100 / b) : 0;
+function rng(seed) { return function () { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const now = () => { const d = new Date(); return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); };
+
+// ===== Örnek veri =====
+const TRADES = [
+  ['Oto mekanik', 'Avto servis', 900, 0], ['Kaporta', 'Kuzov ta’mir', 1300, 1], ['Oto boya', 'Avto bo’yoq', 1600, 1], ['Oto elektrik', 'Avto elektrik', 700, 0],
+  ['Lastik', 'Shina markazi', 500, 0], ['Yedek parça', 'Ehtiyot qismlar', 300, 0], ['Demir doğrama', 'Temir eshik-darvoza', 1800, 1], ['Kaynak', 'Payvandlash', 2000, 1],
+  ['Torna', 'Tokarlik ustaxonasi', 2200, 0], ['Marangoz', 'Duradgorlik', 1400, 1], ['Mobilya', 'Mebel sexi', 1500, 1], ['Cam ve alüminyum', 'Oyna-alyumin', 900, 0],
+  ['Matbaa', 'Bosmaxona', 1100, 0], ['Gıda imalatı', 'Non va qandolat', 1700, 0], ['Klima ve soğutma', 'Konditsioner servis', 600, 0], ['Akü', 'Akkumulyator', 400, 1]];
+const FIRST = ['Akmal', 'Bahodir', 'Dilshod', 'Farrux', 'G‘ayrat', 'Jamshid', 'Kamol', 'Laziz', 'Mirzo', 'Nodir', 'Otabek', 'Rustam', 'Sanjar', 'Shuhrat', 'Temur', 'Ulug‘bek', 'Xurshid', 'Zafar', 'Anvar', 'Botir', 'Eldor', 'Ilhom', 'Murod', 'Oybek', 'Qodir', 'Sherzod', 'Toxir', 'Umid', 'Valijon', 'Yusuf', 'Aziz', 'Behruz', 'Doston', 'Islom', 'Javlon'];
+const LAST = ['Karimov', 'Tursunov', 'Rahimov', 'Aliyev', 'Yusupov', 'Qodirov', 'Saidov', 'Ergashev', 'Xolmatov', 'Nazarov', 'Usmonov', 'Sobirov', 'Mirzayev', 'Hamidov', 'Abdullayev', 'Rasulov', 'Jo‘rayev', 'Ismoilov'];
+const BLOCKS = [['A', 100], ['B', 100], ['C', 150], ['D', 150], ['E', 200], ['F', 200]];
+const FAULT_T = { elektrik: ['Elektrik', 24], su: ['Su', 24], kanal: ['Kanalizasyon', 48], yol: ['Yol ve aydınlatma', 72], kapi: ['Kapı ve çit', 72], diger: ['Diğer', 72] };
+const PERIODS0 = ['2026-08', '2026-09', '2026-10'];
+const CHANNELS = ['Click', 'Payme', 'Banka', 'Kasa'];
+const USERS = [
+  { id: 'mudur', name: 'Sardor Rahimov', role: 'Site müdürü', ds: 'Her şeyi görür ve onaylar', ini: 'SR' },
+  { id: 'tahsilat', name: 'Malika Yusupova', role: 'Kira ve tahsilat', ds: 'Tahakkuk, tahsilat, ilan ve başvurular', ini: 'MY' },
+  { id: 'teknik', name: 'Jasur Tursunov', role: 'Teknik görevli', ds: 'Arıza, sayaç okuma, bakım', ini: 'JT' },
+  { id: 'guvenlik', name: 'Bekzod Aliyev', role: 'Güvenlik', ds: 'Gece turu ve olay defteri', ini: 'BA' }];
+const MENU = [
+  ['bugun', 'Bugün'], ['plan', 'Site planı'], ['dukkan', 'Dükkanlar ve kiracılar'], ['kira', 'Kira ve tahsilat'], ['sayac', 'Sayaçlar'],
+  ['ariza', 'Arıza ve bakım'], ['guvenlik', 'Güvenlik'], ['ortak', 'Ortak alan ve atık'], ['duyuru', 'Duyurular'], ['rapor', 'Raporlar'],
+  ['ayar', 'Ayarlar']];
+const ACCESS = {
+  mudur: MENU.map(m => m[0]),
+  tahsilat: ['bugun', 'plan', 'dukkan', 'kira', 'sayac', 'duyuru', 'rapor'],
+  teknik: ['bugun', 'plan', 'ariza', 'sayac', 'ortak'],
+  guvenlik: ['guvenlik']};
+
+function newDB() {
+  const R = rng(20261028), pick = a => a[Math.floor(R() * a.length)], int = (a, b) => a + Math.floor(R() * (b - a + 1));
+  const db = {
+    settings: { kira: 22000, vade: 10, tarif: 900, h1: 1, h2: 30, ihtar: 60,
+      ortak: [['Güvenlik', 24000000], ['Temizlik', 9000000], ['Aydınlatma', 6000000], ['Çöp ve atık', 4500000], ['Ortak alan bakımı', 5500000]] },
+    shops: [], tenants: [], apps: [], inv: [], periods: PERIODS0.slice(), readings: {}, faults: [], tour: null, incidents: [], ext: [], clean: [], viol: [], waste: [], ann: [], docReq: [], report: {}, seq: 1 };
+  const id = () => db.seq++;
+  BLOCKS.forEach(([b, m2]) => { for (let i = 1; i <= 30; i++) db.shops.push({ id: b + '-' + String(i).padStart(2, '0'), blok: b, m2, status: 'bos', tenantId: null, risk: 0 }); });
+  // durumlar
+  const special = { 'A-07': 'kirada', 'B-14': 'ilanda', 'C-03': 'ilanda', 'D-22': 'ilanda', 'E-09': 'ilanda', 'F-17': 'ilanda', 'B-29': 'ilanda', 'C-30': 'kapali', 'E-01': 'kapali', 'F-30': 'kapali', 'D-05': 'kapali' };
+  db.shops.forEach(s => { s.status = special[s.id] || (R() < 0.94 ? 'kirada' : 'bos'); });
+  const used = new Set();
+  db.shops.filter(s => s.status === 'kirada').forEach(s => {
+    let nm; do { nm = pick(FIRST) + ' ' + pick(LAST); } while (used.has(nm)); used.add(nm);
+    const ti = s.id === 'A-07' ? 3 : int(0, TRADES.length - 1), tr = TRADES[ti];
+    if (s.id === 'A-07') nm = 'Akmal Karimov';
+    const start = s.id === 'A-07' ? '2024-03-01' : addDays('2023-11-01', int(0, 1040));
+    const dur = int(1, 3); let end = addDays(start, dur * 365);
+    if (end <= TODAY) end = addDays(TODAY, int(4, 340));
+    const t = { id: id(), shopId: s.id, owner: nm, name: nm.split(' ')[0] + ' ' + tr[1], trade: tr[0], ti, staff: int(1, 7), phone: '+998 9' + int(0, 9) + ' ' + int(100, 999) + ' ' + int(10, 99) + ' ' + int(10, 99),
+      stir: String(int(300000000, 309999999)), hours: pick(['08:00–18:00', '08:30–19:00', '09:00–18:00', '08:00–20:00']), start, end, rent: s.m2 * db.settings.kira, deposit: s.m2 * db.settings.kira * 2, kwh: Math.round(tr[2] * s.m2 / 150 * (0.7 + R() * 0.6)) };
+    s.tenantId = t.id; s.risk = tr[3]; db.tenants.push(t);
+  });
+  // A-07 sözleşmesi 70 gün sonra bitiyor
+  const ak = tenantOf(db, 'A-07'); ak.end = addDays(TODAY, 70); ak.phone = '+998 90 412 37 08';
+  // tahakkuklar
+  const rate = { '2026-08': .975, '2026-09': .93, '2026-10': .76 };
+  const late = new Set();
+  db.periods.forEach(p => {
+    const ten = db.tenants.filter(t => t.start.slice(0, 7) <= p);
+    const m2 = ten.reduce((a, t) => a + shop(db, t.shopId).m2, 0), ortak = db.settings.ortak.reduce((a, o) => a + o[1], 0);
+    ten.forEach(t => {
+      const s = shop(db, t.shopId), kwh = Math.round(t.kwh * (0.85 + R() * 0.3));
+      const iv = { id: id(), tenantId: t.id, shopId: s.id, period: p, kira: t.rent, ortak: Math.round(ortak * s.m2 / m2), kwh, elek: kwh * db.settings.tarif, paid: false, paidAt: null, channel: null };
+      iv.total = iv.kira + iv.ortak + iv.elek;
+      let pay = R() < rate[p];
+      if (late.has(t.id)) pay = R() < .25;
+      if (t.shopId === 'A-07') pay = p !== '2026-10';
+      if (!pay && p === '2026-08') late.add(t.id);
+      if (pay) { iv.paid = true; iv.paidAt = p + '-' + String(int(1, 14)).padStart(2, '0'); iv.channel = pick(CHANNELS); }
+      db.inv.push(iv);
+    });
+  });
+  // Ekim sayaç okuması (Kasım faturasına girer)
+  db.readings['2026-10'] = { date: '2026-10-27', vals: {}, main: 0 };
+  let sum = 0;
+  db.tenants.forEach(t => { const v = Math.round(t.kwh * (0.85 + R() * 0.3)); if (R() < .88 || t.shopId === 'A-07') { db.readings['2026-10'].vals[t.shopId] = v; } sum += v; });
+  db.readings['2026-10'].main = Math.round(sum * 1.064);
+  // başvurular
+  db.shops.filter(s => s.status === 'ilanda').forEach(s => {
+    const n = int(1, 4);
+    for (let i = 0; i < n; i++) {
+      const nm = pick(FIRST) + ' ' + pick(LAST), ti = int(0, TRADES.length - 1);
+      db.apps.push({ id: id(), shopId: s.id, owner: nm, name: nm.split(' ')[0] + ' ' + TRADES[ti][1], trade: TRADES[ti][0], ti, offer: db.settings.kira + int(-2, 6) * 1000, exp: int(1, 14), phone: '+998 9' + int(0, 9) + ' ' + int(100, 999) + ' ' + int(10, 99) + ' ' + int(10, 99), src: pick(['Yerinde', 'Telefon']), at: addDays(TODAY, -int(1, 20)), status: 'yeni' });
+    }
+  });
+  db.ilan = {}; db.shops.filter(s => s.status === 'ilanda').forEach(s => { db.ilan[s.id] = { since: addDays(TODAY, -int(6, 30)), until: addDays(TODAY, int(3, 25)), aranan: pick(['Oto elektrik', 'Klima ve soğutma', 'Lastik', 'Herhangi bir iş kolu', 'Cam ve alüminyum']) }; });
+  // arızalar
+  const ft = [['A-12', 'elektrik', 'Sigorta sürekli atıyor, dükkanda elektrik yok', 'yeni', 3], ['C-18', 'su', 'Dükkan önündeki vana damlatıyor', 'atandi', 20], ['E-25', 'kanal', 'Arka taraftaki rögar taşıyor', 'atandi', 55],
+    ['ortak', 'yol', 'B ile C blok arası iki direk lambası yanmıyor', 'atandi', 80], ['D-11', 'kapi', 'Kepenk kilidi kırık (ortak tesisat değil, kiracı ücretli)', 'yeni', 6], ['F-08', 'elektrik', 'Kaynak makinesi çalışınca voltaj düşüyor', 'kapandi', 0],
+    ['A-07', 'elektrik', 'Priz yandı', 'kapandi', 0], ['ortak', 'kapi', 'Ana kapı bariyeri açılmıyor', 'kapandi', 0], ['B-03', 'su', 'Su saati önü kırık', 'kapandi', 0]];
+  ft.forEach(([sid, ty, txt, st, hrs], i) => db.faults.push({ id: id(), shopId: sid, type: ty, text: txt, status: st, openedH: hrs, openedAt: st === 'kapandi' ? addDays(TODAY, -int(3, 20)) : TODAY, closeH: st === 'kapandi' ? int(2, 30) : null, by: sid === 'ortak' ? 'Teknik görevli' : pick(['Telefon', 'Yerinde']), fee: ty === 'kapi' && sid !== 'ortak' ? 180000 : 0, who: st === 'yeni' ? null : 'Jasur Tursunov' }));
+  // gece turu
+  const pts = ['Ana kapı', 'A blok başı', 'B blok arkası', 'C blok başı', 'D blok başı', 'E blok başı', 'F blok başı', 'Trafo ve su deposu'];
+  db.tour = { points: pts.map((n, i) => ({ id: 'Q' + (i + 1), name: n })), last: { date: '2026-10-27', by: 'Bekzod Aliyev', scans: {} }, current: null };
+  pts.forEach((n, i) => { if (i !== 2) db.tour.last.scans['Q' + (i + 1)] = ['22:05', '22:14', '', '22:31', '22:40', '22:52', '23:03', '23:15'][i]; });
+  db.incidents = [
+    { id: id(), date: '2026-10-25', type: 'Yangın başlangıcı', shopId: 'D-19', text: 'Boya kabininde kıvılcım; tüple söndürüldü, hasar yok.', by: 'Bekzod Aliyev' },
+    { id: id(), date: '2026-10-19', type: 'Hırsızlık', shopId: 'F-04', text: 'Dükkan önünde bırakılan iki jant çalındı. Kamera kaydı polise verildi.', by: 'Gece bekçisi' },
+    { id: id(), date: '2026-10-11', type: 'Kaza', shopId: 'ortak', text: 'Otoparkta iki araç sürtündü, taraflar anlaştı.', by: 'Bekzod Aliyev' }];
+  BLOCKS.forEach(([b], i) => { db.ext.push({ id: id(), place: b + ' blok (6 tüp)', due: addDays(TODAY, [-4, 12, 40, 75, 110, 150][i]) }); });
+  db.ext.push({ id: id(), place: 'Hidrantlar (4 adet)', due: addDays(TODAY, 21) });
+  ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi'].forEach((d, i) => db.clean.push({ id: id(), day: d, area: ['Ana yol ve otopark', 'A–B blok arası', 'C–D blok arası', 'E–F blok arası', 'WC ve mescit', 'Çöp alanı, konteyner yıkama'][i], done: i < 2 }));
+  db.viol = [
+    { id: id(), date: '2026-10-26', shopId: 'C-21', text: 'Sac levhalar yolun yarısını kapatıyor', status: 'bildirildi', count: 2 },
+    { id: id(), date: '2026-10-24', shopId: 'E-14', text: 'Müşteri araçları yangın yoluna park edilmiş', status: 'giderildi', count: 1 }];
+  const wt = [['Atık yağ', 'litre'], ['Akü', 'adet'], ['Lastik', 'adet'], ['Hurda metal', 'kg'], ['Talaş', 'kg']];
+  for (let i = 0; i < 14; i++) { const w = pick(wt), t = pick(db.tenants); db.waste.push({ id: id(), date: addDays('2026-10-03', i * 2), shopId: t.shopId, type: w[0], unit: w[1], qty: w[1] === 'kg' ? int(40, 600) : w[1] === 'litre' ? int(20, 180) : int(2, 16), buyer: w[0] === 'Atık yağ' ? 'Eko Moy MChJ (örnek)' : w[0] === 'Akü' ? 'Akku Recycle (örnek)' : 'Metall Lom (örnek)' }); }
+  db.ann = [
+    { id: id(), date: '2026-10-27', to: 'Hepsi', text: '30 Ekim Perşembe 10:00–14:00 arası trafo bakımı nedeniyle elektrik kesilecek.', read: 141 },
+    { id: id(), date: '2026-10-20', to: 'C ve D blok', text: 'C–D blok arası yol asfaltlanıyor; 21–22 Ekim araç girişi yok.', read: 58 },
+    { id: id(), date: '2026-10-02', to: 'Hepsi', text: 'Ekim kirası tahakkuk etti. Son ödeme günü 10 Ekim.', read: 150 }];
+  const t1 = pick(db.tenants), t2 = pick(db.tenants);
+  db.docReq = [{ id: id(), tenantId: t1.id, type: 'Borcu yoktur yazısı', at: '2026-10-27', status: 'bekliyor' }, { id: id(), tenantId: t2.id, type: 'Faaliyet yazısı (banka kredisi için)', at: '2026-10-28', status: 'bekliyor' }];
+  return db;
+}
+function shop(db, id) { return db.shops.find(s => s.id === id); }
+function tenantOf(db, sid) { const s = shop(db, sid); return s && s.tenantId ? db.tenants.find(t => t.id === s.tenantId) : null; }
+const T = id => S.db.tenants.find(t => t.id === id);
+
+// ===== Durum =====
+const KEY = 'iqpark-site-demo-v1';
+let S = { db: null, user: null, page: 'bugun', tab: {}, modal: null, toast: null, q: '', f: {}, per: '2026-10' };
+try { const raw = localStorage.getItem(KEY); if (raw) S.db = JSON.parse(raw); } catch (e) { }
+if (!S.db || !S.db.shops) S.db = newDB();
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S.db)); } catch (e) { } }
+let toastT;
+function toast(msg) { S.toast = msg; clearTimeout(toastT); toastT = setTimeout(() => { S.toast = null; render(); }, 3200); }
+function act(fn) { return (ev) => { fn(ev); save(); render(); }; }
+const nid = () => S.db.seq++;
+
+// ===== Hesaplar =====
+// Borç: vadesi geçmiş ödenmemiş tahakkuk. Vadesi gelmemiş tahakkuk borç sayılmaz.
+function debtOf(tid) { return S.db.inv.filter(i => i.tenantId === tid && !i.paid && lateDays(i) > 0); }
+function lateDays(iv) { return days(iv.period + '-' + String(S.db.settings.vade).padStart(2, '0'), TODAY); }
+function maxLate(tid) { return debtOf(tid).reduce((a, i) => Math.max(a, lateDays(i)), -999); }
+function shopState(s) {
+  if (s.status !== 'kirada') return s.status;
+  const ml = maxLate(s.tenantId);
+  if (ml >= S.db.settings.ihtar) return 'borclu60';
+  if (ml > 0) return 'borclu';
+  return 'kirada';
+}
+const STATE = { kirada: ['Kirada', 'ok'], borclu: ['Borçlu', 'warn'], borclu60: ['60+ gün borçlu', 'bad'], bos: ['Boş', ''], ilanda: ['İlanda', 'info'], kapali: ['Kapalı', ''] };
+function stats() {
+  const db = S.db, k = db.shops.filter(s => s.status === 'kirada');
+  const per = TODAY.slice(0, 7), cur = db.inv.filter(i => i.period === per);
+  const debt = db.inv.filter(i => !i.paid && lateDays(i) > 0).reduce((a, i) => a + i.total, 0);
+  const debtors = db.tenants.filter(t => debtOf(t.id).length);
+  return {
+    total: db.shops.length, rented: k.length, occ: pct(k.length, db.shops.length), per,
+    accr: cur.reduce((a, i) => a + i.total, 0), coll: cur.filter(i => i.paid).reduce((a, i) => a + i.total, 0),
+    debt, debtors: debtors.length, d60: debtors.filter(t => maxLate(t.id) >= db.settings.ihtar).length,
+    openF: db.faults.filter(f => f.status !== 'kapandi').length,
+    lateF: db.faults.filter(f => f.status !== 'kapandi' && f.openedH > FAULT_T[f.type][1]).length,
+    ending: db.tenants.filter(t => days(TODAY, t.end) <= 90).length,
+    staff: db.tenants.reduce((a, t) => a + t.staff, 0),
+    missed: db.tour.points.filter(p => !db.tour.last.scans[p.id]).length,
+    unread: db.tenants.filter(t => db.readings['2026-10'].vals[t.shopId] == null).length,
+    extLate: db.ext.filter(e => e.due < TODAY).length,
+    docs: db.docReq.filter(d => d.status === 'bekliyor').length + db.apps.filter(a => a.status === 'onayda').length,
+    apps: db.apps.filter(a => a.status === 'yeni').length };
+}
+
+// ===== Ortak parçalar =====
+const pill = (txt, cls) => h('span', { class: 'pill ' + (cls || '') }, txt);
+const kpi = (label, v, s, cls) => h('div', { class: 'kpi ' + (cls || '') }, h('span', { class: 'label' }, label), h('span', { class: 'v' }, v), s ? h('span', { class: 's' }, s) : null);
+const tbl = (head, rows, empty) => rows.length ? h('div', { class: 'tw' }, h('table', null, h('thead', null, h('tr', null, head.map(c => h('th', { class: c[1] || null }, c[0])))), h('tbody', null, rows))) : h('p', { class: 'empty' }, empty || 'Kayıt yok');
+const tabs = (key, list) => { const cur = S.tab[key] || list[0][0]; return [h('div', { class: 'tabs', role: 'tablist' }, list.map(([k, l, c]) => h('button', { role: 'tab', 'aria-selected': cur === k ? 'true' : 'false', class: cur === k ? 'on' : '', onclick: () => { S.tab[key] = k; render(); } }, l, c ? [' ', h('span', { class: 'cnt' }, c)] : null))), cur]; };
+const head = (title, sub, right) => h('div', { class: 'topline' }, h('div', { style: 'display:grid;gap:4px;min-width:0' }, h('h1', null, title), sub ? h('p', { class: 'muted small' }, sub) : null), right ? h('div', { class: 'row' }, right) : null);
+function openModal(title, body) { S.modal = { title, body }; render(); }
+const shopLabel = sid => sid === 'ortak' ? 'Ortak alan' : sid;
+
+function shopCard(sid) {
+  const s = shop(S.db, sid), t = tenantOf(S.db, sid), st = shopState(s);
+  openModal('Dükkan ' + sid, () => {
+    const db = S.db, inv = t ? db.inv.filter(i => i.tenantId === t.id).slice(-3).reverse() : [], fl = db.faults.filter(f => f.shopId === sid);
+    return [
+      h('div', { class: 'row' }, pill(STATE[st][0], STATE[st][1]), h('span', { class: 'muted small' }, s.blok + ' blok · ' + s.m2 + ' m² · liste kirası ' + som(s.m2 * db.settings.kira) + '/ay'), s.risk ? pill('Riskli faaliyet', 'warn') : null),
+      t ? h('dl', { class: 'kv' },
+        h('dt', null, 'Kiracı'), h('dd', null, h('b', null, t.name), h('br'), t.owner + ' · ' + t.trade),
+        h('dt', null, 'Telefon'), h('dd', { class: 'mono' }, t.phone),
+        h('dt', null, 'STIR'), h('dd', { class: 'mono' }, t.stir),
+        h('dt', null, 'Çalışan / saat'), h('dd', null, t.staff + ' kişi · ' + t.hours),
+        h('dt', null, 'Sözleşme'), h('dd', null, fd(t.start) + ' – ' + fd(t.end), days(TODAY, t.end) <= 90 ? [' ', pill(days(TODAY, t.end) + ' gün kaldı', 'warn')] : null),
+        h('dt', null, 'Aylık kira'), h('dd', null, som(t.rent) + ' · depozito ' + som(t.deposit))) : h('p', { class: 'muted' }, s.status === 'ilanda' ? 'İlanda. Başvurular "Dükkanlar ve kiracılar › İlan ve başvurular" sekmesinde.' : s.status === 'kapali' ? 'Kapalı (tadilat).' : 'Boş dükkan.'),
+      t ? h('div', { style: 'display:grid;gap:6px' }, h('h3', null, 'Son tahakkuklar'), tbl([['Dönem'], ['Tutar', 'r'], ['Durum']], inv.map(i => h('tr', null, h('td', null, perName(i.period)), h('td', { class: 'r' }, som(i.total)), h('td', null, i.paid ? pill('Ödendi ' + fd(i.paidAt), 'ok') : (lateDays(i) > 0 ? pill(lateDays(i) + ' gün gecikme', lateDays(i) >= db.settings.ihtar ? 'bad' : 'warn') : pill('Vadesi ' + db.settings.vade + ' ' + MONTHS[+i.period.slice(5) - 1], 'info'))))))) : null,
+      fl.length ? h('div', { style: 'display:grid;gap:6px' }, h('h3', null, 'Arızalar'), fl.map(f => h('p', { class: 'small' }, pill(f.status === 'kapandi' ? 'Kapandı' : 'Açık', f.status === 'kapandi' ? 'ok' : 'warn'), ' ', FAULT_T[f.type][0] + ': ' + f.text))) : null,
+      h('div', { class: 'row' },
+        t && debtOf(t.id).length ? h('button', { class: 'btn', onclick: act(() => { S.modal = null; toast(t.name + ': SMS hatırlatması gönderildi'); }) }, 'SMS hatırlatması gönder') : null,
+        s.status === 'bos' ? h('button', { class: 'btn pri', onclick: act(() => { putIlan(sid); S.modal = null; }) }, 'İlana çıkar') : null,
+        s.status === 'kapali' ? h('button', { class: 'btn', onclick: act(() => { s.status = 'bos'; S.modal = null; toast(sid + ' boş olarak işaretlendi'); }) }, 'Tadilat bitti, boşalt') : null)];
+  });
+}
+function putIlan(sid) {
+  const s = shop(S.db, sid); s.status = 'ilanda';
+  S.db.ilan[sid] = { since: TODAY, until: addDays(TODAY, 21), aranan: 'Herhangi bir iş kolu' };
+  toast(sid + ' ilana çıktı');
+}
+
+// ===== Sayfa: Bugün =====
+function pgBugun() {
+  const st = stats(), u = S.user, db = S.db;
+  const todo = [];
+  if (u === 'mudur') {
+    db.apps.filter(a => a.status === 'onayda').forEach(a => todo.push(h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, 'Kira sözleşmesi · ' + a.shopId), h('span', { class: 'muted small' }, a.name + ' · ' + a.trade + ' · ' + som(a.terms.rent) + '/ay · ' + a.terms.dur + ' yıl')), h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: act(() => { a.status = 'yeni'; delete a.terms; toast('Sözleşme geri gönderildi'); }) }, 'Geri gönder'), h('button', { class: 'btn sm pri', onclick: act(() => signContract(a, a.terms)) }, 'Onayla')))));
+    db.docReq.filter(d => d.status === 'bekliyor').forEach(d => { const t = T(d.tenantId); todo.push(h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, d.type), h('span', { class: 'muted small' }, t.name + ' · ' + t.shopId + ' · ' + fd(d.at))), h('div', { class: 'row' }, debtOf(t.id).length && d.type.startsWith('Borcu') ? pill('Borcu var', 'bad') : null, h('button', { class: 'btn sm', onclick: act(() => { d.status = 'red'; toast('Talep reddedildi'); }) }, 'Reddet'), h('button', { class: 'btn sm pri', onclick: act(() => { d.status = 'onay'; toast(t.name + ': belge hazır, yazdırıldı (örnek)'); }) }, 'Onayla')))); });
+  }
+  const watch = [];
+  if (st.d60 && u !== 'teknik') watch.push(['bad', st.d60 + ' kiracı ' + db.settings.ihtar + ' günü geçti, ihtar yazısı gerekiyor', 'kira']);
+  if (st.debtors && u !== 'teknik') watch.push(['warn', st.debtors + ' kiracının borcu var, toplam ' + mln(st.debt), 'kira']);
+  if (st.missed && u === 'mudur') watch.push(['bad', 'Dün gece turunda ' + st.missed + ' nokta okutulmadı: ' + db.tour.points.filter(p => !db.tour.last.scans[p.id]).map(p => p.name).join(', '), 'guvenlik']);
+  if (st.lateF && u !== 'tahsilat') watch.push(['bad', st.lateF + ' arıza hedef süresini aştı', 'ariza']);
+  if (st.openF && u !== 'tahsilat') watch.push(['warn', st.openF + ' açık arıza', 'ariza']);
+  if (st.unread && u !== 'mudur') watch.push(['warn', st.unread + ' dükkanın Ekim sayacı okunmadı', 'sayac']);
+  if (st.ending && u !== 'teknik') watch.push(['warn', st.ending + ' sözleşme 90 gün içinde bitiyor', 'dukkan']);
+  if (st.apps && u !== 'teknik') watch.push(['info', st.apps + ' yeni dükkan başvurusu', 'dukkan']);
+  if (st.extLate && u !== 'tahsilat') watch.push(['bad', st.extLate + ' yangın tüpü kontrolünün tarihi geçti', u === 'teknik' ? 'ortak' : 'guvenlik']);
+  return [
+    head(u === 'mudur' ? 'Bugün' : 'Bugün · ' + USERS.find(x => x.id === u).role, '28 Ekim 2026, Çarşamba · ' + st.rented + ' dükkan kirada, sitede yaklaşık ' + st.staff + ' kişi çalışıyor'),
+    h('div', { class: 'kpis' },
+      kpi('Doluluk', '%' + st.occ, st.rented + ' / ' + st.total + ' dükkan', 'ok'),
+      u !== 'teknik' ? kpi('Ekim tahsilatı', '%' + pct(st.coll, st.accr), mln(st.coll) + ' / ' + mln(st.accr), pct(st.coll, st.accr) < 85 ? 'warn' : 'ok') : null,
+      u !== 'teknik' ? kpi('Toplam borç', mln(st.debt), st.debtors + ' kiracı', st.d60 ? 'bad' : 'warn') : null,
+      u !== 'tahsilat' ? kpi('Açık arıza', st.openF, st.lateF ? st.lateF + ' tanesi süreyi aştı' : 'süresi aşan yok', st.lateF ? 'bad' : '') : null,
+      u === 'teknik' ? kpi('Okunmayan sayaç', st.unread, 'Ekim okuması') : kpi('Biten sözleşme', st.ending, '90 gün içinde')),
+    h('div', { class: 'grid2' },
+      u === 'mudur' ? h('div', { class: 'card' }, h('h2', null, 'Onayınızı bekleyenler'), todo.length ? h('div', { class: 'list' }, todo) : h('p', { class: 'empty' }, 'Bekleyen onay yok')) : null,
+      h('div', { class: 'card' }, h('h2', null, 'Dikkat gerektirenler'), watch.length ? h('div', { class: 'list' }, watch.map(([c, txt, pg]) => h('div', { class: 'li' }, h('div', { class: 't' }, pill(c === 'bad' ? 'Acil' : c === 'info' ? 'Yeni' : 'Takip', c), ' ', txt), h('button', { class: 'btn sm', onclick: () => go(pg) }, 'Aç')))) : h('p', { class: 'empty' }, 'Her şey yolunda'))),
+    u === 'mudur' ? h('p', { class: 'sample' }, 'Bütün kişi, işletme ve tutarlar örnektir.') : null];
+}
+
+// ===== Sayfa: Site planı =====
+function pgPlan() {
+  const db = S.db;
+  const cnt = {}; db.shops.forEach(s => { const k = shopState(s); cnt[k] = (cnt[k] || 0) + 1; });
+  return [
+    head('Site planı', 'Namuna küçük sanayi sitesi · 5 ha · 6 blok · 180 dükkan · dükkana basınca kartı açılır'),
+    h('div', { class: 'legend' }, [['kirada', 'var(--accent-soft)'], ['borclu', 'var(--warn-soft)'], ['borclu60', 'var(--bad-soft)'], ['ilanda', 'var(--info-soft)'], ['bos', 'var(--panel)'], ['kapali', 'var(--line)']].map(([k, c]) => h('span', null, h('i', { style: 'background:' + c + ';border:1px solid var(--muted)' }), STATE[k][0] + ' ' + (cnt[k] || 0)))),
+    h('div', { class: 'card' }, h('div', { class: 'blocks' }, BLOCKS.map(([b, m2]) => {
+      const list = db.shops.filter(s => s.blok === b), r = list.filter(s => s.status === 'kirada').length;
+      return h('div', { class: 'blk' }, h('div', { class: 'bh' }, h('b', null, b), h('span', { class: 'muted small' }, m2 + ' m²'), h('span', { class: 'muted small num' }, r + '/30')),
+        h('div', { class: 'tiles' }, list.map(s => { const k = shopState(s); return h('button', { class: 'tile ' + k, title: s.id + ' · ' + STATE[k][0] + (s.tenantId ? ' · ' + tenantOf(db, s.id).name : ''), 'aria-label': s.id + ' ' + STATE[k][0], onclick: () => shopCard(s.id) }, s.id.slice(2)); })));
+    })),
+      h('div', { style: 'display:grid;gap:6px' }, h('span', { class: 'label' }, 'Ortak alanlar'), h('div', { class: 'common' }, ['Ana kapı ve bekçi kulübesi', 'Otopark (120 araç)', 'Mescit', 'WC (2)', 'Çay ocağı', 'Trafo 1.000 kVA', 'Su deposu', 'Çöp ve atık alanı'].map(x => h('span', null, x)))))];
+}
+
+// ===== Sayfa: Dükkanlar ve kiracılar =====
+function pgDukkan() {
+  const db = S.db, st = stats();
+  const [bar, cur] = tabs('dk', [['kiraci', 'Kiracılar'], ['ilan', 'İlan ve başvurular', st.apps || null], ['soz', 'Biten sözleşmeler', st.ending || null], ['denetim', 'Denetim']]);
+  let body;
+  if (cur === 'kiraci') {
+    const q = S.q.toLowerCase(), fb = S.f.blok || '', fs = S.f.st || '';
+    const rows = db.tenants.filter(t => (!q || (t.name + t.owner + t.trade + t.shopId).toLowerCase().includes(q)) && (!fb || t.shopId[0] === fb) && (!fs || (fs === 'borclu' ? debtOf(t.id).length : days(TODAY, t.end) <= 90))).sort((a, b) => a.shopId.localeCompare(b.shopId));
+    body = [h('div', { class: 'form' },
+      h('label', { class: 'field' }, h('span', null, 'Ara'), h('input', { id: 'q', type: 'text', placeholder: 'İsim, iş kolu ya da dükkan no', value: S.q, oninput: e => { S.q = e.target.value; render(); } })),
+      h('label', { class: 'field' }, h('span', null, 'Blok'), h('select', { id: 'fb', onchange: e => { S.f.blok = e.target.value; render(); } }, h('option', { value: '' }, 'Hepsi'), BLOCKS.map(([b]) => h('option', { value: b, selected: fb === b }, b + ' blok')))),
+      h('label', { class: 'field' }, h('span', null, 'Süz'), h('select', { id: 'fs', onchange: e => { S.f.st = e.target.value; render(); } }, h('option', { value: '' }, 'Hepsi'), h('option', { value: 'borclu', selected: fs === 'borclu' }, 'Borçlular'), h('option', { value: 'bitiyor', selected: fs === 'bitiyor' }, 'Sözleşmesi bitenler')))),
+      h('p', { class: 'muted small' }, rows.length + ' kiracı'),
+      tbl([['Dükkan'], ['İşletme'], ['İş kolu'], ['m²', 'r'], ['Kira', 'r'], ['Borç', 'r'], ['Sözleşme sonu']], rows.slice(0, 60).map(t => { const d = debtOf(t.id).reduce((a, i) => a + i.total, 0), s = shop(db, t.shopId); return h('tr', { class: 'click', onclick: () => shopCard(t.shopId) }, h('td', { class: 'mono' }, t.shopId), h('td', null, h('b', null, t.name), h('br'), h('span', { class: 'muted small' }, t.owner)), h('td', null, t.trade), h('td', { class: 'r' }, s.m2), h('td', { class: 'r' }, som(t.rent)), h('td', { class: 'r' }, d ? h('span', { style: 'color:var(--' + (maxLate(t.id) >= db.settings.ihtar ? 'bad' : 'warn') + ')' }, som(d)) : '—'), h('td', null, fd(t.end))); })),
+      rows.length > 60 ? h('p', { class: 'muted small' }, 'İlk 60 kiracı gösteriliyor; aramayla daraltın.') : null];
+  } else if (cur === 'ilan') {
+    const il = db.shops.filter(s => s.status === 'ilanda');
+    body = il.map(s => {
+      const ap = db.apps.filter(a => a.shopId === s.id && a.status !== 'red'), info = db.ilan[s.id] || {};
+      const tc = {}; db.tenants.forEach(t => tc[t.trade] = (tc[t.trade] || 0) + 1);
+      const score = a => Math.round(Math.min(50, 50 * a.offer / (db.settings.kira * 1.2)) + Math.min(25, a.exp * 2.5) + ((tc[a.trade] || 0) < 6 ? 25 : (tc[a.trade] || 0) < 12 ? 12 : 4));
+      ap.sort((a, b) => score(b) - score(a));
+      return h('div', { class: 'card' },
+        h('div', { class: 'topline' }, h('div', null, h('h3', null, h('span', { class: 'mono' }, s.id), ' · ' + s.m2 + ' m²'), h('p', { class: 'muted small' }, 'Liste kirası ' + som(s.m2 * db.settings.kira) + '/ay · aranan: ' + info.aranan + ' · son başvuru ' + fd(info.until))), pill(ap.length + ' başvuru', 'info')),
+        ap.length ? tbl([['Başvuran'], ['İş kolu'], ['Teklif (m²)', 'r'], ['Deneyim', 'r'], ['Kaynak'], ['Puan', 'r'], ['']], ap.map((a, i) => h('tr', null, h('td', null, h('b', null, a.name), h('br'), h('span', { class: 'muted small' }, a.owner + ' · ' + a.phone)), h('td', null, a.trade), h('td', { class: 'r' }, som(a.offer)), h('td', { class: 'r' }, a.exp + ' yıl'), h('td', null, a.src), h('td', { class: 'r' }, h('b', null, score(a)), i === 0 ? [' ', pill('En iyi', 'ok')] : null), h('td', null, a.status === 'onayda' ? pill('Müdür onayında', 'warn') : ap.some(x => x.status === 'onayda') ? null : h('button', { class: 'btn sm pri', onclick: () => contractModal(a) }, 'Seç, sözleşme yap'))))) : h('p', { class: 'empty' }, 'Henüz başvuru yok'));
+    });
+    body.unshift(h('p', { class: 'note' }, 'Puan (100): kira teklifi 50, deneyim 25, sitede az bulunan iş kolu 25. Başvurular telefonla ya da yerinde alınır, sorumlu girer.'));
+    if (!il.length) body.push(h('p', { class: 'empty' }, 'İlanda dükkan yok'));
+  } else if (cur === 'soz') {
+    const rows = db.tenants.filter(t => days(TODAY, t.end) <= 90).sort((a, b) => a.end.localeCompare(b.end));
+    body = [h('p', { class: 'note' }, 'Yenilemeden önce kiracının ödeme geçmişine bakın. Yenilenmeyen dükkan bitiş gününde boşalır ve ilana çıkar.'),
+      tbl([['Dükkan'], ['Kiracı'], ['Bitiş'], ['Kalan', 'r'], ['Ödeme geçmişi'], ['']], rows.map(t => { const all = db.inv.filter(i => i.tenantId === t.id), late = all.filter(i => !i.paid).length; return h('tr', null, h('td', { class: 'mono' }, t.shopId), h('td', null, t.name), h('td', null, fd(t.end)), h('td', { class: 'r' }, days(TODAY, t.end) + ' gün'), h('td', null, late ? pill(late + ' ödenmemiş ay', late > 1 ? 'bad' : 'warn') : pill('Düzenli', 'ok')), h('td', null, h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: act(() => { t.end = addDays(t.end, 365); t.rent = Math.round(t.rent * 1.08); t.noRenew = false; toast(t.shopId + ' sözleşmesi 1 yıl uzatıldı (kira +%8)'); }) }, 'Yenile (+1 yıl, %8)'), t.noRenew ? pill('Yenilenmeyecek', 'bad') : h('button', { class: 'btn sm', onclick: act(() => { t.noRenew = true; toast(t.shopId + ': yenilenmeyecek, ' + fd(t.end) + ' tarihinde boşalıp ilana çıkacak'); }) }, 'Yenileme'))));
+      }), 'Önümüzdeki 90 günde biten sözleşme yok')];
+  } else {
+    const items = [['D-19', 'Yangın', 'Boya kabininde havalandırma filtresi değişmeli', addDays(TODAY, 7), 'acik'], ['C-21', 'Ortak alan', 'Yola taşan malzeme (ikinci kez)', addDays(TODAY, 2), 'acik'], ['F-08', 'Elektrik', 'Kaynak makinesi ayrı hat; topraklama kontrolü', addDays(TODAY, -3), 'giderildi'], ['A-25', 'Faaliyet', 'Sözleşmede "yedek parça", fiilen boya yapılıyor', addDays(TODAY, 10), 'acik']];
+    body = [h('p', { class: 'note' }, 'Aylık denetim: yangın ve elektrik güvenliği, ortak alan kullanımı, sözleşmedeki faaliyete uyum. Eksik kiracıya SMS ile süre verilir.'),
+      tbl([['Dükkan'], ['Konu'], ['Bulgu'], ['Süre'], ['Durum']], items.map(i => h('tr', null, h('td', { class: 'mono' }, i[0]), h('td', null, i[1]), h('td', { style: 'white-space:normal;min-width:220px' }, i[2]), h('td', null, fd(i[3])), h('td', null, i[4] === 'giderildi' ? pill('Giderildi', 'ok') : pill('Açık', 'warn')))))];
+  }
+  return [head('Dükkanlar ve kiracılar', db.tenants.length + ' kiracı esnaf · her dükkanda tek muhatap kiracıdır'), bar, body];
+}
+function contractModal(a) {
+  const db = S.db, s = shop(db, a.shopId);
+  const st = { rent: s.m2 * a.offer, dur: 2, start: addDays(TODAY, 4) };
+  openModal('Sözleşme: ' + a.shopId, () => [
+    h('p', null, h('b', null, a.name), ' · ' + a.owner + ' · ' + a.trade),
+    h('dl', { class: 'kv' }, h('dt', null, 'Dükkan'), h('dd', null, a.shopId + ' · ' + s.m2 + ' m²'), h('dt', null, 'Başlangıç'), h('dd', null, fd(st.start)), h('dt', null, 'Süre'), h('dd', null, st.dur + ' yıl'), h('dt', null, 'Aylık kira'), h('dd', null, som(st.rent) + ' (teklif ' + som(a.offer) + '/m²)'), h('dt', null, 'Depozito'), h('dd', null, som(st.rent * 2)), h('dt', null, 'Ortak gider'), h('dd', null, 'm²\'ye göre, her ay'), h('dt', null, 'Elektrik'), h('dd', null, 'Dükkan sayacından')),
+    h('p', { class: 'note' }, S.user === 'mudur' ? 'Onaylayınca kiracıya ve diğer başvuranlara SMS gider; dükkan kiraya geçer.' : 'Sözleşme site müdürünün onayına gider.'),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { S.modal = null; render(); } }, 'Vazgeç'),
+      h('button', { class: 'btn pri', onclick: act(() => {
+        S.modal = null;
+        if (S.user === 'mudur') return signContract(a, st);
+        a.status = 'onayda'; a.terms = st; toast(a.shopId + ' sözleşmesi müdürün onayına gönderildi');
+      }) }, S.user === 'mudur' ? 'Onayla ve kiraya ver' : 'Müdüre gönder'))]);
+}
+function signContract(a, st) {
+  const db = S.db, s = shop(db, a.shopId);
+  const t = { id: nid(), shopId: a.shopId, owner: a.owner, name: a.name, trade: a.trade, ti: a.ti, staff: 2, phone: a.phone, stir: '—', hours: '08:00–18:00', start: st.start, end: addDays(st.start, st.dur * 365), rent: st.rent, deposit: st.rent * 2, kwh: 600 };
+  db.tenants.push(t); s.tenantId = t.id; s.status = 'kirada'; s.risk = TRADES[a.ti][3]; delete db.ilan[a.shopId];
+  db.apps.forEach(x => { if (x.shopId === a.shopId) x.status = x.id === a.id ? 'secildi' : 'red'; });
+  toast(a.shopId + ' kiraya verildi. ' + a.name + ' SMS ile bilgilendirildi');
+}
+
+// ===== Sayfa: Kira ve tahsilat =====
+function pgKira() {
+  const db = S.db, last = db.periods[db.periods.length - 1], next = nextPer(last);
+  const [bar, cur] = tabs('kr', [['ozet', 'Dönem özeti'], ['borc', 'Borçlular', stats().debtors], ['ortak', 'Ortak gider']]);
+  let body;
+  if (cur === 'ozet') {
+    const per = db.periods.includes(S.per) ? S.per : last, rows = db.inv.filter(i => i.period === per);
+    const sum = k => rows.reduce((a, i) => a + (i[k] || 0), 0), paid = rows.filter(i => i.paid);
+    const byCh = {}; paid.forEach(i => byCh[i.channel] = (byCh[i.channel] || 0) + i.total);
+    body = [
+      h('div', { class: 'row' }, h('label', { class: 'field', style: 'min-width:180px' }, h('span', null, 'Dönem'), h('select', { id: 'per', onchange: e => { S.per = e.target.value; render(); } }, db.periods.map(p => h('option', { value: p, selected: p === per }, perName(p))))),
+        h('button', { class: 'btn pri', style: 'align-self:end', disabled: db.periods.includes(next) || next > nextPer(TODAY.slice(0, 7)) ? true : null, onclick: act(() => accrue(next)) }, perName(next) + ' tahakkukunu çıkar')),
+      h('div', { class: 'kpis' }, kpi('Tahakkuk', mln(sum('total')), rows.length + ' dükkan'), kpi('Tahsil edilen', mln(paid.reduce((a, i) => a + i.total, 0)), '%' + pct(paid.length, rows.length) + ' dükkan ödedi', 'ok'), kpi('Kalan', mln(sum('total') - paid.reduce((a, i) => a + i.total, 0)), (rows.length - paid.length) + ' dükkan', 'warn')),
+      tbl([['Kalem'], ['Tutar', 'r']], [['Kira', sum('kira')], ['Ortak gider payı', sum('ortak')], ['Elektrik (' + sum('kwh').toLocaleString('ru-RU') + ' kWh)', sum('elek')], ['Dükkan içi iş ücreti', sum('ucret')]].filter(r => r[1]).map(r => h('tr', null, h('td', null, r[0]), h('td', { class: 'r' }, som(r[1]))))),
+      h('div', { style: 'display:grid;gap:6px' }, h('span', { class: 'label' }, 'Ödeme kanalları'), h('div', { class: 'row' }, CHANNELS.map(c => pill(c + ' · ' + mln(byCh[c] || 0), c === 'Click' || c === 'Payme' ? 'info' : '')))),
+      h('p', { class: 'note' }, 'Tahakkuk her ayın 1\'inde bütün kirada dükkanlar için tek seferde çıkar: kira + ortak gider payı + önceki ayın elektriği. Vade ayın ' + db.settings.vade + '\'u; ' + (db.settings.vade + db.settings.h1) + '\'inde SMS hatırlatması, ' + db.settings.h2 + ' günde ikinci hatırlatma, ' + db.settings.ihtar + ' günde ihtar yazısı. Kayıtlar şirket muhasebesine 9010 Kira gelirleri olarak düşer.')];
+  } else if (cur === 'borc') {
+    const ts = db.tenants.filter(t => debtOf(t.id).length).sort((a, b) => maxLate(b.id) - maxLate(a.id));
+    body = [h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: act(() => { toast(ts.length + ' kiracıya SMS hatırlatması gönderildi'); }) }, 'Hepsine SMS hatırlatması'), h('span', { class: 'muted small' }, ts.length + ' kiracı · ' + mln(ts.reduce((a, t) => a + debtOf(t.id).reduce((x, i) => x + i.total, 0), 0)))),
+      tbl([['Dükkan'], ['Kiracı'], ['Ay', 'r'], ['Borç', 'r'], ['Gecikme'], ['']], ts.map(t => { const d = debtOf(t.id), ml = maxLate(t.id); return h('tr', null, h('td', { class: 'mono' }, t.shopId), h('td', null, t.name, h('br'), h('span', { class: 'muted small mono' }, t.phone)), h('td', { class: 'r' }, d.length), h('td', { class: 'r' }, som(d.reduce((a, i) => a + i.total, 0))), h('td', null, pill(ml + ' gün', ml >= db.settings.ihtar ? 'bad' : ml >= db.settings.h2 ? 'warn' : '')), h('td', null, h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: () => payModal(t) }, 'Tahsilat gir'), ml >= db.settings.ihtar ? h('button', { class: 'btn sm', onclick: act(() => { t.ihtar = TODAY; toast(t.shopId + ': ihtar yazısı hazırlandı, imzayla teslim edilecek; kiracıya SMS gitti'); }) }, t.ihtar ? 'İhtar gönderildi' : 'İhtar yazısı') : null))); }), 'Borçlu kiracı yok')];
+  } else {
+    const tot = db.settings.ortak.reduce((a, o) => a + o[1], 0), m2 = db.tenants.reduce((a, t) => a + shop(db, t.shopId).m2, 0);
+    body = [tbl([['Kalem'], ['Aylık tutar', 'r']], db.settings.ortak.map(o => h('tr', null, h('td', null, o[0]), h('td', { class: 'r' }, som(o[1])))).concat([h('tr', null, h('td', null, h('b', null, 'Toplam')), h('td', { class: 'r' }, h('b', null, som(tot))))])),
+      h('div', { class: 'kpis' }, kpi('Kirada alan', m2.toLocaleString('ru-RU') + ' m²', 'paylaşan dükkanlar'), kpi('m² başına', som(tot / m2), 'her ay'), kpi('100 m² dükkan', som(tot / m2 * 100), 'aylık pay'), kpi('Elektrik kaybı', '%' + ((db.readings['2026-10'].main / Object.values(db.readings['2026-10'].vals).reduce((a, b) => a + b, 0) - 1) * 100).toFixed(1), 'ana sayaç farkı, ayrıca dağıtılır')),
+      h('p', { class: 'note' }, 'Ortak gider yalnız kirada olan dükkanlara m²\'ye göre bölünür; boş dükkanların payı işletmecide kalır. Kalemler Ayarlar\'dan değişir.')];
+  }
+  return [head('Kira ve tahsilat', 'Kira, ortak gider ve elektrik tek tahakkukta'), bar, body];
+}
+function accrue(p) {
+  const db = S.db, rd = db.readings['2026-10'], ortak = db.settings.ortak.reduce((a, o) => a + o[1], 0), m2 = db.tenants.reduce((a, t) => a + shop(db, t.shopId).m2, 0);
+  let est = 0, fees = 0;
+  db.tenants.forEach(t => { const s = shop(db, t.shopId); let kwh = rd.vals[t.shopId]; if (kwh == null) { kwh = t.kwh; est++; }
+    const fl = db.faults.filter(f => f.shopId === s.id && f.status === 'kapandi' && f.fee && !f.billed); fl.forEach(f => f.billed = p); if (fl.length) fees++;
+    const iv = { id: nid(), tenantId: t.id, shopId: s.id, period: p, kira: t.rent, ortak: Math.round(ortak * s.m2 / m2), kwh, elek: kwh * db.settings.tarif, ucret: fl.reduce((a, f) => a + f.fee, 0), paid: false, paidAt: null, channel: null, est: rd.vals[t.shopId] == null }; iv.total = iv.kira + iv.ortak + iv.elek + iv.ucret; db.inv.push(iv); });
+  db.periods.push(p); S.per = p;
+  toast(perName(p) + ': ' + db.tenants.length + ' dükkana tahakkuk çıktı, SMS ile bildirildi' + (est ? ' (' + est + ' dükkanda sayaç tahmini)' : '') + (fees ? '; ' + fees + ' dükkana iş ücreti eklendi' : ''));
+}
+function payModal(t) {
+  const d = debtOf(t.id); let ch = 'Kasa';
+  openModal('Tahsilat: ' + t.shopId, () => [h('p', null, t.name + ' · ' + d.length + ' ay · ' + som(d.reduce((a, i) => a + i.total, 0))),
+    h('label', { class: 'field' }, h('span', null, 'Kanal'), h('select', { id: 'ch', onchange: e => ch = e.target.value }, CHANNELS.map(c => h('option', { value: c, selected: c === 'Kasa' }, c)))),
+    h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => { S.modal = null; render(); } }, 'Vazgeç'), h('button', { class: 'btn pri', onclick: act(() => { d.forEach(i => { i.paid = true; i.paidAt = TODAY; i.channel = ch; }); S.modal = null; toast('Tahsilat kaydedildi, makbuz yazdırıldı (örnek)'); }) }, 'Tamamını tahsil et'))]);
+}
+
+// ===== Sayfa: Sayaçlar =====
+function pgSayac() {
+  const db = S.db, rd = db.readings['2026-10'];
+  const un = db.tenants.filter(t => rd.vals[t.shopId] == null).sort((a, b) => a.shopId.localeCompare(b.shopId));
+  const sum = Object.values(rd.vals).reduce((a, b) => a + b, 0);
+  return [head('Sayaçlar', 'Ekim okuması · ' + fd(rd.date) + ' · Kasım tahakkukuna girer'),
+    h('div', { class: 'kpis' }, kpi('Okunan', Object.keys(rd.vals).length + ' / ' + db.tenants.length, 'dükkan sayacı', un.length ? 'warn' : 'ok'), kpi('Dükkanlar toplamı', sum.toLocaleString('ru-RU') + ' kWh', 'okunanlar'), kpi('Ana sayaç', rd.main.toLocaleString('ru-RU') + ' kWh', 'trafo çıkışı'), kpi('Fark (kayıp)', '%' + ((rd.main / sum - 1) * 100).toFixed(1), 'okunmayanlar da farka girer', un.length ? 'warn' : '')),
+    h('div', { class: 'card' }, h('h2', null, 'Okunmayan sayaçlar'), h('p', { class: 'muted small' }, 'Teknik görevli sayacın fotoğrafını çeker, değeri girer. Okunmayan dükkana tahakkukta önceki ayın tüketimi tahmini yazılır.'),
+      un.length ? h('div', { class: 'list' }, un.map(t => h('div', { class: 'li' }, h('div', { class: 't' }, h('b', { class: 'mono' }, t.shopId + ' · E-' + t.shopId.replace('-', '')), h('span', { class: 'muted small' }, t.name + ' · geçen ay ' + t.kwh + ' kWh')),
+        h('div', { class: 'row' }, h('input', { id: 'rd-' + t.shopId, type: 'number', placeholder: 'kWh', style: 'width:110px' }), h('button', { class: 'btn sm', onclick: act(() => { const el = document.getElementById('rd-' + t.shopId); const v = Math.round(+el.value || 0); if (v <= 0) { toast('Önce değeri girin'); return; } rd.vals[t.shopId] = v; toast(t.shopId + ' okundu: ' + v + ' kWh (fotoğraflı, örnek)'); }) }, 'Fotoğrafla kaydet'))))) : h('p', { class: 'empty' }, 'Bütün sayaçlar okundu')),
+    h('div', { class: 'card' }, h('h2', null, 'Planlı kesinti'), h('p', { class: 'small' }, '30 Ekim Perşembe 10:00–14:00 · bütün site · trafo bakımı'), h('p', { class: 'muted small' }, 'Duyuru 27 Ekim\'de bütün esnafa SMS ile gitti.'))];
+}
+
+// ===== Sayfa: Arıza ve bakım =====
+function pgAriza() {
+  const db = S.db;
+  const [bar, cur] = tabs('ar', [['acik', 'Açık arızalar', stats().openF || null], ['kapali', 'Kapananlar'], ['bakim', 'Bakım takvimi']]);
+  let body;
+  if (cur === 'acik' || cur === 'kapali') {
+    const nf = { shopId: '', type: 'elektrik', text: '' };
+    const form = cur === 'acik' ? h('div', { class: 'card' }, h('h2', null, 'Arıza kaydet'), h('div', { class: 'form' },
+      h('label', { class: 'field' }, h('span', null, 'Dükkan (boşsa ortak alan)'), h('input', { id: 'fs1', type: 'text', placeholder: 'ör. B-12', oninput: e => nf.shopId = e.target.value.toUpperCase().trim() })),
+      h('label', { class: 'field' }, h('span', null, 'Tür'), h('select', { id: 'ft1', onchange: e => nf.type = e.target.value }, Object.entries(FAULT_T).map(([k, v]) => h('option', { value: k }, v[0] + ' · hedef ' + v[1] + ' saat')))),
+      h('label', { class: 'field', style: 'grid-column:1/-1' }, h('span', null, 'Ne oldu'), h('input', { id: 'fx1', type: 'text', placeholder: 'ör. Dükkanda elektrik yok', oninput: e => nf.text = e.target.value }))),
+      h('div', null, h('button', { class: 'btn pri', onclick: act(() => { if (!nf.text.trim()) { toast('Ne olduğunu yazın'); return; } const sid = shop(db, nf.shopId) ? nf.shopId : 'ortak'; db.faults.unshift({ id: nid(), shopId: sid, type: nf.type, text: nf.text.trim(), status: 'yeni', openedH: 0, openedAt: TODAY, by: 'Telefon', who: null, fee: 0 }); toast('Arıza kaydedildi: ' + shopLabel(sid)); }) }, 'Kaydet'))) : null;
+    const fl = db.faults.filter(f => cur === 'acik' ? f.status !== 'kapandi' : f.status === 'kapandi');
+    body = [form, h('div', { class: 'card' }, fl.length ? h('div', { class: 'list' }, fl.map(f => { const hs = FAULT_T[f.type][1], late = f.status !== 'kapandi' && f.openedH > hs; return h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, h('span', { class: 'mono' }, shopLabel(f.shopId)), ' · ' + FAULT_T[f.type][0]), h('span', { class: 'small' }, f.text), h('br'), h('span', { class: 'muted small' }, (f.status === 'kapandi' ? 'Kapandı · ' + f.closeH + ' saatte' : f.openedH + ' saattir açık · hedef ' + hs + ' saat') + ' · ' + f.by + (f.who ? ' · ' + f.who : '') + (f.fee ? ' · kiracıya ücret ' + som(f.fee) : ''))),
+      h('div', { class: 'row' }, late ? pill('Süre aşıldı', 'bad') : f.status === 'yeni' ? pill('Yeni', 'info') : f.status === 'atandi' ? pill('Üzerinde çalışılıyor', 'warn') : pill('Kapandı', 'ok'),
+        f.status === 'yeni' ? h('button', { class: 'btn sm', onclick: act(() => { f.status = 'atandi'; f.who = 'Jasur Tursunov'; toast('Arıza Jasur Tursunov\'a atandı'); }) }, S.user === 'teknik' ? 'Üstlen' : 'Teknik görevliye ata') : null,
+        f.status === 'atandi' ? h('button', { class: 'btn sm pri', onclick: act(() => { f.status = 'kapandi'; f.closeH = f.openedH + 1; f.openedAt = TODAY; toast('Arıza kapatıldı' + (f.fee ? '; ' + som(f.fee) + ' ücret sonraki tahakkuka eklenecek' : '')); }) }, 'Fotoğrafla kapat') : null)); })) : h('p', { class: 'empty' }, 'Kayıt yok'))];
+  } else {
+    const plan = [['Trafo bakımı', '30.10.2026', 'Elektrik idaresi ile'], ['Su deposu temizliği', '15.11.2026', 'Altı ayda bir'], ['Çatı ve oluk kontrolü', '20.11.2026', 'Kış öncesi, bütün bloklar'], ['Yangın tüpleri', 'Blok blok', 'Güvenlik sayfasında'], ['Yol çizgileri ve tabelalar', '01.04.2027', 'Yılda bir'], ['Kanalizasyon hattı yıkama', '10.12.2026', 'Yılda iki']];
+    body = tbl([['İş'], ['Tarih'], ['Not']], plan.map(p => h('tr', null, h('td', null, p[0]), h('td', null, p[1]), h('td', { class: 'muted' }, p[2]))));
+  }
+  return [head('Arıza ve bakım', 'Ortak tesisat ücretsiz, dükkan içi işler ücretli ve kiracının tahakkukuna eklenir'), bar, body];
+}
+
+// ===== Sayfa: Güvenlik =====
+function pgGuvenlik() {
+  const db = S.db, tr = db.tour, g = S.user === 'guvenlik';
+  const [bar, cur] = tabs('gv', [['tur', 'Gece turu'], ['olay', 'Olay defteri'], ['yangin', 'Yangın', db.ext.filter(e => e.due < TODAY).length || null], ['acil', 'Acil mesaj']]);
+  let body;
+  if (cur === 'tur') {
+    const c = tr.current;
+    body = [
+      c ? h('div', { class: 'card' }, h('h2', null, 'Tur sürüyor · başlangıç ' + c.start), h('p', { class: 'muted small' }, 'Her noktada QR etiketini okutun.'), h('div', { class: 'list' }, tr.points.map(p => h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, p.name), h('span', { class: 'muted small mono' }, p.id)), c.scans[p.id] ? pill('Okutuldu ' + c.scans[p.id], 'ok') : h('button', { class: 'btn sm pri', onclick: act(() => { c.scans[p.id] = now(); }) }, 'QR okut')))),
+        h('button', { class: 'btn pri', onclick: act(() => { const miss = tr.points.filter(p => !c.scans[p.id]).length; tr.last = { date: TODAY, by: USERS.find(u => u.id === S.user).name, scans: c.scans }; tr.current = null; toast(miss ? 'Tur bitti; ' + miss + ' nokta atlandı, müdürün ekranına düştü' : 'Tur tamam: bütün noktalar okutuldu'); }) }, 'Turu bitir'))
+        : h('div', { class: 'row' }, h('button', { class: 'btn pri', onclick: act(() => { tr.current = { start: now(), scans: {} }; }) }, 'Gece turunu başlat'), h('span', { class: 'muted small' }, '8 QR noktası · hedef 22:00–23:30')),
+      h('div', { class: 'card' }, h('h2', null, 'Son tur · ' + fd(tr.last.date) + ' · ' + tr.last.by), tbl([['Nokta'], ['Saat'], ['']], tr.points.map(p => h('tr', null, h('td', null, p.name), h('td', { class: 'mono' }, tr.last.scans[p.id] || '—'), h('td', null, tr.last.scans[p.id] ? pill('Okutuldu', 'ok') : pill('Atlandı', 'bad'))))))];
+  } else if (cur === 'olay') {
+    const f = { type: 'Hırsızlık', shopId: '', text: '' };
+    body = [h('div', { class: 'card' }, h('h2', null, 'Olay ekle'), h('div', { class: 'form' },
+      h('label', { class: 'field' }, h('span', null, 'Tür'), h('select', { id: 'ot', onchange: e => f.type = e.target.value }, ['Hırsızlık', 'Yangın başlangıcı', 'Kaza', 'Kavga', 'İzinsiz giriş', 'Diğer'].map(x => h('option', null, x)))),
+      h('label', { class: 'field' }, h('span', null, 'Dükkan (boşsa ortak alan)'), h('input', { id: 'os', type: 'text', placeholder: 'ör. C-12', oninput: e => f.shopId = e.target.value.toUpperCase() })),
+      h('label', { class: 'field', style: 'grid-column:1/-1' }, h('span', null, 'Ne oldu'), h('textarea', { id: 'ox', oninput: e => f.text = e.target.value }))),
+      h('div', null, h('button', { class: 'btn pri', onclick: act(() => { if (!f.text.trim()) { toast('Ne olduğunu yazın'); return; } db.incidents.unshift({ id: nid(), date: TODAY, type: f.type, shopId: shop(db, f.shopId) ? f.shopId : 'ortak', text: f.text.trim(), by: USERS.find(u => u.id === S.user).name }); toast('Olay kaydedildi, müdüre bildirildi'); }) }, 'Kaydet'))),
+      h('div', { class: 'card' }, h('div', { class: 'list' }, db.incidents.map(o => h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, o.type + ' · ' + shopLabel(o.shopId)), h('span', { class: 'small' }, o.text), h('br'), h('span', { class: 'muted small' }, fd(o.date) + ' · ' + o.by))))))];
+  } else if (cur === 'yangin') {
+    const risky = db.shops.filter(s => s.status === 'kirada' && s.risk);
+    body = [tbl([['Yer'], ['Sonraki kontrol'], ['Durum'], ['']], db.ext.map(e => h('tr', null, h('td', null, e.place), h('td', null, fd(e.due)), h('td', null, e.due < TODAY ? pill(days(e.due, TODAY) + ' gün geçti', 'bad') : days(TODAY, e.due) <= 30 ? pill(days(TODAY, e.due) + ' gün kaldı', 'warn') : pill('Zamanında', 'ok')), h('td', null, h('button', { class: 'btn sm', onclick: act(() => { e.due = addDays(TODAY, 180); toast(e.place + ' kontrol edildi; sonraki kontrol ' + fd(e.due)); }) }, 'Kontrol edildi'))))),
+      h('div', { class: 'card' }, h('h2', null, 'Riskli faaliyet: ' + risky.length + ' dükkan'), h('p', { class: 'muted small' }, 'Boya, kaynak, ahşap, akü. Denetimde yangın maddesi her ay bakılır.'), h('div', { class: 'common' }, risky.map(s => h('span', { class: 'mono' }, s.id + ' · ' + tenantOf(db, s.id).trade))))];
+  } else {
+    const m = { to: 'Hepsi', text: '' };
+    body = h('div', { class: 'card' }, h('h2', null, 'Acil durum mesajı'), h('p', { class: 'muted small' }, 'SMS ile anında gider. Yangın, sel, elektrik kaçağı gibi durumlar için.'),
+      h('div', { class: 'form' }, h('label', { class: 'field' }, h('span', null, 'Kime'), h('select', { id: 'at', onchange: e => m.to = e.target.value }, ['Hepsi'].concat(BLOCKS.map(b => b[0] + ' blok')).map(x => h('option', null, x)))),
+        h('label', { class: 'field', style: 'grid-column:1/-1' }, h('span', null, 'Mesaj'), h('textarea', { id: 'ax', placeholder: 'ör. D blokta yangın. Dükkanları boşaltın, ana kapıda toplanın.', oninput: e => m.text = e.target.value }))),
+      h('div', null, h('button', { class: 'btn pri', style: 'background:var(--bad);border-color:var(--bad)', onclick: act(() => { if (!m.text.trim()) { toast('Mesajı yazın'); return; } const n = m.to === 'Hepsi' ? db.tenants.length : db.tenants.filter(t => t.shopId[0] === m.to[0]).length; db.ann.unshift({ id: nid(), date: TODAY, to: m.to + ' (ACİL)', text: m.text.trim(), read: n, urgent: true }); toast('Acil mesaj ' + n + ' kiracıya SMS ile gönderildi'); }) }, 'Hemen gönder')));
+  }
+  return [head(g ? 'Güvenlik · ' + USERS.find(u => u.id === 'guvenlik').name : 'Güvenlik', 'Gece turu, olay defteri, yangın ve acil durum'), bar, body];
+}
+
+// ===== Sayfa: Ortak alan ve atık =====
+function pgOrtak() {
+  const db = S.db;
+  const [bar, cur] = tabs('or', [['temiz', 'Temizlik'], ['ihlal', 'Ortak alan ihlalleri', db.viol.filter(v => v.status !== 'giderildi').length || null], ['atik', 'Atık teslimleri']]);
+  let body;
+  if (cur === 'temiz') body = h('div', { class: 'card' }, h('h2', null, 'Bu haftanın temizlik takvimi'), h('div', { class: 'list' }, db.clean.map(c => h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, c.day), h('span', { class: 'muted small' }, c.area)), c.done ? pill('Yapıldı', 'ok') : h('button', { class: 'btn sm', onclick: act(() => { c.done = true; toast(c.day + ': ' + c.area + ' yapıldı'); }) }, 'Yapıldı')))));
+  else if (cur === 'ihlal') {
+    const f = { shopId: '', text: '' };
+    body = [h('div', { class: 'card' }, h('h2', null, 'İhlal bildir'), h('div', { class: 'form' }, h('label', { class: 'field' }, h('span', null, 'Dükkan'), h('input', { id: 'vs', type: 'text', placeholder: 'ör. C-21', oninput: e => f.shopId = e.target.value.toUpperCase() })), h('label', { class: 'field', style: 'grid-column: span 2' }, h('span', null, 'Ne var'), h('input', { id: 'vx', type: 'text', placeholder: 'Yola taşan malzeme, yanlış park…', oninput: e => f.text = e.target.value }))),
+      h('div', null, h('button', { class: 'btn pri', onclick: act(() => { const t = tenantOf(db, f.shopId); if (!t || !f.text.trim()) { toast('Kirada bir dükkan ve açıklama girin'); return; } const prev = db.viol.filter(v => v.shopId === f.shopId).length; db.viol.unshift({ id: nid(), date: TODAY, shopId: f.shopId, text: f.text.trim(), status: 'bildirildi', count: prev + 1 }); toast('Kiracıya SMS ile uyarı gitti' + (prev ? '; tekrar olduğu için denetime düştü' : '')); }) }, 'Fotoğrafla bildir'))),
+      h('div', { class: 'card' }, h('div', { class: 'list' }, db.viol.map(v => h('div', { class: 'li' }, h('div', { class: 't' }, h('b', { class: 'mono' }, v.shopId), h('span', { class: 'small' }, v.text), h('br'), h('span', { class: 'muted small' }, fd(v.date) + (v.count > 1 ? ' · ' + v.count + '. kez' : ''))), v.status === 'giderildi' ? pill('Giderildi', 'ok') : h('button', { class: 'btn sm', onclick: act(() => { v.status = 'giderildi'; toast('Giderildi olarak işaretlendi'); }) }, 'Giderildi')))))];
+  } else {
+    const tot = {}; db.waste.forEach(w => { const k = w.type + '|' + w.unit; tot[k] = (tot[k] || 0) + w.qty; });
+    body = [h('div', { class: 'kpis' }, Object.keys(tot).map(k => kpi(k.split('|')[0], tot[k].toLocaleString('ru-RU') + ' ' + k.split('|')[1], 'Ekim'))),
+      tbl([['Tarih'], ['Dükkan'], ['Atık'], ['Miktar', 'r'], ['Alıcı']], db.waste.slice().reverse().map(w => h('tr', null, h('td', null, fd(w.date)), h('td', { class: 'mono' }, w.shopId), h('td', null, w.type), h('td', { class: 'r' }, w.qty + ' ' + w.unit), h('td', { class: 'muted' }, w.buyer)))),
+      h('p', { class: 'note' }, 'Toplama günleri: atık yağ ve akü salı, hurda ve talaş cuma. Lisanslı alıcı teslim fişi verir.')];
+  }
+  return [head('Ortak alan ve atık', 'Temizlik, ortak alan kullanımı ve atölye atıkları'), bar, body];
+}
+
+// ===== Sayfa: Duyurular =====
+function pgDuyuru() {
+  const db = S.db, m = { to: 'Hepsi', text: '' };
+  const trades = [...new Set(db.tenants.map(t => t.trade))].sort();
+  return [head('Duyurular', 'Kiracılara SMS ile gider'),
+    h('div', { class: 'card' }, h('h2', null, 'Yeni duyuru'), h('div', { class: 'form' },
+      h('label', { class: 'field' }, h('span', null, 'Kime'), h('select', { id: 'dt', onchange: e => m.to = e.target.value }, h('option', null, 'Hepsi'), h('optgroup', { label: 'Blok' }, BLOCKS.map(b => h('option', null, b[0] + ' blok'))), h('optgroup', { label: 'İş kolu' }, trades.map(x => h('option', null, x))))),
+      h('label', { class: 'field', style: 'grid-column:1/-1' }, h('span', null, 'Metin'), h('textarea', { id: 'dx', placeholder: 'ör. Cuma 16:00\'da çay ocağında esnaf toplantısı. Gündem: otopark düzeni.', oninput: e => m.text = e.target.value }))),
+      h('div', null, h('button', { class: 'btn pri', onclick: act(() => { if (!m.text.trim()) { toast('Metni yazın'); return; } const tg = m.to === 'Hepsi' ? db.tenants : m.to.endsWith(' blok') ? db.tenants.filter(t => t.shopId[0] === m.to[0]) : db.tenants.filter(t => t.trade === m.to); db.ann.unshift({ id: nid(), date: TODAY, to: m.to, text: m.text.trim(), read: tg.length }); toast('Duyuru ' + tg.length + ' kiracıya gönderildi'); }) }, 'Gönder'))),
+    h('div', { class: 'card' }, h('div', { class: 'list' }, db.ann.map(a => h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, a.to), h('span', { class: 'small' }, a.text), h('br'), h('span', { class: 'muted small' }, fd(a.date))), a.urgent ? pill('Acil · ' + a.read + ' kişi', 'bad') : pill(a.read + ' kişiye gitti', 'ok'))))) ];
+}
+
+// ===== Sayfa: Raporlar =====
+function pgRapor() {
+  const db = S.db, per = '2026-10', st = stats(), rows = db.inv.filter(i => i.period === per);
+  const acc = rows.reduce((a, i) => a + i.total, 0), col = rows.filter(i => i.paid).reduce((a, i) => a + i.total, 0);
+  const fl = db.faults.filter(f => f.status === 'kapandi'), avg = fl.length ? Math.round(fl.reduce((a, f) => a + f.closeH, 0) / fl.length) : 0;
+  const sent = db.report[per];
+  const line = (k, v) => h('tr', null, h('td', null, k), h('td', { class: 'r' }, v));
+  return [head('Raporlar', 'Hokimliğe aylık site raporu her ayın sonunda kendiliğinden hazırlanır', [sent ? pill('Gönderildi ' + fd(sent), 'ok') : h('button', { class: 'btn pri', onclick: act(() => { db.report[per] = TODAY; toast('Rapor Chirchiq shahar hokimligi\'ne gönderildi (PDF, örnek)'); }) }, 'Hokimliğe gönder')]),
+    h('article', { class: 'doc' },
+      h('div', { class: 'dh' }, h('div', null, h('span', { class: 'label' }, 'Aylık site raporu · ' + perName(per)), h('h2', null, 'Namuna küçük sanayi sitesi')), h('div', { class: 'small muted', style: 'text-align:right' }, 'Kime: Chirchiq shahar hokimligi', h('br'), 'İşletmeci: Namuna Servis MChJ', h('br'), 'Tarih: ' + fd(TODAY))),
+      h('div', { class: 'tw' }, h('table', null, h('tbody', null,
+        line('Dükkan sayısı', st.total), line('Kirada / boş / ilanda / kapalı', st.rented + ' / ' + db.shops.filter(s => s.status === 'bos').length + ' / ' + db.shops.filter(s => s.status === 'ilanda').length + ' / ' + db.shops.filter(s => s.status === 'kapali').length),
+        line('Doluluk', '%' + st.occ), line('Ay içinde açılan / kapanan işletme', '2 / 1'), line('Çalışan sayısı (beyan)', st.staff),
+        line('Kira ve ortak gider tahakkuku', som(acc)), line('Tahsilat', som(col) + ' (%' + pct(col, acc) + ')'), line('Toplam alacak', som(st.debt)),
+        line('Arıza: bildirilen / kapanan', db.faults.length + ' / ' + fl.length), line('Ortalama giderme süresi', avg + ' saat'),
+        line('Güvenlik olayı', db.incidents.length), line('Yangın tüpü kontrolü', st.extLate ? st.extLate + ' yerde gecikmede' : 'Zamanında'),
+        line('Atölye atığı (yağ / hurda)', db.waste.filter(w => w.type === 'Atık yağ').reduce((a, w) => a + w.qty, 0) + ' litre / ' + db.waste.filter(w => w.type === 'Hurda metal').reduce((a, w) => a + w.qty, 0) + ' kg')))),
+      h('p', { class: 'small' }, h('b', null, 'Notlar. '), 'Trafo bakımı 30 Ekim\'de yapılacak. ' + st.d60 + ' kiracıya ihtar süreci başladı. B blok arkasına ek aydınlatma ve kamera öneriliyor.'),
+      h('p', { class: 'sample' }, 'Rakamlar örnek veridir.'))];
+}
+
+// ===== Sayfa: Ayarlar =====
+function pgAyar() {
+  const st = S.db.settings;
+  const num = (id, label, key, suf) => h('label', { class: 'field' }, h('span', null, label), h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('input', { id, type: 'number', value: st[key], onchange: act(e => { st[key] = Math.max(0, Math.round(+e.target.value || 0)); toast(label + ' kaydedildi'); }) }), h('span', { class: 'muted small', style: 'white-space:nowrap' }, suf)));
+  return [head('Ayarlar', 'Site, işletmeci ve kira kuralları'),
+    h('div', { class: 'grid2' },
+      h('div', { class: 'card' }, h('h2', null, 'Site ve işletmeci'), h('dl', { class: 'kv' },
+        h('dt', null, 'Site'), h('dd', null, 'Namuna küçük sanayi sitesi (örnek)'), h('dt', null, 'Yer'), h('dd', null, 'Chirchiq, Toshkent viloyati'), h('dt', null, 'Alan'), h('dd', null, '5 ha · 6 blok · 180 dükkan · 27.000 m²'),
+        h('dt', null, 'Siteyi açan'), h('dd', null, 'Chirchiq shahar hokimligi'), h('dt', null, 'İşletmeci'), h('dd', null, 'Namuna Servis MChJ'), h('dt', null, 'İşletmecinin bağlı olduğu taraf'), h('dd', null, 'Hokimlik'), h('dt', null, 'Aylık rapor gider'), h('dd', null, 'Chirchiq shahar hokimligi'))),
+      h('div', { class: 'card' }, h('h2', null, 'Kira kuralları'), h('div', { class: 'form' }, num('s-kira', 'Liste kirası', 'kira', 'so’m / m² / ay'), num('s-vade', 'Son ödeme günü', 'vade', 'ayın günü'), num('s-tarif', 'Elektrik tarifesi', 'tarif', 'so’m / kWh'), num('s-h2', 'İkinci hatırlatma', 'h2', 'gün'), num('s-ihtar', 'İhtar yazısı', 'ihtar', 'gün')), h('p', { class: 'note' }, 'Yeni liste kirası yeni sözleşmelere ve yenilemelere uygulanır; süren sözleşmeler değişmez.')),
+      h('div', { class: 'card' }, h('h2', null, 'Kullanıcılar'), h('div', { class: 'list' }, USERS.map(u => h('div', { class: 'li' }, h('div', { class: 't' }, h('b', null, u.name), h('span', { class: 'muted small' }, u.role)), pill('Etkin', 'ok')))), h('p', { class: 'note' }, 'Küçük sitede bir kişiye birden çok rol verilebilir.')))];
+}
+
+// ===== Kabuk =====
+const PAGES = { bugun: pgBugun, plan: pgPlan, dukkan: pgDukkan, kira: pgKira, sayac: pgSayac, ariza: pgAriza, guvenlik: pgGuvenlik, ortak: pgOrtak, duyuru: pgDuyuru, rapor: pgRapor, ayar: pgAyar };
+function go(p) { S.page = p; S.q = ''; S.f = {}; window.scrollTo(0, 0); render(); }
+function navCount(k) {
+  const st = stats();
+  const m = { bugun: S.user === 'mudur' ? st.docs : 0, dukkan: st.apps, kira: st.d60, ariza: st.openF, guvenlik: st.missed + st.extLate, sayac: S.user === 'teknik' ? st.unread : 0 };
+  return m[k] || 0;
+}
+function login() {
+  const st = stats();
+  return h('div', { class: 'login' }, h('div', { class: 'lg-in' },
+    h('div', { class: 'topline' }, h('div', { class: 'brand' }, h('div', { class: 'mk' }, 'IQ'), h('b', null, 'IQPark Site')), h('span', { class: 'edtag' }, 'Küçük sanayi sitesi sürümü')),
+    h('div', { class: 'sitehead' }, h('h1', null, 'Namuna küçük sanayi sitesi'), h('div', { class: 'facts' }, h('span', null, 'Chirchiq'), h('span', null, '5 ha · 6 blok'), h('span', { class: 'num' }, st.rented + ' / ' + st.total + ' dükkan kirada'), h('span', null, 'İşletmeci: Namuna Servis MChJ'))),
+    h('div', { style: 'display:grid;gap:10px' }, h('span', { class: 'label' }, 'Kullanıcı seçin'), h('div', { class: 'ulist' }, USERS.map(u => h('button', { class: 'ucard', onclick: () => { S.user = u.id; S.page = ACCESS[u.id][0]; render(); } }, h('div', { class: 'av' }, u.ini), h('div', null, h('b', null, u.name), h('span', { class: 'rl' }, u.role), h('br'), h('span', { class: 'ds' }, u.ds)))))),
+    h('div', { class: 'lgfoot' }, h('button', { class: 'linkbtn', onclick: act(() => { S.db = newDB(); toast('Demo başa döndü'); }) }, 'Demoyu sıfırla')),
+    h('p', { class: 'sample', style: 'text-align:center' }, 'Demo · bütün kişi, işletme ve tutarlar örnektir')));
+}
+function shell() {
+  const u = USERS.find(x => x.id === S.user), acc = ACCESS[S.user];
+  const items = MENU.filter(m => acc.includes(m[0]));
+  const page = (PAGES[S.page] || pgBugun)();
+  const out = () => { S.user = null; S.modal = null; render(); };
+  return h('div', { class: 'shell' },
+    h('aside', { class: 'side' }, h('div', { class: 'brand' }, h('div', { class: 'mk' }, 'IQ'), h('b', null, 'IQPark Site')), h('p', { class: 'sname' }, 'Namuna küçük sanayi sitesi', h('br'), 'Küçük sanayi sitesi sürümü'),
+      items.length > 1 ? h('nav', { class: 'nav', 'aria-label': 'Menü' }, items.map(([k, l]) => { const c = navCount(k); return h('button', { class: S.page === k ? 'on' : '', onclick: () => go(k) }, h('span', null, l), c ? h('span', { class: 'cnt' + (k === 'kira' || k === 'guvenlik' ? ' bad' : '') }, c) : null); })) : null,
+      h('div', { class: 'me' }, h('div', null, h('b', null, u.name), h('br'), h('span', { class: 'muted' }, u.role)), h('div', { class: 'row' }, h('button', { class: 'btn sm', onclick: out }, 'Çıkış'), h('button', { class: 'btn sm', onclick: act(() => { S.db = newDB(); toast('Demo başa döndü'); }) }, 'Demoyu sıfırla')))),
+    h('div', { class: 'mtop' }, h('div', { class: 'row' }, h('div', { class: 'brand' }, h('div', { class: 'mk' }, 'IQ'), h('b', null, 'IQPark Site')), h('div', { class: 'row', style: 'flex-wrap:nowrap' }, h('span', { class: 'muted small' }, u.role), h('button', { class: 'btn sm', onclick: out }, 'Çıkış'))),
+      items.length > 1 ? h('nav', { class: 'mnav', 'aria-label': 'Menü' }, items.map(([k, l]) => h('button', { class: S.page === k ? 'on' : '', onclick: () => go(k) }, l))) : null),
+    h('main', { class: 'main' }, h('div', { class: 'main-in' }, page)));
+}
+function render() {
+  const a = document.activeElement, fid = a && a.id, sel = a && a.selectionStart != null ? [a.selectionStart, a.selectionEnd] : null;
+  const root = document.getElementById('app');
+  const view = S.user ? shell() : login();
+  const nodes = [view];
+  if (S.modal) nodes.push(h('div', { class: 'ov', onclick: e => { if (e.target.classList.contains('ov')) { S.modal = null; render(); } } }, h('div', { class: 'modal', role: 'dialog', 'aria-modal': 'true' }, h('div', { class: 'mh' }, h('h2', null, S.modal.title), h('button', { class: 'x', 'aria-label': 'Kapat', onclick: () => { S.modal = null; render(); } }, '×')), S.modal.body())));
+  if (S.toast) nodes.push(h('div', { class: 'toast', role: 'status' }, S.toast));
+  root.replaceChildren(...nodes);
+  if (fid) { const el = document.getElementById(fid); if (el && el.tagName === 'INPUT' && el.type === 'text') { el.focus(); if (sel) try { el.setSelectionRange(sel[0], sel[1]); } catch (e) { } } }
+}
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && S.modal) { S.modal = null; render(); } });
+render();
+</script>
+
+</body></html>

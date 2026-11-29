@@ -1,0 +1,153 @@
+<title>IQ Suite Yapısı</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Zihin haritası: ortada IQ Suite ve çekirdek halkası, çevrede aşama renginde sekiz ürün dalı, köşede ayrı IQPark */
+:root{
+  --bg:#f3f6f8; --panel:#ffffff; --fg:#14212a; --muted:#5a6b76; --line:#d3dce2;
+  --core:#14212a; --core-fg:#ffffff; --disc:#e4ecf0; --chip:#ffffff; --chip-fg:#14212a;
+  --s1:#0e8a8a; --s2:#3a5ccc; --s3:#d9860b; --s4:#b03a7a;
+  --s1-soft:#d9f1f0; --s2-soft:#e1e8fb; --s3-soft:#fbeed8; --s4-soft:#f6e0ec;
+  --park:#e7ebee;
+  --display:"Sora",system-ui,sans-serif; --sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f161b; --panel:#151f26; --fg:#e7eef2; --muted:#98a8b2; --line:#2d3c46;
+  --core:#e7eef2; --core-fg:#0f161b; --disc:#1c2a33; --chip:#0f161b; --chip-fg:#e7eef2;
+  --s1:#3fc4c2; --s2:#7d98f0; --s3:#f0aa3c; --s4:#e173b0;
+  --s1-soft:#123534; --s2-soft:#1b2648; --s3-soft:#3a2a10; --s4-soft:#3a1a2c;
+  --park:#1c262d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f161b; --panel:#151f26; --fg:#e7eef2; --muted:#98a8b2; --line:#2d3c46;
+  --core:#e7eef2; --core-fg:#0f161b; --disc:#1c2a33; --chip:#0f161b; --chip-fg:#e7eef2;
+  --s1:#3fc4c2; --s2:#7d98f0; --s3:#f0aa3c; --s4:#e173b0;
+  --s1-soft:#123534; --s2-soft:#1b2648; --s3-soft:#3a2a10; --s4-soft:#3a1a2c;
+  --park:#1c262d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans)}
+.wrap{max-width:1180px;margin:0 auto;padding-block:26px 40px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:16px}
+h1{font-family:var(--display);font-size:30px;font-weight:800;margin:0;letter-spacing:-.01em;text-wrap:balance}
+.sub{margin:0;color:var(--muted);font-size:15px;max-width:68ch;line-height:1.5}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.legend i{width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-style:normal;font-weight:700;font-size:12px;font-family:var(--display)}
+.scroll{overflow-x:auto;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+svg{display:block;width:100%;min-width:920px;height:auto}
+svg text{font-family:var(--sans)}
+.prod{cursor:default}
+.prod .branch{transition:stroke-width .2s}
+.prod:hover .branch{stroke-width:9}
+.prod:hover .node{filter:brightness(1.08)}
+@media (prefers-reduced-motion:reduce){.prod .branch{transition:none}}
+</style>
+
+<div class="wrap">
+  <h1>IQ Suite ürün ailesi</h1>
+  <p class="sub">Ortada IQSite'tan alınan ortak çekirdek var. Yedi ürün bu çekirdekten dal olarak çıkar ve yalnız kendi farkını ekler. Renk, yapım sırasını gösterir. IQPark ayrı yürür.</p>
+  <div class="legend">
+    <span><i style="background:var(--s1)">1</i>Önce IQSite</span>
+    <span><i style="background:var(--s2)">2</i>IQCenter, IQHome</span>
+    <span><i style="background:var(--s3)">3</i>IQCity</span>
+    <span><i style="background:var(--s4)">4</i>IQPort, IQTech, IQOffice</span>
+  </div>
+  <div class="scroll"><svg id="map" role="img" aria-label="IQ Suite zihin haritası"></svg></div>
+</div>
+
+<script>
+const products=[
+  {n:"IQSite",t:"Küçük sanayi siteleri",s:1,leaves:["Çekirdek buradan çıkar","İlk biten ürün"]},
+  {n:"IQCenter",t:"AVM, pazar, ticaret merkezi",s:2,leaves:["+ mağaza","+ ciro kirası"]},
+  {n:"IQHome",t:"Konut siteleri",s:2,leaves:["+ daire","+ aidat"]},
+  {n:"IQCity",t:"Konut ve işyeri karma",s:3,leaves:["+ konut katmanı","+ işyeri katmanı"]},
+  {n:"IQPort",t:"Lojistik, serbest bölge",s:4,leaves:["+ depo","+ tır randevusu","+ kantar"]},
+  {n:"IQTech",t:"Teknopark",s:4,leaves:["+ kuluçka","+ girişimler"]},
+  {n:"IQOffice",t:"İş merkezi, plaza",s:4,leaves:["+ ofis katları"]}
+];
+const core=["Alan ve dükkân","Kiracı","Kira ve tahsilat","Sayaç","Arıza ve bakım","Güvenlik","Duyuru","Rapor"];
+const NS="http://www.w3.org/2000/svg", svg=document.getElementById("map");
+const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);(p||svg).appendChild(e);return e};
+const txt=(s,a,p)=>{const e=el("text",a,p);e.textContent=s;return e};
+const W=t=>t.getComputedTextLength();
+
+function draw(){
+  svg.textContent="";
+  const cx=600, cy=400, RX=340, RY=262, DISC=178, RING=132;
+  const gBranch=el("g",{}), gDisc=el("g",{}), gTop=el("g",{});
+
+  // çekirdek diski
+  el("circle",{cx,cy,r:DISC,fill:"var(--disc)"},gDisc);
+  el("circle",{cx,cy,r:RING,fill:"none",stroke:"var(--line)","stroke-width":1.5,"stroke-dasharray":"3 5"},gDisc);
+  core.forEach((c,i)=>{
+    const a=(-90+22.5+i*45)*Math.PI/180, x=cx+RING*Math.cos(a), y=cy+RING*Math.sin(a);
+    const g=el("g",{},gDisc);
+    const r=el("rect",{fill:"var(--chip)",stroke:"var(--line)",rx:13,height:26},g);
+    const t=txt(c,{x,y:y+4.5,"text-anchor":"middle","font-size":12,"font-weight":500,fill:"var(--chip-fg)"},g);
+    const w=W(t)+20; r.setAttribute("width",w); r.setAttribute("x",x-w/2); r.setAttribute("y",y-13);
+  });
+  el("circle",{cx,cy,r:66,fill:"var(--core)"},gDisc);
+  txt("IQ Suite",{x:cx,y:cy+2,"text-anchor":"middle","font-family":"Sora,system-ui,sans-serif","font-size":22,"font-weight":800,fill:"var(--core-fg)"},gDisc).style.fontFamily="var(--display)";
+  txt("ortak çekirdek",{x:cx,y:cy+22,"text-anchor":"middle","font-size":11.5,fill:"var(--core-fg)",opacity:.75},gDisc);
+
+  // ürün dalları
+  products.forEach((p,i)=>{
+    const ang=(-90+i*360/products.length)*Math.PI/180, dx=Math.cos(ang), dy=Math.sin(ang);
+    const px=cx+RX*dx, py=cy+RY*dy, col=`var(--s${p.s})`, soft=`var(--s${p.s}-soft)`;
+    const g=el("g",{class:"prod"},gBranch);
+    const sx=cx+(DISC-4)*dx, sy=cy+(DISC-4)*dy;
+    const horiz=Math.abs(dx)>0.3;
+    const c1x=sx+dx*70, c1y=sy+dy*70;
+    const c2x=horiz?px-Math.sign(dx)*90:px, c2y=horiz?py:py-Math.sign(dy)*60;
+    el("path",{class:"branch",d:`M${sx},${sy} C${c1x},${c1y} ${c2x},${c2y} ${px},${py}`,stroke:col,"stroke-width":6,fill:"none","stroke-linecap":"round",opacity:.85},g);
+
+    // düğüm
+    const ng=el("g",{class:"node"},g);
+    const nr=el("rect",{rx:28,height:56,fill:col},ng);
+    const tn=txt(p.n,{y:py-2,"font-size":19,"font-weight":800,fill:"#fff"},ng); tn.style.fontFamily="var(--display)";
+    const tt=txt(p.t,{y:py+16,"font-size":11.5,fill:"#fff",opacity:.9},ng);
+    const inner=Math.max(W(tn),W(tt)), nw=inner+34+30;
+    const nx=px-nw/2;
+    nr.setAttribute("x",nx); nr.setAttribute("y",py-28); nr.setAttribute("width",nw);
+    el("circle",{cx:nx+22,cy:py,r:13,fill:"#fff"},ng);
+    txt(String(p.s),{x:nx+22,y:py+4.5,"text-anchor":"middle","font-size":13,"font-weight":800,fill:col},ng);
+    tn.setAttribute("x",nx+44); tt.setAttribute("x",nx+44);
+
+    // yapraklar
+    const side=horiz?Math.sign(dx):1, n=p.leaves.length, gap=34;
+    p.leaves.forEach((L,j)=>{
+      let lx,ly,anchorX,anchorY;
+      if(horiz){
+        ly=py+(j-(n-1)/2)*gap; lx=px+side*(nw/2+46);
+        anchorX=px+side*nw/2; anchorY=py;
+      }else{
+        const sgn=j%2===0?1:-1;
+        lx=px+sgn*(nw/2+46); ly=py+(n>1?0:0)+(Math.floor(j/2))*gap; anchorX=px+sgn*nw/2; anchorY=py;
+      }
+      const lsd=horiz?side:(j%2===0?1:-1);
+      const lg=el("g",{},g);
+      const lr=el("rect",{rx:14,height:28,fill:soft,stroke:col,"stroke-width":1.2},lg);
+      const lt=txt(L,{y:ly+4.5,"font-size":12.5,"font-weight":600,fill:col},lg);
+      const lw=W(lt)+24, lx0=lsd>0?lx:lx-lw;
+      lr.setAttribute("x",lx0); lr.setAttribute("y",ly-14); lr.setAttribute("width",lw);
+      lt.setAttribute("x",lx0+12);
+      const ex=lsd>0?lx0:lx0+lw, mx=(anchorX+ex)/2;
+      el("path",{d:`M${anchorX},${anchorY} C${mx},${anchorY} ${mx},${ly} ${ex},${ly}`,stroke:col,"stroke-width":2,fill:"none",opacity:.7},g).parentNode.insertBefore(g.lastChild,g.firstChild.nextSibling);
+    });
+  });
+
+  // IQPark: ayrı
+  const bb0=gBranch.getBBox();
+  const pk=el("g",{},gTop);
+  const px0=bb0.x, py0=bb0.y-112;
+  const pr=el("rect",{x:px0,y:py0,rx:16,height:92,fill:"var(--park)",stroke:"var(--muted)","stroke-width":1.4,"stroke-dasharray":"6 5"},pk);
+  txt("AYRI PROJE",{x:px0+18,y:py0+24,"font-size":11,"font-weight":600,"letter-spacing":".08em",fill:"var(--muted)"},pk);
+  const pn=txt("IQPark",{x:px0+18,y:py0+50,"font-size":21,"font-weight":800,fill:"var(--fg)"},pk); pn.style.fontFamily="var(--display)";
+  const pt=txt("Büyük sanayi bölgeleri · fabriq geliştiriyor",{x:px0+18,y:py0+72,"font-size":12,fill:"var(--muted)"},pk);
+  pr.setAttribute("width",Math.max(W(pn),W(pt))+36);
+
+  const bb=svg.getBBox(), pad=24;
+  svg.setAttribute("viewBox",`${bb.x-pad} ${bb.y-pad} ${bb.width+2*pad} ${bb.height+2*pad}`);
+}
+draw();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
+</script>

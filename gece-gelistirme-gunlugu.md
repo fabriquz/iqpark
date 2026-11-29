@@ -1,0 +1,630 @@
+# IQPark gece geliştirme günlüğü
+
+Amaç: platformu bölgelere ve hokimliklere satışa hazırlamak. Her turda en değerli tek iyileştirme seçilir, uygulanır, test edilir ve yayınlanır.
+Platform: https://claude.ai/artifact/SmhCtySbwbBh4hhk39PAgp
+
+Sabit kararlar: giriş formu yok, açılışta yalnız kullanıcı kartları; fabriq'e yazarken 🟢 iş, 🟡 soru.
+
+## Tur 1 · v99 · Viloyat hokimligi panosu (23.10.2026, 22:55)
+
+**Ne yapıldı**
+- Yeni kullanıcı: Farhod Usmonov, hokim yardımcısı (yatırımlar), Demo Viloyat 1. Hokimlik sürümünde "Viloyat hokimligi" sekmesinde ve "Sık kullanılanlar"da.
+- Hokim yalnız kendi ilindeki 3 bölgeyi görür (A, B, C); bölge seçicide başka bölge çıkmaz.
+- Hokimlik panosu:
+  - 7 renkli gösterge: bölge, faal firma, istihdam, yatırım, ortalama doluluk, açık arıza, teşvik riski.
+  - Bölge karnesi: her bölgeye 0-100 puan (doluluk, firma başına yatırım, açık arıza, teşvik riski), yeşil/sarı/kırmızı halka, "Bölgeyi incele" ile salt okunur bölge panosuna geçiş.
+  - Hokimlik gündemi: veriden çıkan, hokimliğin araya girmesi gereken konular (yükümlülükte gecikmiş firmalar, birikmiş arızalar, boş parseller, bitecek sözleşmeler), önem sırasına göre ilk 6.
+  - "Yapay zekâ ile haftalık brif" düğmesi (YZ yoksa yerel özet) ve "Karneyi indir (CSV)".
+- TR/EN/RU/UZ çevirileri eklendi.
+
+**Neden:** Satış stratejisinde valilikler (hokimiyat) 2. hedef müşteri, ama platformda hokimlik rolü ve ekranı yoktu. Hokimliğe yapılacak demoda artık "sizin ilinizin ekranı" gösterilebiliyor.
+
+**Test:** Tüm sayfa testleri (EN/RU/UZ, 1280 ve 400 px) hatasız. Kalan Türkçe satırlar yalnız demo bölge adları.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/13-hokimlik-panosu.png
+
+## Tur 2 · v100 · Satış toplantısı için tanıtım turu (23.10.2026, 23:25)
+
+**Ne yapıldı**
+- Kullanıcı seçim ekranının üstüne "Tanıtım turu · Turu başlat" şeridi eklendi.
+- Tur, platformu bir hikâye gibi anlatır; her adımda başka bir kullanıcıyla girip onun ekranını açar, altta renkli bir anlatım kartı gösterir (ilerleme çubuğu, adım noktaları, Geri / Sonraki adım / Turu bitir).
+- Hokimlik sürümü, 7 adım: hokimlik panosu → Bakanlık masası → bölge müdürü masası → yatırımcı → operasyon merkezi (YZ önerili saha takip) → saha ekibi uygulaması → firma portalı.
+- Operatör sürümü, 6 adım: işletmeci şirket → kiralama → saha müdürü → operasyon merkezi → saha ekibi → kiracı firma.
+- Tur bitince kullanıcı seçim ekranına döner. TR/EN/RU/UZ çevirileri var.
+
+**Neden:** Hokimlik ve bölge toplantısında satış yapan kişinin platformu dağılmadan, 5 dakikada baştan sona gösterebilmesi için. Müşteri her rolün ekranını sırayla görüyor.
+
+**Test:** İki sürümde, masaüstü ve telefonda turun her adımı açıldı; tüm sayfa testleri hatasız, taşma yok.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/14-tanitim-turu.png, /mnt/project-files/iqpark/ekranlar/15-tur-baslat.png
+
+## Tur 3 · v101 · Hokimlik talimatları: hokimlik ile bölge arasında kapalı döngü (23.10.2026, 23:55)
+
+**Ne yapıldı**
+- Hokimlik gündemindeki her konunun yanında "Bölgeye talimat ver" düğmesi: konu, talimat metni ve süre (gün) girilip gönderilir.
+- Talimat bölge müdürünün masasında en üstte "Hokimlik talimatları" olarak çıkar; müdür "Yanıtla" ile ne yaptığını yazar.
+- Hokimlik panosunda "Verilen talimatlar" listesi: Bölgede / Yanıt geldi / Kapandı durumları, son gün, süresi geçenler kırmızı. Yanıt gelince hokim "Uygun, kapat" ya da "Yeterli değil, geri gönder" der (7 gün yeni süre).
+- Her adım denetim izine yazılır. Demo için 2 hazır talimat var (biri yanıtlanmış). TR/EN/RU/UZ çevirileri var.
+
+**Neden:** Hokimliğin en çok sorduğu şey "verdiğim görev yapıldı mı?". Pano yalnız izlemekle kalmıyor, hokimliği bölgelerle çalışan bir yönetim aracına çeviriyor; kâğıt yazı ve telefon takibinin yerine geçiyor.
+
+**Test:** Hokim talimat verdi → bölge müdürü masasında gördü ve yanıtladı → hokim panosunda "Yanıt geldi" çıktı. Tüm sayfa testleri hatasız.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/16-hokimlik-talimatlari.png, /mnt/project-files/iqpark/ekranlar/17-mudur-masasi-talimat.png
+
+## Tur 4 · v102 · Hokime yazdırılabilir aylık rapor (24.10.2026, 00:25)
+
+**Ne yapıldı**
+- Hokimlik panosuna "Aylık rapor" düğmesi. Tek sayfalık A4 rapor açılır:
+  - Başlık: il, ay, hazırlayan.
+  - 7 gösterge.
+  - Renkli puanlı bölge karnesi tablosu ve doluluk çubukları.
+  - Hokimlik gündemi, verilen talimatların durumu (bölgede / yanıt geldi / kapandı / süresi geçti).
+  - Özet ve öneriler: yapay zekâ brifi alındıysa o, yoksa yerel özet.
+- "Yazdır / PDF olarak kaydet" yalnız raporu yazdırır (menü ve düğmeler çıkmaz). Tarayıcı yazdırmaya izin vermezse "Raporu indir (HTML)" ile dosya iner.
+- TR/EN/RU/UZ çevirileri var.
+
+**Neden:** Hokimlikte kararlar toplantıda, kâğıt üzerinde konuşuluyor. Hokim yardımcısının platformdan tek tıkla toplantı raporu alması, platformun her ay masaya gelmesini sağlar; satışta da "rapor hazırlamaya harcanan günler biter" mesajını somutlaştırır.
+
+**Test:** Rapor A4 PDF olarak basıldı (örnek PDF aşağıda). Üç dilde çeviri kontrolü ve tüm sayfa testleri hatasız.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/18-hokim-aylik-rapor-1.png, örnek PDF: /mnt/project-files/iqpark/ekranlar/18-hokim-aylik-rapor.pdf
+
+## Tur 5 · v103 · Yıllık iş yeri ve yatırım planı, gerçekleşme (24.10.2026, 00:55)
+
+**Ne yapıldı**
+- Hokimlik panosuna "2026 planı ve gerçekleşme" bölümü:
+  - İstihdam (iş yeri) ve yatırım için büyük ilerleme çubukları (%), üzerinde "bugüne kadar beklenen" çizgisi (Ekim için %83).
+  - Renk mantığı: beklenenin üstü yeşil, en fazla 15 puan altı sarı, daha altı kırmızı.
+  - Her gösterge için ocak-aralık çizgi grafiği: gerçekleşen (mavi alan) ve plan (kesikli çizgi).
+  - Bölge bölge plan tablosu: iş yeri ve yatırımda gerçekleşen / plan / %.
+- "Planı düzenle": hokim her bölgenin iş yeri ve yatırım hedefini değiştirir, denetim izine yazılır.
+- Aylık rapora plan satırı eklendi. Telefonda tablo alt alta dizilir. TR/EN/RU/UZ çevirileri var.
+
+**Neden:** Özbekistan'da hokimliğin bölgelerden ilk istediği şey yıllık iş yeri ve yatırım planına uyum. Panonun "planın yüzde kaçı tuttu, hangi bölge geride" sorusunu tek bakışta cevaplaması hokimlik satışında en güçlü argüman.
+
+**Not:** Plan rakamları ve aylık seri demo verisidir (bugünkü değerlerden türetildi); gerçek kurulumda hokimlik planı ve aylık bölge raporları kullanılır.
+
+**Test:** Plan düzenleme kaydediliyor ve tabloya yansıyor; 400 px'te taşma giderildi; tüm sayfa testleri hatasız, taşma yok.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/19-hokimlik-plan-gerceklesme.png
+
+## Tur 6 · v104 · Telegram ve SMS bildirimleri (24.10.2026, 01:30)
+
+**Ne yapıldı**
+- Entegrasyonlar sayfasının başına "Telegram ve SMS bildirimleri" bölümü:
+  - Bağlı bot (@IQParkUz_bot), abone sayısı, bugün gönderilen mesaj ve SMS sayısı.
+  - Olay tablosu: yeni arıza, iş emri, hokimlik talimatı, fatura hatırlatması, başvuru adımı, imza bekleyen evrak. Her biri için kime gittiği ve Telegram / SMS kutucukları.
+  - Telegram görünümlü telefon önizlemesi: gelen mesajlar, alıcı, saat, "Platformda aç / Yanıtla" düğmeleri; "Test mesajı gönder".
+- Platformdaki gerçek olaylar (ör. hokimin talimatı, yeni iş emri) denetim izine yazıldığı anda bota da düşer ve önizlemede görünür.
+- Firma portalının başına "Bildirimleri Telegram'dan alın · Telegram'ı bağla" kartı.
+- TR/EN/RU/UZ çevirileri var.
+
+**Neden:** Özbekistan'da iş yazışmasının çoğu Telegram'da. "Firmalar ve saha ekipleri uygulama kurmadan Telegram'dan takip eder" bölgeler ve hokimlikler için hemen anlaşılan, güçlü bir yerel avantaj.
+
+**Not:** Gönderim demo amaçlı; gerçek bot ve SMS operatörü bağlantısı kurulumda yapılır.
+
+**Test:** Hokim talimat verdi → bölge müdürünün Entegrasyonlar sayfasında "Hokimlik talimatı ve yanıtı · HT-3" mesajı çıktı; test mesajı ve firma Telegram bağlama çalışıyor; tüm sayfa testleri hatasız.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/20-telegram-bildirimleri.png, /mnt/project-files/iqpark/ekranlar/21-firma-telegram.png
+
+## Tur 7 · v105 · Demonun her koşulda açılması (24.10.2026, 02:10)
+
+**Ne yapıldı**
+- **Hata düzeltildi:** Demo verisi bütün izleyiciler arasında ortak tutuluyor. Daha önce açılmış bir demoda hokimlik kullanıcısı (Farhod Usmonov) kayıtlı veride olmadığı için karta basınca "Kullanıcı adı veya parola hatalı" çıkabilirdi; il bilgisi de eski kalıyordu. Artık açılışta eksik demo kullanıcıları ve il bilgisi eklenir, kimsenin yaptığı iş silinmez.
+- Tanıtım turunun metinleri yeni ekranları anlatacak şekilde güncellendi: hokimlik adımı plan, talimat ve aylık raporu; operasyon adımı Telegram bildirimlerini söylüyor.
+- Kontrol: 48 demo kullanıcısının hepsiyle tek tek girildi, hepsi hatasız açıldı.
+
+**Neden:** Satış toplantısında demonun bir kez bile hata vermesi güveni bozar. Gece eklenen yeni ekranlar ortak demo verisinde de çalışmalı.
+
+**Test:** Eski veriyi taklit eden kayıtla açılış (hokimlik kullanıcısı silinmiş, iller eski) → hokimlik panosu 3 bölgeyle açıldı. Tur iki sürümde baştan sona geçti; tüm sayfa testleri hatasız.
+
+## Tur 8 · v106 · Hokimlik panosunda il haritası (24.10.2026, 02:40)
+
+**Ne yapıldı**
+- Hokimlik panosunda göstergelerin hemen altına "Demo Viloyat 1 · il haritası":
+  - İl sınırı, nehir, yollar, il merkezi ve tumanlar şematik olarak çiziliyor.
+  - Her bölge bir daire: renk puana göre (yeşil / sarı / kırmızı), büyüklük istihdama göre. İçinde puan, altında ad, iş yeri sayısı ve doluluk yazıyor.
+  - Daireye basınca (ya da klavyeyle Enter) o bölgenin panosu salt okunur açılır.
+  - Altında renk ve büyüklük açıklaması.
+- TR/EN/RU/UZ çevirileri var. Telefonda taşma yok.
+
+**Neden:** Hokimlik toplantılarında ilk bakılan şey harita. "İlinizin bölgeleri haritada, hangisi iyi hangisi geride" görüntüsü demoda en akılda kalan ekran olur.
+
+**Not:** Harita şematik demo çizimidir; gerçek kurulumda ilin gerçek sınırı ve bölge koordinatları kullanılır (Başarsoft CBS ortaklığıyla da yapılabilir).
+
+**Test:** Masaüstü ve 400 px, TR ve UZ; daireye basınca bölge panosu açıldı; tüm sayfa testleri hatasız.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/22-hokimlik-il-haritasi.png
+
+## Tur 9 · v107 · Viloyat yatırım vitrini (24.10.2026, 03:15)
+
+**Ne yapıldı**
+- "Demo Viloyat 1 · Yatırım vitrini" adında, giriş gerektirmeyen yeni bir yatırımcı sayfası yapıldı. İlin bütün bölgelerindeki boş parseller tek sayfada görünüyor.
+  - Başta il özeti var: bölge sayısı, boş parsel, hazır alan (ha), faal firma ve çalışan sayısı.
+  - Her bölge için bir kart var: boş parsel, boş alan, faal firma ve doluluk.
+  - Boş parsel listesi bölgeye, büyüklüğe ve sıralamaya göre süzülebiliyor. "Bu parsel için başvur" o bölgenin sitesinde InvestPark başvurusunu açıyor; parsel ve alan önceden dolu geliyor.
+  - "Neden bu il" bölümü dört maddeden oluşuyor: teşvik, hazır altyapı, çevrimiçi başvuru ve hokimlik desteği.
+  - "Bölgeyi yerinde görün" formuyla bölge gezisi istenebiliyor. Talep, seçilen bölgenin başvuru listesine "Bölge gezisi talebi" notuyla düşüyor.
+- Sayfaya iki yerden giriliyor: hokimlik panosundaki "Yatırım vitrini" düğmesi ve giriş ekranının altındaki "Viloyat yatırım vitrini" bağlantısı.
+- TR/EN/RU/UZ çevirileri yapıldı. Telefonda parseller iki sütunda görünüyor, önce 12 tanesi listeleniyor, gerisi "Bütün boş parselleri göster" ile açılıyor.
+
+**Neden:** Hokimliğin yatırımcıya göstereceği tek bir "il vitrini" yoktu; yatırımcı her bölgenin sitesini ayrı ayrı gezmek zorundaydı. Hokimlikler yatırımcı günleri ve yurt dışı tanıtımlar düzenliyor; bu sayfa o toplantılarda paylaşılacak tek bağlantı olur. Ayrıca gelen talepler doğrudan bölgelerin başvuru listesine düştüğü için satışta "yatırımcı adayı kaybolmaz" mesajı veriliyor.
+
+**Test:** Parsel başvurusunda form dolu açıldı. Gezi talebi bölgenin başvurularına düştü. Masaüstü, 400 px ve EN denendi, taşma yok; tüm sayfa testleri ve 48 kullanıcı girişi denendi.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/23-viloyat-yatirim-vitrini.png, /mnt/project-files/iqpark/ekranlar/24-vitrin-telefon.png
+
+## Tur 10 · v108 · Hokimlik panosunda yatırımcı talepleri (24.10.2026, 03:45)
+
+**Ne yapıldı**
+- Hokimlik panosunda, plan ve gerçekleşme bölümünün altına "Yatırımcı talepleri" bölümü eklendi:
+  - İlin bütün bölgelerine gelen başvurular bir huni olarak görünüyor: toplam, yeni, incelemede, onaylandı ve "3 günden uzun yanıtsız" (kırmızı).
+  - Talepler kaynağına göre bir şeritte ayrılıyor: Yatırım vitrini, InvestPark, bölge sitesi, doğrudan. Toplam talep edilen yatırım tutarı da gösteriliyor.
+  - Son 6 talep listeleniyor ve yanıtsız kalanlar en üstte. Her satırda firma, faaliyet, tutar, bölge, kaç gün önce geldiği ve durumu yazıyor.
+  - Gecikmiş talepte "Bölgeye hatırlat" düğmesi var. Basınca hazır metinli hokimlik talimatı açılıyor ve bölge müdürünün masasına düşüyor.
+  - "Vitrini aç" düğmesi var.
+- Vitrinden gelen gezi talepleri artık "Yatırım vitrini" kaynağıyla işaretleniyor.
+- Ortak demo verisine B ve C bölgeleri için örnek talepler eklendi; bunların biri 5 gündür yanıtsız.
+- Düzeltme: B ve C bölgelerindeki hazır örnek başvurular A ile aynı firma adlarını taşıyordu. İl görünümünde aynı firma üç kez çıkıyordu; adlar ayrıldı.
+- Düzeltme: Entegrasyonlar sayfasındaki InvestPark açıklaması EN/RU/UZ'de Türkçe kalıyordu; çevirisi bağlandı.
+
+**Neden:** Hokimliğin en çok sorduğu soru "yatırımcı geldi mi, ne oldu?". Vitrin talep topluyor; bu bölüm de talebin bölgede bekleyip kaybolmadığını gösteriyor ve hokimliğe tek tıkla müdahale imkânı veriyor. Satışta "hiçbir yatırımcı adayı kaybolmaz" cümlesinin ekrandaki karşılığı bu.
+
+**Test:** "Bölgeye hatırlat" ile talimat gönderildi, satır "Talimat verildi" oldu. TR/EN/UZ ve 400 px denendi, taşma yok. Tüm sayfa testleri ve 48 kullanıcı girişi hatasız geçti.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/25-hokimlik-yatirimci-talepleri.png
+
+## Tur 11 · Sabah raporu hazırlandı (24.10.2026, 04:15)
+
+**Ne yapıldı**
+- Sabah için görsel ve sesli bir rapor sayfası hazırlandı: https://claude.ai/artifact/Vp7nC1cgRVrTwMMj47NsnN
+  - En üstte gecenin sayıları ve üç cümlelik sabah özeti var.
+  - Hokimlik toplantısı için önerilen 6 adımlı demo sırası yer alıyor.
+  - 10 turun her biri saati, sürümü, ne yapıldığı, nedeni ve ekran görüntüsüyle anlatılıyor.
+  - "Sesli dinle" düğmesi yaklaşık 2 dakikalık Türkçe özeti tarayıcı sesiyle okuyor.
+  - Sonda "Senden gerekenler" bölümü var.
+- Platformda değişiklik yapılmadı; son sürüm v108.
+
+**Neden:** fabriq sabah "ne yaptın" diye sorduğunda görsel ya da sesli rapor istedi. Rapor hazır olunca sonraki turlar da bu sayfaya eklenecek.
+
+## Tur 12 · v109 · Tanıtım turuna yatırım vitrini adımı (24.10.2026, 04:40)
+
+**Ne yapıldı**
+- Hokimlik sürümündeki tanıtım turuna, hokimlik panosundan hemen sonra gelen ikinci bir adım eklendi: "Yatırım vitrini: ilin boş parselleri tek bağlantıda". Tur artık 8 adım.
+- Hokimlik adımının anlatımına "yanıtsız kalan yatırımcı taleplerini görür" eklendi.
+- Tur çubuğu vitrin sayfasında da duruyor. Geri ve ileri geçişler sorunsuz.
+- TR/EN/RU/UZ çevirileri yapıldı. Sabah raporu güncellendi.
+
+**Neden:** Gece eklenen vitrin ve talep hunisi turda yoktu. Satış toplantısında en güçlü sıra şu: hokime önce kendi panosu, ardından yatırımcının gördüğü il vitrini.
+
+**Test:** Tur iki sürümde ve telefonda baştan sona geçti. Tüm sayfa testleri hatasız.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/26-tur-vitrin-adimi.png
+
+## Tur 13 · v110 · Hokimlik panosu telefonda okunur (24.10.2026, 05:05)
+
+**Ne yapıldı**
+- Telefonda il haritası okunur hale getirildi:
+  - Bölge adları ve puanlar büyüdü, il merkezi adı da büyüdü.
+  - Tuman adları ve küçük alt yazılar gizlendi.
+- Telefonda göstergeler iki sütunda daha sıkı duruyor; tek kalan kart tam genişlik.
+- Plan ve gerçekleşme grafiğindeki ay adları telefonda okunur boyuta getirildi.
+- Bütün yeni ekranlar (hokimlik panosu, yatırımcı talepleri, vitrin) karanlık temada kontrol edildi; sorun çıkmadı.
+
+**Neden:** Hokim ve yardımcıları panoya çoğunlukla telefondan bakar. Önceden harita yazıları telefonda 6 piksele düşüyordu.
+
+**Test:** 390 px ekran görüntüsü kontrol edildi. Tüm sayfa testleri hatasız, taşma yok.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/27-hokimlik-telefon.png
+
+## Tur 14 · v111 · Aylık rapor ve brifte yatırımcı talepleri (24.10.2026, 05:35)
+
+**Ne yapıldı**
+- Hokimlik aylık raporuna (A4) "Yatırımcı talepleri" bölümü eklendi. Bölümde toplam, yeni, incelemede, onaylanan ve vitrinden gelen talepler ile talep edilen yatırım yer alıyor; 3 günden uzun yanıtsız kalan talepler de firma ve bölge adıyla listeleniyor.
+- Haftalık brifin sonuna talep satırı eklendi. Yapay zekâ brifine giden veri de artık talep sayılarını ve gecikmiş talepleri içeriyor.
+- TR/EN/RU/UZ çevirileri yapıldı.
+
+**Neden:** Gece eklenen vitrin ve talep hunisi yalnızca ekrandaydı. Hokime basılı giden raporda ve haftalık brifte de "yatırımcı geldi mi, ne oldu" sorusunun cevabı olmalı.
+
+**Test:** TR ve EN'de brif ve rapor kontrol edildi, PDF çıktısı hatasız. Tüm sayfa testleri hatasız.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/28-aylik-rapor-yatirimci-talepleri.png
+
+## Düzeltme · v112 · Sürümün adı "Hokimlik sürümü" (24.10.2026, 07:05)
+
+- fabriq'in uyarısıyla düzeltildi: platform sürümü her yerde "Hokimlik sürümü" diye konuşulmuştu ama ekranda hâlâ "Bakanlık sürümü" yazıyordu.
+- Değişen yerler: sürüm seçim kartı, üst çubuktaki sürüm etiketi, bölge türleri paneli ve hesap uyarıları. TR/EN/RU/UZ çevirileri de güncellendi.
+- Kart artık "1 · Hokimliğe ve bakanlığa satıldığında · Hokimlik sürümü" diye başlıyor. Maddeleri: hokimlik il panosu, bölge müdürlükleri, il yatırım vitrini.
+- Kullanıcı seçimindeki "Bakanlık" sekmesi kaldı; o sekme bakanlık çalışanlarının kartlarını gösteriyor.
+- Test: Tüm sayfa testleri ve 48 kullanıcı girişi hatasız geçti.
+
+## v113 · İK özlük dosyaları (24.10.2026, 17:10, fabriq'in sorusu üzerine)
+
+**Ne yapıldı**
+- "İK ve bordro" sayfasına "Özlük dosyaları" sekmesi eklendi. İki sürümde de var. Aynı sekme bölgenin "İnsan kaynakları" sayfasında da görünüyor ve aynı veriyi kullanıyor.
+- Her çalışanın bir dosya kartı var. Kartta 8 zorunlu ve 2 isteğe bağlı belge bulunuyor:
+  - zorunlu: pasaport/ID kart, JSHSHIR ve STIR, diploma, iş sözleşmesi, işe alım emri, elektronik mehnat daftarchasi kaydı, sağlık raporu, iş güvenliği eğitimi;
+  - isteğe bağlı: mesleki sertifika, askerlik durumu belgesi.
+- Süreli belgeler "süresi doldu" (kırmızı) ya da "30 gün içinde dolacak" (sarı) olarak işaretleniyor.
+- Sekmenin üst kısmında ortalama tamamlanma, eksik zorunlu belge, süresi dolmuş belge ve 30 gün içinde dolacak belge sayıları yer alıyor. Liste süzülebiliyor ve CSV olarak indirilebiliyor.
+- "Yükle" dosya seçtiriyor; belge Evraklar'a "Gizli" sınıfıyla, yeni "11 · Personel özlük dosyaları" planına kaydediliyor ve evrak numarası alıyor. Her açılış ve görüntüleme işlem kaydına yazılıyor.
+- Dosyaların hepsini İK yazma yetkisi olanlar ve yönetici görüyor. Diğer çalışanlar yalnız kendi dosyasını görüyor ve eksik belgesini kendisi yükleyebiliyor.
+- Hokimlik panosundaki bölge kartlarına "Özlük dosyaları %" satırı eklendi. Burada kişi bilgisi görünmüyor.
+- TR/EN/RU/UZ çevirileri yapıldı.
+
+**Test:** Belge yüklendi ve Evraklar numarası aldı. İki sürüm ve 400 px denendi, taşma yok. Tüm sayfa testleri ve 48 kullanıcı girişi hatasız geçti.
+
+**Ekran:** /mnt/project-files/iqpark/ekranlar/29-ozluk-dosyalari.png, /mnt/project-files/iqpark/ekranlar/30-ozluk-dosyasi-karti.png, /mnt/project-files/iqpark/ekranlar/31-hokimlik-ozluk-yuzdesi.png
+
+## v114 · 24.10.2026 · Şirket İK: kişi sayfası ve işten çıkış
+- Şirket › İK ve bordro › Personel: bir isme tıklayınca kişi sayfası açılıyor. Sekmeleri işe giriş, özlük dosyası, sözleşme ve ekler, izinler, bordro, tazminat ve uyarılar.
+- "İşten çıkış" düğmesi tek ekranda çalışıyor: çıkış tarihini ve gerekçesini alıyor, son ay ücretini, kullanılmamış izin ücretini ve tazminatı (yalnız işverenin feshinde, 1 aylık brüt) hesaplıyor.
+- Onaylanınca hepsi bir arada yapılıyor: muhasebe fişi kesiliyor, sözleşme kapanıyor, bekleyen izinler iptal ediliyor, platform erişimi kapanıyor, çıkış emri Evraklar'a gizli olarak kaydediliyor ve bütün dosya tek PDF olarak iniyor.
+- Bölge İK sayfasındaki tekrar eden özlük sekmesi ve hokimlik panosundaki "Özlük dosyaları %" satırı kaldırıldı.
+- Testler: 4 dil, 1280 ve 400 px, iki sürüm, 48 kullanıcı; hata yok, taşma yok.
+
+## v115 · 24.10.2026 · Şirket › Bütçe ve finansman
+- fabriq'in seçimi A oldu: modül, bölgeyi yöneten şirketin içinde Muhasebe'nin altında duruyor. İki sürümde de var. Bölgenin Yönetim › Bütçe ve finans ekranı kaldırıldı; bölge raporu ve asistan artık bütçeyi şirket defterinden okuyor.
+- Sekmeler: yıllık bütçe (onay ve revizyon, gelecek yılın taslağı ve onay akışı), birim bütçeleri (her kâr merkezi ve kalem için ödenek, sorumlusu ve kalan tutar), bütçe kontrolü, gelir ve gider tabloları (12 ay, plan ve gerçekleşen, CSV), nakit akışı (6 ay gerçekleşen, 6 ay tahmin, planlı kalemler, asgari nakit uyarısı), banka hesapları.
+- Bütçe dışı işlem yapılamaz. Kontrol şu işlemlerde çalışıyor: satınalma açma (açılan alımın tutarı taahhüt olarak ayrılır), gelen fatura onayı, bordro onayı, işten çıkış ödemesi, manuel gider fişi ve banka masrafı. Ödenek yetmeyince işlem durup kayda geçiyor; ödenek aktarımı ya da ek bütçe talebi isteniyor.
+- Banka hesaplarında birden çok hesap, canlı bağlantı (simülasyon), ekstre yükleme, otomatik ve elle eşleştirme var. Aynı hesaplar Entegrasyonlar sayfasında da görünüyor.
+- Onay makamı: Operatör sürümünde Yönetim kurulu, Hokimlik sürümündeki devlet işletmesinde Bakanlık.
+
+## v116 · 24.10.2026 · İhracat ve kümelenme: ilk paket (fabriq "başla" dedi)
+Plan: /mnt/project-files/iqpark/uretilen-degerler/ihracat-kumelenme-guclendirme-plani.md (ilk paket: 1, 2, 4, 6).
+- Dış ticaret ve kümeler sayfasına ilk sekme olarak "İhracat panosu" eklendi: bu yıl ihracat ve geçen yılın aynı dönemine göre değişim, yıllık hedef gerçekleşmesi, ihracatçı firma oranı, hedefin gerisinde kalanlar (beklenenin %85'i altı), ihracata hazır firmalar (ihracat yapmıyor ama kümesinde ihracatçı var), Made in Uzbekistan etiketli firma sayısı; birikimli ihracat-hedef grafiği, pazar ve HS kırılımı, kümelere göre ihracat.
+- Firma üretim ve ihracat kartı: 12 aylık ihracat çubukları, geçen yıl, yıllık hedef, Made in Uzbekistan durumu, ürün/pazar/sertifika/kümeler. Dış ticaret birimi "Aylık ihracatı bildir" ve "Hedefi ve etiketi düzenle" yapabiliyor; firma aynı kartı kendi portalında (Dış ticaret ve küme sekmesinin başında) görüp aylık beyan veriyor.
+- Hokimlik panosunda plan-gerçekleşmenin altına "İhracat ve kümelenme" bölümü: il ihracatı hedefe karşı, bölge bölge tablo, "Panoyu aç" ile bölgenin ihracat panosu (hokim salt okunur). Aylık rapora aynı bölüm ve haftalık brife/yapay zekâ verisine ihracat satırı eklendi.
+- Tanıtım turu: Hokimlik sürümünde 3. adım (Dış ticaret uzmanı, ihracat panosu), Operatör sürümünde 3. adım. Turlar 9 ve 7 adım.
+- Veri: ihracat tutarları ve hedefler örnek veri (firma başına sabit, ekranda "örnek veri" notu var); yeni şema yok, eksik kayıt ilk açılışta oluşturuluyor.
+- Test: 1280 ve 400 px, iki sürüm, dış ticaret, hokim, firma ve operatör hesapları; beyan kaydı, firma kartı, aylık rapor, tur; TR/EN/RU/UZ. Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/40-ihracat-panosu.png, 41-firma-ihracat-karti.png, 42-hokimlik-ihracat-kumeler.png, 43-aylik-rapor-ihracat.png
+
+## v117 · 24.10.2026 · İhracat ve kümelenme: ikinci paket
+- Dış ticaret sayfasına "Zincir ve eşleştirme" sekmesi: 4 tedarik zinciri (tekstil, gıda işleme, elektrik ekipmanı, yapı malzemesi); firmalar OKED koduna göre halkalara yerleşiyor. Halka yeşil (bölgede var), sarı (ilde başka bölgede var, il içi tedarik), kırmızı kesikli (eksik halka, yerelleştirme fırsatı).
+- "Vitrinde duyur": eksik halka hokimlik yatırım vitrininde yeni "Aranan yatırımlar" bölümünde yayımlanıyor ("Bu yatırım için gezi isteyin" formu doldurur); bölge InvestPark'a bağlıysa InvestPark özetindeki yerelleştirme fırsatı satırı da güncelleniyor.
+- Tedarikçi ve alıcı eşleştirme: zincirde girdi veren halkadaki en yakın firma öneriliyor (halka başına en çok 3). "Tanıştır" iki firmanın ihracat kartına ve portalına düşüyor; firma "Görüşmek istiyoruz / İlgilenmiyoruz" diyor, birim "Anlaşma oldu" ile kapatıyor.
+- İhracat panosunda destek planı: hedefin gerisinde ve ihracata hazır firmalara "Destek planla" (fuar, alıcı heyeti, belgelendirme, ihracat kredisi ve sigortası, menşe ve Made in Uzbekistan, pazar araştırması; termin ve not). Açık destek KPI'ı, destek tablosu, "Sonuçlandır". Firma desteği kartında ve portalında görüyor.
+- Hokimlik gündemine, ihracat hedefinin gerisinde kalan firma oranı en yüksek bölge için tek madde; talimat mevcut hokimlik talimatı akışıyla veriliyor. Brif ve yapay zekâ verisine açık destek ve tanıştırma sayıları eklendi.
+- Mesafe parsel planından hesaplanıyor (plan birimi ≈ 1,7 m). Bütün veriler örnek.
+- Test: 1280 ve 400 px, dış ticaret, hokim, firma, operatör hesapları; destek planlama, tanıştırma, vitrinde duyurma; TR/EN/RU/UZ çeviriler eklendi. Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/44-zincir-eslestirme.png, 45-ihracat-destek-plani.png, 46-vitrin-aranan-yatirimlar.png
+
+## v118 · 26.10.2026 · Rakiplerden gelen 14 değer ve yeni Sıfır atık modülü (fabriq "Hepsini koy", "Evet yeni modül olarak koy")
+Kaynak: rakip önerileri belgesi (claude.ai/artifact/NeMvTNZnku4a6eFmVzniDt).
+- Yeni modül "Sıfır atık" (Hizmet ve finans; çevre uzmanı, bölge müdürü, operatör): pano (toplam atık, geri kazanım oranı, tehlikeli atıkta geri kazanım ve ulusal %20 hedefi, borsa ile hammaddeye dönen, karnesi olan firma), atık beyanları (firma girer, çevre uzmanı doğrular ya da iade eder), atık ve yan ürün borsası (platform aynı türde veren ve arayanı eşleştirir; istek önce isimsiz, kabul edilince tanıştırma, "Anlaşma oldu"), sıfır atık karnesi (Belgesiz / Temel / Gümüş / Altın / Platin; eşikler %50/%70/%90 ve bölge değiştirebilir; "Karneyi ver" karar no ve 1 yıl geçerlilik), toplama noktaları ve lisanslı geri kazanım firmaları. Firma portalında "Sıfır atık": karnem, ekibim (sorumlu, ekip, kutular, eğitim), aylık beyan, borsa ilanı ve gelen isimsiz istekler. Türkiye'deki Sıfır Atık Belgesi örnek alındı; ekranda "Özbekistan'da resmî karşılığı yoktur, bölgenin kendi programıdır" notu var.
+- Giriş ve ziyaretçi (Operasyon): şu an içeride (tahliye listesi), misafir ve araç izinleri (giriş/çıkış), tır randevuları (saat ve 4 yükleme alanı, süre aşımı uyarısı), kara liste, kapıda plaka sorgulama, giriş ekranı önizlemesi. Firma portalında "Misafir, araç ve tır": misafir davet et (QR kodlu davet, SMS simülasyonu), tır randevusu al.
+- İSG ve çalışma izinleri (Operasyon): iş kazası, ramak kala, tehlikeli durum, izinsiz iş kaydı; kök neden ve düzeltici faaliyet; sıcak/yüksekte/elektrikli/kapalı alan çalışma izni (önlemlerin hepsi işaretlenmeden onay yok). Müteahhit kendi izinlerini görüp talep ediyor.
+- Yatırımcı adayları (Yatırım ve hukuk): ilgi → görüşme → gezi → başvuru hunisi, not ve sonraki takip, geciken takip uyarısı, kayıp nedeni. Arsa + kredi tek başvuru: yatırımcı ekranında "Kredi de istiyorum" (bankaya gönderim izni zorunlu), kurum masasında banka durumu. Bankalar "Banka A (örnek)" gibi adlandırıldı.
+- Tadilat ve yazı talepleri (Firma hizmetleri): tadilat, ek yapı, tabela, kapasite artırımı ve uygunluk yazısı (hedef süreli), eksik belge isteme, yazı no; dijital kılavuz (düzenlenebilir). Firma portalında "Tadilat, yazı ve anket".
+- Hizmet karnesi ve anket: 9 hizmetin hedef ve gerçekleşen süresi (tadilat ve yazı süreleri canlı, diğerleri örnek), yıllık memnuniyet anketi (5 soru + tavsiye puanı, NPS). Karne bölge sitesinin ana sayfasında yayımlanıyor.
+- Firma enerji kıyası: çalışan başına kWh, sektör ortalaması ve en iyi çeyrek, endeks; yüksek tüketene "Görüşme öner", enerji etüdü talepleri. Firma portalında "Enerji karnem" (6 ay grafik, öneriler, tahmini tasarruf, etüt talebi).
+- Kapasite paylaşımı: makine saati, depo, ekipman, fason ilanları; talep, kabul/ret. Kurum ve firma ekranı.
+- Mobil uygulama sayfasına firma çalışanları bölümü; harita sayfasına dron uçuşları ve tespitler (izinsiz yapı, ilerleme, ortak alan ihlali, teftişe gönder); dijital altyapıya ve bölge sitesine hava kalitesi (PM2.5/PM10, DSÖ 24 saatlik 15 µg/m³ kılavuzu, simülasyon notu); acil durum sayfasına "Bölgede şu an kimler var"; hokimlik panosuna bölgelere göre sıfır atık tablosu; bölge sitesine "Sıfır atık bölgesi" kutusu.
+- Yetki: yeni modüller rol bazında eklendi; kayıtlı eski bölgelerin rol tanımları girişte kendiliğinden tamamlanıyor (şema değişmedi). Menü sayaçları: bekleyen beyan, isimsiz istek, süre aşan tır, onay bekleyen izin, geciken aday, yeni talep, açık anket.
+- Bütün sayılar örnek veri.
+- Test: 15 yeni sayfa ve bütün sekmeleri 1280 ve 400 px, iki sürüm; beyan, ilan, isimsiz istek, karne verme, tır randevusu, davet, kara liste sorgusu, izin onayı, aday ilerletme, kredi başvurusu, anket, etüt, kapasite talebi, dron uçuşu akışları; TR/EN/RU/UZ (645 yeni çeviri). Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/47-sifir-atik-pano.png, 48-atik-borsasi.png, 49-sifir-atik-karnesi.png, 50-firma-sifir-atik.png, 51-tir-randevulari.png, 52-calisma-izinleri.png, 53-yatirimci-adaylari.png, 54-hizmet-karnesi.png, 55-site-hizmet-karnesi.png
+
+## v119 · 26.10.2026 · T1 Satınalma (fabriq "t1 tedarik merkezi planı uygula")
+Plan: /mnt/project-files/iqpark/tedarik-efatura-egaranti.md (T1). T2 e-fatura, T3 bölge içi tedarik merkezi, T4 e-garanti yapılmadı.
+- Hizmet ve finans › Satınalma ve ihale yeniden kuruldu, dört sekme: Talepler, Teklif toplama, Siparişler, Tedarikçiler. İki sürümde de var.
+- Talepler: mühendis, IT, çevre, operasyon ve firma ilişkileri birimleri kendi ekranından talep açıyor (ne, miktar, tahmini tutar, bütçe kalemi, ihtiyaç tarihi, gerekçe) ve yalnız kendi taleplerini görüyor. Bölge müdürü Masam'dan ya da sayfadan onaylıyor; onayda bütçe kontrolü çalışıyor, tutar taahhüt olarak ayrılıyor, ödenek yetmezse işlem duruyor. Ret gerekçeli.
+- Teklif toplama: onaylı talepten "Teklif iste" ile sicildeki aynı kategorideki tedarikçiler davet ediliyor (3'ten azsa açık ilan öneriliyor). Teklifte tedarikçi sicilden seçiliyor, teslim süresi giriliyor; kara listedekinden teklif alınmıyor, sicilde olmayan "kayıt başvurusu" olarak ekleniyor. Karşılaştırma tablosu: en düşük, fark %, bütçeye oran, teslim günü, tedarikçi puanı. $50.000 kuralı ve müdür onayı aynen kaldı.
+- Siparişler: sonuçlanan alımdan sipariş, kısmi/tam teslim alma (kalite puanı), tedarikçinin e-faturası (soliq.uz simülasyonu, şirketin Gelen faturalar listesine düşüyor), üçlü eşleştirme rozetleri (sipariş, teslim %, fatura tutuyor / fark). Fatura kabulü buradan ya da Şirket › Vergi ve e-faktura'dan; kabulde bütçe taahhüdü kapanıyor, gider kaydı kesiliyor, sipariş kapanıyor. Geciken teslim kırmızı.
+- Tedarikçiler: sicil (STIR, kategori, telefon, banka, belgeler), web sitesi kayıt başvurularını sicile alma, kara liste (gerekçeli), puan (zamanında teslim %60 + kalite %40), sipariş tutarı.
+- Menü sayacı: müdüre onay bekleyen talep ve alım, satınalmacıya teklif bekleyen talep ve geciken teslim. Üstte 5 gösterge.
+- Bütün tedarikçi ve talepler örnek veri. TR/EN/RU/UZ çeviriler eklendi.
+- Test: mühendis talep → müdür onayı (bütçe taahhüdü) → teklif isteme → 4 teklif (biri kara liste, reddedildi; biri yeni tedarikçi) → seçim → sipariş → teslim → e-faktura → müdür kabulü (kapandı) akışı uçtan uca; sıkışık bütçe kaleminde engel ekranı çıktı. 4 dil, 1280 ve 400 px, iki sürüm (satinalma, satinalma.merkez, muhendis, mudur.a). Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/56-satinalma-talepler.png, 57-teklif-karsilastirma.png, 58-siparis-eslestirme.png, 59-tedarikci-sicili.png
+
+## v120 · 26.10.2026 · İnşaat projeleri: İ1 paketi (fabriq "İ1 yap")
+Kaynak: iqpark/insaat-izin-modulu.md. Yalnız İ1 yapıldı; İ2-İ4 ayrı onay bekliyor.
+- Yeni sayfa "İnşaat projeleri" (Yatırım ve hukuk; parsel/imar uzmanı, mühendis, yatırım uzmanı, bölge müdürü, operatör). 4 gösterge (aktif, şantiyede, hedef süresi aşan, tamamlanan), Liste (aşama ve "yalnız gecikenler" filtresi), Aşamalara göre (8 sütun), Tamamlananlar, "+ Proje aç".
+- İnşaat projesi kartı: parsel, alan, kat, yatırım, müteahhit, proje firması, teknik nazoratçı, planlanan bitiş; Sıradaki iş; 8 adımlı yol haritası (bölge teknik ön onayı, altyapı bağlantı şartları, APZ ve tasarım izni, proje/görüşler/ekspertiza, inspeksiyaya kayıt, şantiye, kabul ve kullanma izni, kadastr/abonelik/üretim). Her adımda tür (bölge onayı / resmi izin / firma), durum, belge no, tarih, hedef süre ve gecikme. Resmi adımlara firma ya da bölge numara ve PDF girer, bölge "Doğrula" ile işaretler (elle giriş; API yok). İnşaat fazları tablosu (104 sayılı karar, faz faz kayıt). Geçmiş.
+- Firma portalında "İnşaatım" (firma) ve Yatırım menüsünde "İnşaatım" (yatırımcı): aynı kart, firma yetkisiyle.
+- Yatırım sürecindeki boş parsel inşaatı (c.build) kendiliğinden "Yeni yatırım" projesi olur; ön onay ve iskan o ekrandaki kararla işlenir. Eski akışta adı "yapı ruhsatı" olan bölge kararı bu kartta "Bölge teknik ön onayı" olarak görünür.
+- Operatör sürümünde adım adları "Kira sözleşmesi" ve "İşletmeci teknik ön onayı"; not: resmi değeri yok.
+- Örnek veri: her bölgede 7 genişleme projesi (biri demo firmanın, inspeksiya kaydı aşamasında, 2 fazlı). Bütün numaralar örnek.
+- Tedarik paketi (v119) aynı gün yayımlandı; v120 onun üstüne kuruldu.
+- Test: proje açma, adım bilgisi girme, onay, faz ekleme, aşama görünümü; parsel uzmanı, firma, yatırımcı, operatör (saha.e); 1280 ve 400 px; TR/EN/RU/UZ (134 yeni çeviri). Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/60-insaat-projeleri.png, 61-insaat-asamalar.png, 62-firma-insaatim.png, 63-insaatim-telefon.png
+
+## v121 · 26.10.2026 · T3 Bölge içi tedarik merkezi (fabriq "t3 istiyorum")
+- Yeni sayfa Hizmet ve finans › Tedarik merkezi (satınalma, firma ilişkileri, dış ticaret, müdür): pano, bölge pazarı, ortak alım, bölge ihaleleri. Üstte bölge içi ve il içi tedarik oranı, açık pazar ilanı, pazarda anlaşılan iş, ortak alım tasarrufu, bölge satınalmasında bölge firması payı.
+- Bölge pazarı: firmalar ürün, hizmet ve fason ilanı veriyor; diğer firmalar teklif istiyor; ilan sahibi "Anlaşıldı" (tutarıyla) ya da reddediyor. Anlaşılan iş bölge içi tedarik oranına ekleniyor.
+- Ortak alım: bölge yönetimi açıyor ya da firma öneriyor (yönetim yayına alıyor); firmalar miktarla katılıyor; katılım kapanıyor, anlaşma (tedarikçi, birim fiyat) giriliyor, tasarruf piyasa fiyatına göre hesaplanıyor, katılan firmalara bildirim gidiyor.
+- Bölge ihaleleri: T1'deki açık ilanlı satınalmalar firma portalında görünüyor; firma doğrudan teklif veriyor, tedarikçi sicile "bölge firması" olarak giriyor, T1 karşılaştırmasında rozetle işaretleniyor.
+- Firma portalında "Tedarik merkezi": pazar (ilanlarım, gelen istekler, bölgedeki ilanlar), ortak alım (katıl, miktar değiştir, öner), bölge ihaleleri (teklif ver/güncelle).
+- Hokimlik panosuna "Bölge içi tedarik" tablosu (bölge, il içi, anlaşılan iş, tasarruf, ilan).
+- Oranlar ve kayıtlar örnek veri. TR/EN/RU/UZ çeviriler eklendi.
+- Test: firma ilan, teklif isteme, ortak alıma katılma ve öneri, ihaleye teklif; satınalmacı öneriyi yayına alma, katılımı kapatma, anlaşma girme; T1 karşılaştırmada rozet; hokim panosu. 4 dil, 1280 ve 400 px, iki sürüm; sayfa hatası ve taşma yok.
+- Ekran: ekranlar/60-tedarik-merkezi-pano.png, 61-ortak-alim.png, 62-firma-tedarik-merkezi.png, 63-hokimlik-bolge-ici-tedarik.png
+
+## v122 · 26.10.2026 · OSTİM birimleri: eksik ve kısmen olan 6 birim (fabriq "bu kapsamla başla")
+Kaynak: OSTİM OSB hizmet birimleri listesi. Yalnız onaylanan 6 birim yapıldı. v121 (T3) üstüne kuruldu.
+- Yeni roller ve demo hesapları: Enerji müdürlüğü uzmanı (enerji, enerji.e), İşyeri ruhsatı uzmanı (ruhsat, ruhsat.e), Yeşil dönüşüm uzmanı (yesil, yesil.e), Dijital dönüşüm uzmanı (dijital, dijital.e). Basın (basin) ve İstihdam (istihdam) rolleri zaten vardı; onlara yeni sayfa eklendi. Eski kayıtlara rol tanımları girişte eklenir.
+- Enerji müdürlüğü (Hizmet ve finans): özet (elektrik, gaz, su, GES, süren kesinti; 6 aylık grafik), kesintiler (planlı kesinti girişi ve firmalara duyuru; arıza kesintileri açık arıza kayıtlarından gelir; 90 günlük süre göstergeleri), tarifeler (alış/satış, öneri → müdür onayı → yürürlük, geçmiş). Sayaçlar ve firma enerji kıyası bu rolün menüsünde.
+- İşyeri ruhsatları (Firma hizmetleri) ve firma portalında Ruhsatım: başvuru → belge kontrolü (7 belge; çevre izni yalnız yüksek riskli faaliyette) → yerinde inceleme → müdür onayı → ruhsat no. Eksik belgede firma "Eksikleri tamamladım" der. Hedef süre 15 gün. Firma portalındaki "İşyeri açma ve çalışma ruhsatı" kartı artık genel talep yerine bu başvuruyu açar. Operatör sürümünde belge adı "İşyeri uygunluk belgesi".
+- Basın ve halkla ilişkiler (Firma hizmetleri): basın bülteni (taslak → müdür onayı → yayın; yayımlanan bülten duyurulara düşer), etkinlik takvimi (kontenjan, katılım), heyet ziyaretleri.
+- Aday havuzu (Firma hizmetleri, İstihdam ofisi rolü): öğrenci, yeni mezun ve deneyimli adaylar; yayındaki ilanlarla bölüm ve tür uyumuna göre eşleştirme; "Firmaya öner" adayı firmanın başvurularına iletir. Staj ve mezun programları zaten İstihdam ofisi ekranında vardı.
+- Yeşil dönüşüm ofisi (Hizmet ve finans): karbon (kapsam 1 ve 2), sıfır atık seviyesi, enerji endeksi ve GES tek firma karnesinde; desteğe ihtiyacı olan firmalar filtresi. Karbon takibi zaten vardı; bu ofis onu sıfır atık ve enerjiyle birleştirir.
+- Dijital dönüşüm ofisi (Firma hizmetleri): 6 alanda 1-5 dijital olgunluk ölçümü, bölge ortalaması, destek talepleri (yeni → görüşme → çözüm ortağına yönlendirme → tamam).
+- Menü sayaçları: ruhsat (uzmana belge/inceleme, müdüre onay), Ruhsatım (eksik belge), basın (müdüre onay bekleyen bülten), dijital (yeni talep), enerji (müdüre tarife önerisi).
+- Bütün veriler örnek. TR/EN/RU/UZ: 433 yeni çeviri.
+- Test: kesinti girişi ve duyuru, tarife önerisi ve müdür onayı, ruhsat belge kontrolü → inceleme → müdür onayı (ruhsat no), firmanın eksik tamamlaması, katalog kartından başvuru, bülten yazma → onay → duyuruda görünme, etkinlik ve heyet kaydı, aday önerisi (İstihdam ofisi başvurularında görünüyor), aday ekleme, dijital ölçüm ve talep yönlendirme. İki sürüm (A ve E bölgesi hesapları, isletmeci, saha.e), 1280 ve 400 px, 4 dil. Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/64-enerji-mudurlugu.png, 65-isyeri-ruhsati-karti.png, 66-ruhsatim.png, 67-basin-halkla-iliskiler.png, 68-aday-havuzu-eslestirme.png, 69-yesil-donusum-karnesi.png, 70-dijital-olgunluk.png
+
+## v123 · 27.10.2026 · Ticari alanlar: K1 + K2 paketleri (fabriq "ikisini de yap... anket ne ya? onu koyma")
+Kaynak: iqpark/sarj-atm-kiralik-isletme.md (K1, K2). Memnuniyet anketi fabriq'in isteğiyle konmadı. B1-B2, Ş1-Ş2, G1 yapılmadı, ayrı onay bekliyor.
+- Yeni rol ve demo hesapları: Ticari alanlar sorumlusu (ticari, ticari.e). Bölge müdürü ve işletmeci tam yetkili; yatırım, hukuk, finans ve denetçi okur.
+- Yeni sayfa Yatırım ve hukuk › Ticari alanlar. Üstte 6 gösterge (alan, doluluk, aylık kira ve gider geliri, geciken tahsilat, değerlendirmedeki başvuru, 90 günde biten sözleşme). Sekmeler: Alanlar, İlan ve başvurular, Sözleşmeler ve kira, Denetim, Sözleşme yenileme, Hizmet rehberi.
+- Hizmet noktaları ortak kaydı: her nokta tür, yer, m², liste kirası, alt sayaç, durum (kirada, ilanda, boş, onayda, kapalı). Bu sürümde yalnız "Küçük işletme alanı" türü açık (kantin, büfe, kafe, berber, eczane, kargo, kırtasiye, oto yıkama, banka şubesi, oto servis). Alan kartı: bilgiler, sıradaki iş, kiracı ve sözleşme, başvurular, tahakkuklar, denetimler, geçmiş.
+- İlan: boş alan ilana çıkar (aranan faaliyet, en az kira, son tarih, yayın yeri; Hokimlik sürümünde e-auksion lot no). İlan bölge sitesinde ve il yatırım vitrininde "Başvur" düğmesiyle görünür; telefonla gelen başvuruyu sorumlu girer.
+- Puanlama (100): kira teklifi 40, fiyat düzeyi 25, deneyim 20, bölgede eksik hizmet 15. "Seç, sözleşme hazırla" → taslak (başlangıç, süre, kira, depozito, ortak gider, elektrik alt sayaç ya da m², çalışma saati, yiyecek işinde fiyat tavanı) → bölge müdürü onayı. Onayda ilan kapanır, diğer başvuranlara SMS, kiracıya Telegram gider.
+- Kira: aylık tahakkuk (kira + ortak gider + elektrik), vade ayın 10'u, tahsilat (Click, Payme, banka, kasa), geciken kiracıya hatırlatma. Operatör sürümünde tahakkuk ve tahsilat Şirket › Muhasebe'ye 9010 Kira gelirleri olarak kendiliğinden kaydolur.
+- K2 Denetim: hijyen, fiyat listesi ve tavan, çalışma saati, yangın ve elektrik güvenliği, faaliyet uyumu; eksikte süre ve kiracıya Telegram; "Giderildi"; süresi geçen ve 90 günden eski denetim kırmızı.
+- K2 Sözleşme yenileme: 90 günde biten sözleşmeler, kiracının denetim ve ödeme geçmişiyle. "Yenile" (yeni süre ve kira, müdür onayı) ya da "Yenilemeden ilana çıkar" (alan bitiş gününden boşalacak şekilde ilana çıkar).
+- K2 Hizmet rehberi: faaliyetteki kiracılar (yer, saat, telefon) bölge sitesinin ana sayfasında "Bölgedeki hizmetler" bölümünde; kiracı bazında rehberden çıkarılabilir. Aynı bölümde kiralık alan ilanları.
+- Harita: "Ticari alanlar" katmanı (altyapı parsellerinde renkli simgeler, lejant), tıklayınca yan panel ve "Kartı aç".
+- Menü sayacı: sorumluya değerlendirmedeki başvuru + süresi geçen eksik, müdüre onay bekleyen sözleşme.
+- Bütün işletme, kişi ve tutarlar örnek. TR/EN/RU/UZ: 298 yeni çeviri.
+- Test: seçim → taslak → müdür onayı, telefon başvurusu, ilana çıkarma, tahsilat, denetim ve giderildi, yenileme ve yenilemeden ilana çıkarma, harita katmanı, bölge sitesinden başvuru, il vitrini, Operatör sürümü (ticari.e, işletmeci muhasebesi); 4 dil, 1280 ve 400 px. Sayfa hatası ve yatay taşma yok.
+- Ekran: ekranlar/71-ticari-alanlar.png, 72-ilan-basvurular.png, 73-kira-tahsilat.png, 74-denetim.png, 75-sozlesme-yenileme.png, 76-harita-ticari-alanlar.png, 77-site-bolgedeki-hizmetler.png, 78-vitrin-kiralik-dukkan.png
+
+## v124 · 27.10.2026 · Bankamatik, şarj ve gelir noktaları: B1 + B2, Ş1 + Ş2, G1 (fabriq "hepsin yap")
+Kaynak: iqpark/sarj-atm-kiralik-isletme.md. Üç yeni sayfa Yatırım ve hukuk altında, hepsi v123'teki hizmet noktaları ortak kaydına bağlı. Anket yok.
+- Yetki: bölge müdürü ve işletmeci tam; Ticari alanlar sorumlusu üç sayfada yazar; Enerji müdürlüğü uzmanı şarj sayfasında yazar; finans, denetçi (ve ilgili birimler) okur. Eski kayıtlara yetki girişte eklenir.
+- B1 Bankamatikler: kart (banka, kart sistemleri, iç/dış, 7/24, nakit yatırma), yer sözleşmesi (kira ya da ücretsiz, bitiş, bankanın sorumlusu). "Çalışmıyor" bildirimi 4 tür (arızalı, para bitti, kart yutuyor, fiş vermiyor); Telegram botu önizlemesi, telefon ya da personel girişi; bildirim bankaya anında iletilir, "Düzeldi" ve "Hatırlat". Banka karnesi: son 90 gün, ortalama çözme süresi, 4 saat hedefinde çözülen yüzdesi.
+- B2: maaş günü nakit uyarısı (önümüzdeki 21 gün, maaş ödeyen firmalar, çalışan, tahmini çekim; "Bankalara bildir"); kapsama (bankamatik başına çalışan, hedef en çok 500, gereken yeni bankamatik, bankaya yeni nokta talebi ve sonucu). Hokimlik panosunda bölgelere göre "Hizmet noktaları" tablosu (çalışan bankamatik, bankamatik başına çalışan, boş şarj soketi, ticari alan doluluğu, aylık gelir).
+- Ş1 Şarj istasyonları: istasyon ve soketler (AC/DC, kW, bağlantı tipi), işleten (bölge/işletmeci ya da gelir paylaşımlı şarj şirketi), alt sayaç; elle soket durumu; oturumlar (kWh, süre, plaka, filo firması, ücret); 6 aylık enerji grafiği; tarife önerisi → bölge müdürü onayı (Enerji müdürlüğü › Tarifeler sekmesinde de görünür); arıza bölge istasyonunda iş emri açar, şirket istasyonunda şirkete bildirilir.
+- Ş2: canlı bağlantı (OCPP 1.6, demoda simülasyon, son sinyal), Telegram "boş soket" önizlemesi, filo rezervasyonu (çakışma kontrolü, rezerve soket), filo firmalarına aylık toplu fatura, trafo yükü (kurulu güç ve anlık çekiş / şarj payı; %80 aşımında uyarı ve Enerji müdürlüğüne bildirim; yeni istasyon formunda canlı uyarı).
+- G1 Gelir noktaları: 12 hazır tür (otopark ve tır parkı, kantar, akaryakıt ve LPG, reklam panosu, baz istasyonu ve çatı, fiber kanal, çatı GES, otomat, kargo dolabı, ortak depo, personel servisi hattı, geçici alan). Gelir şekli sabit kira, kullanım başına ya da ciro payı; kullanım kayıtları, kantarda tartım fişi (brüt, dara, net), ciro beyanı. "Diğer": bölge yönetimi kendi türünü açar (ad, gelir şekli, birim, en çok 3 serbest alan); yeni tür hemen listede, haritada ve gelirde görünür.
+- Harita: katman adı artık "Hizmet noktaları"; bankamatik, şarj ve gelir noktaları da renkli simgelerle, tıklayınca yan panel ve "Sayfasını aç". Altyapı parselleri dolunca simgeler ana yol boyunca dizilir.
+- Bölge sitesi "Bölgedeki hizmetler": bankamatikler (durum, 7/24) ve şarj istasyonları (boş soket, tarife).
+- Operatör sürümü muhasebesi: bankamatik yer kirası ve gelir noktaları 9010, şarj geliri 9020 olarak aylık kendiliğinden kaydolur.
+- Menü sayaçları: açık bankamatik bildirimi; arızalı soket (+ müdüre tarife önerisi); boş gelir noktası.
+- Bütün bankalar, firmalar, plakalar ve tutarlar örnek. TR/EN/RU/UZ: yaklaşık 410 yeni çeviri.
+- Test: Telegram bildirimi, düzeldi, bankaya iletme, bankamatik ekleme, maaş günü bildirimi, yeni nokta talebi; şarj arızası → iş emri, canlı bağlama, oturum girişi (canlı ücret), filo faturası, tarife önerisi → müdür onayı, Enerji müdürlüğü tarifeler, rezervasyon çakışması; yeni "Diğer" türü ve noktası, kullanım kaydı, tartım fişi, ciro beyanı; harita yan paneli; hokimlik panosu; işletmeci muhasebesi. v123 testleri yeniden geçti. İki sürüm, 1280 ve 400 px, 4 dil. Sayfa hatası ve yatay taşma yok.
+- Ekran: ekranlar/79-bankamatik-bildirimler.png, 80-banka-karnesi.png, 81-maas-gunu-kapsama.png, 82-sarj-istasyonlari.png, 83-sarj-oturumlar-filo-fatura.png, 84-sarj-tarifesi.png, 85-trafo-yuku.png, 86-gelir-noktalari.png, 87-gelir-noktasi-turleri-diger.png, 88-harita-hizmet-noktalari.png, 89-kantar-tartim-fisi.png
+
+## v125 · 28.10.2026 · Operatör sürümü tutarlılık düzeltmesi (fabriq: "operatör sürüm altında viloyat yatırım vitrini yazıyor")
+- Giriş ekranı: "Viloyat yatırım vitrini" bağlantısı Operatör sürümünde kaldırıldı.
+- Ticari alanlar (v123'teki hata): Operatör sürümünde ilan yalnız bölge sitesinde yayımlanır; "Yayın yeri" seçimi, "il vitrini" yazıları ve vitrinden gelen başvuru kaynağı kaldırıldı.
+- Yatırımcı adayları: kaynak listesinde "İl yatırım vitrini" yerine "Bölge sitesi"; örnek kayıt da öyle.
+- Hizmet süre karnesi ve firmanın Sıfır atık sayfası: "hokimlik panosu / hokimlik ve bakanlık karşılaştırır" cümleleri Operatör sürümünde yok.
+- Telegram bildirimleri: "Hokimlik talimatı" olayı ve örnek mesajı Operatör sürümünde gösterilmiyor.
+- Bölge türü ayarı: Operatör sürümünde kullanılamayan tür ("Yalnız Hokimlik sürümünde") listelenmiyor; "Bölge türünü platform ekibi değiştirir".
+- Yöntem: Operatör sürümünün 26 hesabıyla bütün sayfa ve sekmeler, giriş ekranı, yatırımcı portalı ve E bölgesi sitesi taranıp hokimlik, viloyat, vitrin, bakanlık, e-auksion, direksiyon, devlet sözcükleri arandı (tarama betiği: iqpark/surum-tarama.js). Kalanlar gerçek dünyaya ait ve iki sürümde de doğru: bölgenin bulunduğu il adı, KSZ'nin yasal düzenleyicisi ve e-auksion kirası, bakanlıktan alınan inşaat izinleri, devlet portalları, gelen evrakta hokimlik ve bakanlık yazışmaları.
+- Hokimlik sürümü testleri yeniden geçti (ticari alanlar, vitrin, bankamatik/şarj/gelir noktaları).
+
+## v126 · 28.10.2026 · Faturalama geliştirme anahtarı (fabriq: "saha müdürünün faturalama ile alakası ne", "geliştirme esnasında sürümde en yukarda bir yere koy, sonra lisans verirken uygularız")
+- Bölge ve saha müdürünün faturalama modülünü açıp kapatma yetkisi kaldırıldı (eski modChip; zaten üst çubukta gizliydi).
+- Geliştirme anahtarı: üst çubukta sürüm çipinin hemen yanında "Faturalama açık / kapalı" (kesik çizgili çip). Platform sağlayıcı dışındaki her rolde görünür ve seçili sahada modülü açıp kapatır. Lisans verilirken kaldırılacak; o zaman yalnız platform sağlayıcı açar (OSB kurulumları sayfasındaki anahtar aynen duruyor).
+- Kodda `devBillChip()`, açıklama yorumuyla.
+- Test: Operatör sürümü Lola Ergasheva (1280 px) ve Nodir Xolmatov (400 px), Hokimlik sürümünde bölge müdürü (1280 px): çip görünüyor, tıklayınca kapalı → açık. Sayfa hatası ve yatay taşma yok.
+
+## v127 · 28.10.2026 · Giriş ekranından "Yatırımcı portalı" kaldırıldı (fabriq: "sanayi bölgesi yönetim portalı ya")
+- Giriş ve kullanıcı seçimi ekranının altındaki "Yatırımcı portalı" bağlantısı iki sürümde de kaldırıldı. Giriş ekranı yönetim portalıdır.
+- Altta Operatör sürümünde yalnız "Sürüm değiştir"; Hokimlik sürümünde "Viloyat yatırım vitrini · Sürüm değiştir" kaldı.
+- Test: iki sürüm, 1280 ve 400 px; giriş ve v126 faturalama anahtarı çalışıyor, sayfa hatası ve taşma yok.
+
+## v128 · 28.10.2026 · Giriş ekranından "Viloyat yatırım vitrini" de kaldırıldı (fabriq: "yine viloyat yatırım vitrini demişsin")
+- Giriş ekranı yönetim portalıdır; altta iki sürümde de yalnız "Sürüm değiştir" var. Vitrin sayfası platformda duruyor, yalnız girişteki bağlantısı kaldırıldı.
+
+## v129 · 08.11.2026 · Yatırım vitrini: bölge türüne göre ayrıcalıklar, V1 + V2 (fabriq "v1 ve v2 uygula")
+Kaynak: Invest in Balıkesir "OSB'de yatırım yapmanın avantajları" kıyası (26.10.2026). Yalnız Hokimlik sürümündeki il yatırım vitrini değişti; Operatör sürümüne dokunulmadı.
+- V1: "Neden bu il" bölümünün altına yeni "Bölge türüne göre ayrıcalıklar" bölümü geldi. İldeki bölgeler türlerine göre kartlarda toplanıyor (demoda EIZ, KSZ, Gençlik bölgesi). Her kartta vergi, gümrük, süre, arsa, altyapı ve yasal dayanak var. EIZ türlerinde süre, yatırım tutarına göre basamak tablosu: 0,3–3 mln USD 3 yıl, 3–5 mln 5 yıl, 5–10 mln 7 yıl, 10 mln ve üstü 10 yıl. Altta "Özet bilgidir, kesin koşullar mevzuata göre" notu yer alıyor.
+- V2: Her boş parsel kartında o bölge türünde geçerli ayrıcalık etiketleri gösteriliyor (ör. Vergi muafiyeti, Gümrük muafiyeti, 3–10 yıl). "Ayrıcalıklar" bağlantısı V1 bölümüne kaydırıyor.
+- "Neden bu il"in ilk maddesi "ayrıntılar aşağıda" diye V1'e işaret ediyor.
+- Veriler kodda VIT_PRIV sabitinde tutuluyor. Oranlar ve süreler genel bilgiye dayanıyor; lex.uz ve invest.gov.uz'den doğrulanmalı.
+- TR/EN/RU/UZ: 40 yeni çeviri.
+- Test: Hokimlik sürümü vitrini, 1280 ve 400 px, TR/UZ/RU; bağlantı kaydırması. Sayfa hatası ve yatay taşma yok.
+- Ekran: ekranlar/90-vitrin-bolge-ayricaliklari.png, 91-vitrin-parsel-ayricalik.png
+
+## v130 · 08.11.2026 · T2 E-faktura operatörü ve 1C (fabriq "uygula")
+- Şirket › Vergi ve e-faktura'ya dört yeni sekme (kalabalıkta "Diğer" menüsünde): Operatör ve E-IMZO, E-ishonchnoma, E-TTN, 1C aktarımı. İki sürümde de, şirket muhasebecisi ve bölge muhasebecisi hesaplarında.
+- Operatör ve E-IMZO: operatör seçimi (Didox, Faktura.uz, my.soliq.uz doğrudan), maskeli API anahtarı, bağlantı testi, saatlik otomatik eşitleme, imza yetkilisinin E-IMZO anahtarı ve süre uyarısı (30 gün), "Şimdi eşitle" ve eşitleme günlüğü. Eşitleme: gönderilmiş faturaların durumu, teslim alınmış T1 siparişlerinin e-faturası (Gelen faturalar'a, siparişe bağlı), yoldaki siparişler için e-TTN.
+- E-ishonchnoma: mal teslim alacak çalışana vekâletname (siparişe bağlı ya da serbest), E-IMZO ile imza, sipariş tamamen teslim alınınca "kullanıldı", süresi geçince "süresi doldu".
+- E-TTN: tedarikçinin elektronik irsaliyesi; kapıda "Teslim alındı" deyince bağlı T1 siparişi de teslim olarak işleniyor, e-fatura bekleniyor. Reddetme var.
+- 1C aktarımı: yöntem (1C HTTP servisi, dosya, kapalı), aktarım bekleyen ve aktarılan fiş, cari kart sayısı, "Şimdi aktar", 1C dosyası (CSV: fiş, tarih, açıklama, kâr merkezi, hesap, borç, alacak). Hesap planı aynı (NAS).
+- Bütün bağlantılar simülasyon; operatör listesi ve API koşulları canlıdan önce operatörle teyit edilmeli. TR/EN/RU/UZ çeviriler eklendi.
+- Test: eşitleme, e-TTN kabulü (siparişi teslime çevirdi), vekâletname oluşturma ve imza, 1C aktarımı; 4 dil, 1280 ve 400 px, iki sürüm. Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/64-efaktura-operator.png, 65-e-ttn.png, 66-e-ishonchnoma.png, 67-1c-aktarimi.png
+
+## v131 · 08.11.2026 · İnşaat projeleri İ2 ve "yapı ruhsatı" adının düzeltilmesi (fabriq "yap")
+Kaynak: iqpark/insaat-izin-modulu.md. İ3 (hokimlik) ve İ4 (bakanlık API) ayrı onay bekliyor.
+- Bölge teknik ön onayı: firma (ya da bölge firma adına) kullanım türü, kapalı alan, taban alanı, mevcut yapılar, yükseklik, çekme mesafesi, yeşil alan, otopark, yangın yolu ve vaziyet planını girer. Form bölge imar değerlerine (TAKS 0,6, yükseklik 24 m, çekme 5 m, yeşil %10, 100 m²'ye 1 otopark) göre her kuralı ✓/✗ gösterir. Parsel / imar uzmanı sağlanmayan kural varken onay veremez; "Düzeltme iste" gerekçeli. Onay e-imzalı, no ÖO.
+- Altyapı bağlantı şartları: firma elektrik kW, su, gaz, atıksu, fiber talebi girer; talep bölge şebekesinin kalan kapasitesiyle çubuklarla karşılaştırılır. Altyapı mühendisi bağlantı noktalarını yazarak şartları verir (no TŞ); kapasite yetmezse çözüm notu zorunlu.
+- Şantiye günlüğü (firma, müteahhit, bölge) ve bölge saha denetimi (uygun / uygunsuzluk, firma "Giderildi" ile kapatır); 7 günden eski günlükte uyarı.
+- Projeye bağlı izinler: karttan kazı izni, İSG çalışma izni ve malzeme tırı randevusu açılır; kendi ekranlarında onaylanır, kartta durumları görünür.
+- Müteahhit hesabında "Şantiyelerim": müteahhidi olduğu projeler. Saha ekibi (field) İnşaat projelerini görür, denetim girer.
+- Kararı yalnız ilgili birim verir: ön onay parsel / imar uzmanı, bağlantı şartları altyapı mühendisi; müdür ve işletmeci ikisini de.
+- "Yapı ruhsatı" düzeltmesi: Yatırım sürecim ekranında, yerleşim aşamalarında, onay akışında, bölge sitesindeki İmar biriminde ve hizmet karnesinde bölgenin kararı artık "Bölge teknik ön onayı" (hedef 10 gün, no ÖO). Firma belge listesindeki resmi "Yapı ruhsatı" belge türü olduğu gibi kaldı; iskan adı değişmedi.
+- Test: ön onay (düzeltme ve onay), bağlantı talebi ve kapasite aşımı, günlük, denetim ve giderildi, kazı/çalışma izni; parsel uzmanı, mühendis, firma, müteahhit, yatırımcı, operatör (saha.e); 1280 ve 400 px; TR/EN (143 yeni çeviri, RU/UZ dahil). Sayfa hatası ve taşma yok.
+- Ekran: ekranlar/92-on-onay-kontrol.png, 93-santiye-ve-izinler.png
+
+## v132 · 08.11.2026 · Dış ticaret danışmanlığı: D1 + D3 + D4 (+ D6 tablosu) (fabriq "uygula")
+Kaynak: iqpark/dis-ticaret-istihbarat-onerisi.md (OSBÜK DTİM kılavuzundan uyarlama; Özbekistan'da OSBÜK benzeri yapı yok, ekranda OSBÜK/DTİM adı geçmez). D2, D5, D7–D9 ayrı onay bekliyor.
+- Dış ticaret sayfasına üçüncü sekme "Danışmanlık talepleri": 7 hizmetlik katalog (hedef pazar 5 iş günü, hedef müşteri 3, uçtan uca ihracat danışmanlığı 60, ithal girdi pazar 5, ithal girdi tedarikçi 3, teknik istihbarat 5, uluslararası ihale 3). Akış: firma talep eder (ya da birim firma adına açar) → "İşe al" (ücretliyse ödeme alındı onayı) → teslim tarihi iş günüyle sayılır, geçen kırmızı → "Raporu teslim et" (özet + dosya adı, demoda örnek) → firma portalında rapor ve "Değerlendir" (1–5).
+- Hizmet bedelleri: bölge her hizmete USD bedel koyar, 0 = ücretsiz (varsayılan; ilk aylarda ücretsiz pilot önerisi).
+- D3 6 ay takibi: rapor tesliminden 182 gün sonra "6 ay takibi geldi"; firma ya da birim "görüşüldü mü / ihracat (ithalatta alım) oldu mu / tutar" girer, talep "Sonuç alındı" olur. KPI: danışmanlık sonrası ihracat, ortalama puan; ihracat panosuna da KPI eklendi.
+- D4 Firma segmentleri (ihracat panosu, destek planının üstünde): hiç ihracat yapmamış / yeni ihracatçı / ihracatı kesilmiş (geçen yıl var, son 3 ay yok) / düzenli. Her gruba önerilen hizmet ve "Hizmet öner" (firmanın portalına "Kabul et / İstemiyoruz"). Firma kartında segment rozeti.
+- D6 Aylık danışmanlık tablosu: son 6 ay gelen talep, birim önerisi, teslim edilen rapor, zamanında, ortalama süre (iş günü), 6 ay sonucu alınan.
+- Hokimlik: yapay zekâ verisine ve brif satırına açık danışmanlık talebi ve danışmanlık sonrası ihracat; aylık raporun ihracat paragrafına aynı iki değer.
+- Örnek veri: 7 örnek talep; bazı ihracatçıların son 4 ayı sıfırlandı (kesik), bazılarının geçen yılı sıfır (yeni). İlk açılışta bir kez oluşur.
+- TR/EN/RU/UZ: 120 yeni çeviri (örnek talep notları Türkçe kaldı).
+- Test: dış ticaret uzmanı (işe al, rapor, bedel, 6. ay sonucu, hizmet öner), firma (talep et), hokim panosu; 1280 ve 400 px, 4 dil. Sayfa hatası ve yatay taşma yok.
+- Ekran: ekranlar/94-danismanlik-talepleri.png, 95-firma-segmentleri.png, 96-firma-danismanlik.png
+
+## v133
+08.11.2026 · T4 Banka teminat mektupları (fabriq "uygula"; tür: banka teminat mektubu). Canlı sürüm 1794158727-d855.
+- Yeni sayfa "Teminat mektupları" (Hizmet ve finans; finans, bölge müdürü, satınalma, hukuk): sicil (tür, veren, banka, mektup no, tutar, geçerlilik, bağlı iş, durum), Bankadan doğrula / Reddet, 30 gün içinde bitenler için Uzatma iste, İade et, Nakde çevir (gerekçeli, müdür yetkisi). Sekmeler: Teminatlar, Süresi yaklaşanlar, Eksik teminatlar, Kurallar.
+- Türler: ihale (geçici %3), kesin (%6), avans, kira, yatırım yükümlülüğü. Eksik teminatlar $50.000 ve üstü alımlardan (teklif verenler, kazanan) otomatik çıkar.
+- Satınalma bağlantısı: limit üstü alımda kazananın geçerli kesin teminatı yoksa "Sipariş ver" önce uyarır.
+- Firma portalı "Teminatlarım": mektup gönderme, uzatma istendiğinde uyarı; bildirimler portala düşer.
+- Banka bağlantısı simülasyon. Operatör sürümünde devlet ifadesi yok. TR/EN/RU/UZ 100 çeviri.
+- Test: finans, mudur.a, satinalma, firma, finans.e, firma.e, hukuk.merkez; 1280 ve 400 px, 4 dil. Sayfa hatası ve yatay taşma yok.
+- Blok: t4-teminat-blok.js · Ekran: ekranlar/97-firma-teminatlarim.png, 98-teminat-mektuplari.png, 99-eksik-teminat.png
+
+## v134 · 08.11.2026 · Dış ticaret danışmanlığı 2: D2, D5, D7, D8, D9 (fabriq "uygula")
+Kaynak: iqpark/dis-ticaret-istihbarat-onerisi.md. Hepsi Dış ticaret › Danışmanlık talepleri sekmesinde; firma tarafı "Dış ticaret ve küme" sekmesinde.
+- D2 Hedef pazar puanlama: GTİP seçilir, 16 ülke beş ölçütle (pazar büyüklüğü, 3 yıl büyüme, Özbekistan payı, yakınlık, gümrük vergisi) 0–100 puanlanır; ağırlıklar 0–5. "Rapora aktar" ilk 5 ülkeyi çalışılan hedef pazar talebine yazar; rapor teslim formu puanlamayla dolu açılır. Veri örnek (gerçekte ITC Trade Map / UN Comtrade).
+- D5 İthal girdiler ve ithal ikamesi: 7 girdi (granül, boya, rulman, elektronik kart, karton, çelik sac, fermuar), OKED koduna göre kullanan ve üreten firmalar, yıllık ithalat (örnek). "Tedarikçi araştırması öner" firmaya öneri düşürür; bölgede üreten yoksa "Aranan yatırım olarak duyur" (zincirdeki eksik halkalarla aynı listeye).
+- D7 Sektör bülteni: uzman haber yazar, GTİP faslına göre ilgili firmaların portalına (Telegram iletimi simülasyon) gider; önümüzdeki 60 günün fuar ve heyetleri listelenir. 2 örnek haber.
+- D8 Başarı hikâyeleri: ihracatla sonuçlanan danışmanlıktan hikâye yazılır, firma portalında "Yayımlanmasına onay veriyorum" olmadan hiçbir yerde görünmez; onaylı hikâyeler bölge sitesinde, Hokimlik sürümünde ayrıca il yatırım vitrininde.
+- D9 Uluslararası ihale ilanları: 8 örnek ilan GTİP faslına göre firmalarla eşleşir, "Uygun firmalara ilet"; firma "İlgileniyorum / İlgilenmiyorum". Gerçekte ihale veri tabanı aboneliği gerekir.
+- Düzeltme (v132): "Firma adına talep aç" firma seçiminde kimlik karşılaştırması.
+- TR/EN/RU/UZ: yaklaşık 125 yeni çeviri.
+- Test: dış ticaret uzmanı (puanlama, rapora aktarma, ithal girdi önerisi ve duyuru, ihale iletme, bülten, hikâye), firma (hikâye onayı, ihale ilgisi), hokim panosu, bölge müdürü › bölge sitesi; Operatör sürümünde disticaret.e (devlet ifadesi yok). 1280 ve 400 px, 4 dil; sayfa hatası ve taşma yok.
+- Ekran: ekranlar/100-dis-ticaret-puanlama-ithal-ihale.png, 101-firma-haber-ihale-hikaye.png, 102-site-basari-hikayeleri.png
+
+## v135 · 08.11.2026 · İnşaat projeleri: belge kontrol listesi, katılımcı lisansları, bölge kabul muayenesi, uygunsuzluğa 30 gün süre (fabriq "yap uygula")
+Kaynak: iqpark/osbuk-imar-ruhsat-formlari.md (OSBÜK imar/ruhsat örnek formlarından uyarlama; Özbekistan'da OSBÜK benzeri yapı yok, ekranda OSBÜK adı geçmez). R3 (tevhit/ifraz, yeniden yapım, hizmet bedeli) ayrı onay bekliyor.
+- Belge kontrol listesi (proje kartı): APZ, proje/ekspertiza, inspeksiya kaydı, kabul ve kadastr/üretim adımları için 25 belge (ör. loyiha-smeta, FVV/SES/çevre görüşü, laboratuvar, texnik nazorat ve mualliflik nazorati sözleşmeleri, PPR/POS, kabul akti, as-built). Firma yükler, bölge "Kontrol et" ile uygun ya da "eksik / hatalı" (gerekçeli, firmaya bildirim). ÖO, TŞ, ekspertiza ve kabul muayenesi platformdan kendiliğinden işaretlenir. Yol haritasında adım başına "Belgeler 4/6" rozeti.
+- Katılımcılar: proje firması, müteahhit, teknik nazoratçı, müellif denetimi için lisans/sertifika no, geçerlilik bitişi, sözleşme no ve tarihi. Durum: geçerli / 60 gün içinde doluyor / süresi doldu / lisans ya da sözleşme yok. Firma ve bölge düzenler.
+- Bölge kabul muayenesi: 12 madde (yol, çevre düzeni, otopark, yangın yolu ve hidrant, elektrik, su/atıksu, yağmur suyu, gaz, moloz, ortak alan hasarı, tabela, ön onaydaki projeye uygunluk), uygun / uygun değil / kapsam dışı; e-imzalı rapor (no BK). Hepsi uygunsa kabul adımına "Bölge kabulü verildi" düşer; değilse eksikler 30 gün süreli uygunsuzluk olarak açılır. Operatör sürümünde metin işletmeci kabulü. Yatırım sürecinden gelen (senkron) projelerde kabul iskân kararıyla kalır.
+- 30 gün süre: saha denetimindeki her uygunsuzluğa son tarih ve geri sayım (7 gün kala sarı, geçince kırmızı). Firma "Giderdim" der, bölge "Kontrol et, kapat"; bölge süreyi gerekçeyle uzatabilir. Süre dolunca Hokimlik sürümünde "Bildir" (inspeksiya ve hokimliğe; kayıt insS(z).esc listesinde, hokimlik panosu İ3'te kullanılabilir), Operatör sürümünde "İhtar gönder" (kira sözleşmesine göre).
+- İnşaat projeleri listesinde "Dikkat isteyenler" kutusu: süresi dolan uygunsuzluk, eksik/süresi dolmuş lisans, firmadan istenen eksik belge.
+- Örnek veri: belgeler ve lisanslar mevcut adımlara göre; bir lisans süresi dolmuş, biri 35 gün içinde doluyor; bir şantiyede 36 gün önce açılmış, süresi dolmuş uygunsuzluk. Bütün numaralar örnek.
+- TR/EN/RU/UZ: 147 yeni çeviri.
+- Test: parsel uzmanı (muayene eksikli ve tekrar uygun, belge kontrol, bildir, lisans düzenleme), firma (belge yükleme), mühendis, saha ekibi, müteahhit, yatırımcı, müdür; Operatör sürümü (saha.e, firma.e: hokimlik kelimesi yok); 1280 ve 400 px; 4 dil. Sayfa hatası ve yatay taşma yok.
+- Ekran: ekranlar/97-belge-lisans.png, 98-kabul-muayenesi.png, 99-dikkat-isteyenler.png
+
+## v136 · 08.11.2026 · İnşaat projeleri İ3: hokimlik panosu, talimat, aylık rapor, inspeksiya hesabı (fabriq "ekle")
+Canlı sürüm 1794159393-f6e5, v135 (1794159021-5d4a) üzerine kuruldu. Yalnız Hokimlik sürümü; Operatör sürümünde değişiklik yok (sürüm taraması temiz).
+- Hokimlik panosu › "İnşaat projeleri" bölümü (yıllık planın altında): ildeki proje sayısı, şantiyede, 30 günden uzun takılan, bu yıl üretime geçebilecek yatırım ve yıllık yatırım planı açığına oranı; bölgelere göre aşama dağılımı (bölge onayı, resmi izin, şantiye, kabul), takılan ve bekleyen yatırım.
+- Takılan projeler listesi: adımda 30 günden uzun bekleyen ya da şantiye bitişini 30 günden fazla geçen proje. "Talimat ver" mevcut v101 talimat döngüsünü kullanır (bölge müdürünün masasına düşer, yanıt "Verilen talimatlar"da).
+- v135'in "Inspeksiya ve hokimliğe bildir" kayıtları (insS(z).esc) panoda "Bölgenin bildirdiği giderilmeyen uygunsuzluklar" olarak görünür.
+- Aylık rapora "İnşaat projeleri" bölümü (özet satırı, bölge tablosu, takılan ilk 6 proje).
+- Yeni rol inspek "İnşaat inspeksiyası denetçisi", demo hesap inspeksiya / Otabek Zokirov (Kurumsal giriş › Entegre kurumlar). Sayfa inspsite "Şantiye denetimi": aktif şantiyeler, kayıtsız şantiye uyarıları (kayıt tamamlanmadan günlükte iş ya da ilerleme), bölgeden gelen bildirimler, tutanaklarım. Proje kartı salt okunur; yalnız denetim tutanağı ekler (uygun / uygunsuzluk / çalışma durduruldu, giderme süresi), tutanak firmaya bildirim olarak gider.
+- Demo verisi: Bölge A'da kayıtsız çalışma örneği, B'de 41 gün gecikmiş şantiye, C'de 38 gündür bekleyen APZ.
+
+## v137 · 08.11.2026 · Bölgedeki üyeler ve tesisler: P1, P5, P2b, P6, P2, P3, P4 (fabriq "hepsni koy", karar: "7 paketin hepsi")
+Canlı sürüm 1794159571-ae8b. Öneri: uye-tesis-turleri.md.
+- P1 Üye türü ve tesis kaydı: yeni sayfa "Üyeler ve tesisler" (Yatırım ve hukuk). Dört grup (Üretim işletmeleri, Sosyal tesis işletmeleri, Eğitim kurumları, Teknoloji üreten tesisler) + bağlı kurumlar (kamu şubesi, vakıf, iştirak); alt tür, hukuki ilişki (tahsis sahibi / kiracı / bölgenin kendi tesisi). Tesisler sicili, "Gruplar ve modüller" kural tablosu. Firma portalı gruba göre daralır (okul, sosyal tesis ihracat/teşvik görmez); sosyal tesis ve eğitim kurumları üretim göstergelerine girmez. Hokimlik panosunda "Bölgelerdeki üyeler".
+- P5 Üye içi roller: "Üye yöneticisi" (eski Firma yetkilisi) ve "Üye çalışanı"; portalda "Kullanıcılarım" (kullanıcı aç, yetki işaretle: misafir, rezervasyon, salon talebi).
+- P2b Kongre ve konferans merkezi: ayrı bölüm ve rol (Kongre ve etkinlik sorumlusu). Takvim, talepler ve rezervasyonlar (çakışma kontrolü, üye indirimi, yan hizmet), etkinlikler ve QR katılımcı kaydı, salonlar ve fiyatlar, doluluk ve gelir. Üye portalında "Salon ve etkinlik".
+- P6 Dış ticaret ve Kümelenme: aynı menü başlığı altında iki ayrı modül; küme sekmeleri Dış ticaret'ten Kümelenme'ye taşındı, "Bölge dışından üyeler" eklendi, rol Küme koordinatörü; Ayarlar'da modül anahtarları.
+- P2 Ortak tesisler: spor salonu, futbol sahası rezervasyonu, kreş (kapasite, bekleme listesi), yemekhane aboneliği ve menü, gelir. Portalda "Ortak tesisler ve kreş". Rol Sosyal tesisler sorumlusu.
+- P3 Eğitim ve sanayi: okul–firma staj/dual/mezun yerleştirme, ortak proje ve lab hizmeti; okul portalı "Okulum ve stajlar"; firmalar İşe alım sayfasında okul önerilerini kabul/ret eder.
+- P4 Bölge içi teknopark: teknopark yönetimi portalı "Teknoparkım" (kiracılar, kira ve ortak gider, kuluçka, aylık Ar-Ge raporu), kiracı "Ar-Ge bildirimim", bölge tarafında "Bölge içinde teknopark".
+- Demo hesaplar (parola Demo2026!): firma.calisan, teknopark, tp.firma, okul, saglik, kongre, sosyal, kume; Operatör sürümünde akademi.e, kongre.e, sosyal.e.
+- TR/EN/RU/UZ 347 çeviri.
+- Test: iki sürümde 17 hesap, bütün izinli sayfalar; 400 px. Sayfa hatası yok; yeni yatay taşma yok (Entegrasyonlar'daki taşma önceden var).
+- Blok: uye-blok.js · Ekran: ekranlar/103-uyeler-ve-tesisler.png … 108-kumelenme.png
+
+## v138 · 09.11.2026 · Hokimlik sürümü arşive alındı; platform yalnız Operatör sürümü (fabriq "hokimlik sürümünü arşive al", "hokimlikle ilgili ekran menü ne varsa operatörden çıkar, girişleri değiştir")
+Canlı sürüm 1794211681-51c3, v137 (1794159571-ae8b) üzerine kuruldu.
+- Arşiv: v137'nin tam kopyası (iki sürüm birlikte) .arsiv/iqpark-hokimlik-surumu-v137.html. Geri bağlamak için o dosya yayımlanır ya da kodda `let EDITION = 'op'` satırı `null` yapılıp OP_HIDE_Z boşaltılır; Hokimlik kodu ana dosyada duruyor ama hiçbir yerden açılmıyor.
+- Giriş: "Hangi sürümü açalım?" ekranı, üst çubuktaki sürüm etiketi ve iki girişteki "Sürüm değiştir" bağlantısı kalktı. Hokimlik, bakanlık ve A–D bölgelerinin hesapları giremez ("Bu hesap bu platformda tanımlı değil"); #mudur.a gibi kısayollar da açılmaz. #site artık Teknopark Saha 1'in sitesini açar.
+- Bölgeler: Hokimlik demosunun A–D bölgeleri Operatör sürümünde hiçbir listede görünmez (OP_HIDE_Z). Entegre kurumlar ve platform ekibi Teknopark Saha 1'de açılır.
+- Operatör ekranlarındaki Hokimlik izleri: kongre örnek etkinliği "Yatırımcı buluşması" oldu, "Hokimlik toplantısı" etkinlik türü kalktı; evrak örneklerinde "Vilayet Hokimligi" → "Şehir yol idaresi", "Bakanlık" → "Şirket merkezi"; şirketin yönetim modeli "Devlet şirketi işletmeci" → "Özel işletmeci veya geliştirici" ve seçenekler yalnız özel işletmeci ve kamu-özel ortaklığı; kümelenmede "Vitrinde duyur" → "Bölge sitesinde duyur". Kayıtlı demo verisi açılışta aynı şekilde düzeltilir. TR/EN/RU/UZ çeviriler.
+- Kalanlar bilerek duruyor (gerçek dünya): il adı (Demo Viloyat 5), bakanlıktan alınan resmi inşaat izinleri, devlet portalları (my.gov.uz), bölge türleri tablosundaki yasal düzenleyiciler, "Demo Devlet Üniversitesi".
+- Test: sürüm taraması 31 Operatör hesabı ve bütün izinli sayfalar, "hokim" kelimesi 0; entegre kurum, platform, engellenen hokim/merkez/mudur.a; 400 px giriş taşmasız; sayfa hatası yok.
+
+## v139 · 23.11.2026 · Kompakt, dijital, saydam açılır kutular (fabriq "kullanıcı seçim ekranı kompakt ve dijital, açılabilir kutular saydam", sonra "bütün modüller, adımlar, bölümler")
+Canlı sürüm 1795435418-4eea, v138 (1794211681-51c3) üzerine kuruldu. Yalnız Operatör sürümü; yeni özellik yok, görünüm değişikliği.
+- Kullanıcı seçimi: birim kutuları saydam, açılır (<details>); kapalıyken kişilerin baş harfleri ve sayı görünür, tek sekmede 8 kişiye kadar açık. Kartlar tek satır (ad, kullanıcı adı mono, görev), ince çerçeveli simgeler, noktalı arka plan. Tanıtım turu şeridi tek satıra indi.
+- Evraklar: aylara göre saydam açılır kutular (en yeni ay açık; arama/süzgeçte hepsi açık), üst bölüm KPI'ları tek satır çip, giriş metni tek satır (tıklayınca açılır). Sayfa boyu 6026 → 2596 px.
+- Her sayfa: h3 bölüm başlıkları otomatik saydam açılır kutu (ilk üçü açık, durum hatırlanır; `secWrap`), kartlar, tablolar, düğmeler daha sık.
+- Test: 76 menü sayfası, 55 bölüm kutusu, sayfa hatası ve yatay taşma yok; 1280 ve 400 px giriş.
+- Ekran: ekranlar/109-kullanici-secimi-kompakt.png, 110-pano-acilir-kutular.png
+
+## v141 · 24.11.2026 · Bağ denetimi, açılır paneller, simgeler (fabriq "akışları kontrol et, bağları doğru kur, her modülü kompakt yap, saydam açılabilir kutular, ikonlar, modüller kullanıcılar yapı sağlam olsun")
+Canlı sürüm 1795468369-84d1, v140 (1795435440-dd26) üzerine kuruldu. Yeni özellik yok.
+- Tarama (bag-tarama.js; dbg kopyasında window.__D ve kabuktaki yönlendirme sayacı gerekir): Operatör sürümünde giren 37 hesap, 525 menü sayfası, 4313 tıklama. Çizim hatası ve taşma 0. Bulunan 7 yanlış bağ: Pano kartları (Aktif firma, Sözleşme geliri, Açık arıza, Açık iş emri, Doluluk, Teşvik riski) ve Parseller › "Haritada" o sayfaya yetkisi olmayan rolde sessizce başka sayfaya düşüyordu. Düzeltme sonrası tarama: 0.
+- Düzeltme: `pageOK(k)`; pano kartı ve goBtn yalnız açılabilen sayfaya bağlanır, "Haritada" haritası olmayan rolde görünmez, goPage ve kabuk izinli olmayan sayfada kullanıcıyı bulunduğu sayfada tutar ve uyarır ("Bu sayfa görevinizde açık değil", 4 dil).
+- Açılış sayfası: faturalama/karbon kapalıyken finans, sayaç ve çevre uzmanı Evraklar'da açılıyordu; artık Aidat, Enerji, Sıfır atık. Finans rol menüsündeki yinelenen giriş silindi.
+- Eğitim merkezi (akademi.e): parsel ve sayacı olmadığı için boş açılan "Aidat ve ödemelerim" ve "Enerji karnem" menüden kalktı.
+- Görünüm: başlığı olan panel ve kutular (h4'lü oppanel dahil) başlıktan açılır kapanır, serbest bölümler saydam kutu; simgesi olmayan başlığa sayfanın simgesi gelir; panel, sekme, boş durum ve adım aralıkları sıkılaştı. Eski `cpanel` düzeni korunur, çift ok yok.
+- Yapı bulgusu (düzeltilmedi, karar bekliyor): Operatör sürümünde yatırımcı, müteahhit, üye çalışanı, teknopark müdürü, teknopark firması ve küme koordinatörü rollerinin demo hesabı yok; bu yüzden Yatırım sürecim, İnşaatım, Teknoparkım, Ar-Ge bildirimim ve üye çalışanı başlangıç sayfası hiçbir hesapla açılamıyor.
+- Son küçük değişiklikten (cpanel çakışması, ek CSS) sonra tam tarama yinelenmedi; saha.e (74 sayfa) ve firma.e (16 sayfa) hatasız.
+- Ekran: ekranlar/111-acilis-v141.png, 112-insaat-projeleri-kompakt.png
+
+## v142 · 24.11.2026 · Saha 1'e eksik 6 demo hesabı (fabriq "ekle")
+Canlı sürüm 1795468724-44c2, v141 (1795468369-84d1) üzerine kuruldu. Blok: `OP6_ACC`, `op6Migrate` (var olan ortak demo verisine de eklenir, kayıt silmez).
+- Hesaplar (parola Demo2026!, giriş › Yatırımcı ve firma; kume.e İşletmeci şirket sekmesinde): yatirimci.e Otabek Rahmonov (yatırımcı; sözleşme onayındaki firmaya bağlı), muteahhit.e Demo Altyapı A.Ş. (müteahhit; kendi kazı izni KZ-102'yi görür), calisan.e Dilnoza Rahimova (üye çalışanı; firma.e'nin firmasına bağlı), teknopark.e Farrux Abdullayev (kuluçka merkezi müdürü), tpfirma.e Aziza Tosheva (kuluçka firması), kume.e Sardor Mirzayev (küme koordinatörü).
+- Örnek kayıt: Saha 1'e "Saha 1 Kuluçka Merkezi A.Ş. (örnek)" (D1, en büyük boş parsel tahsis edilir) ve iki kiracısı NurSoft LLC, AgroSense LLC (örnek) eklendi; Teknoparkım ve Ar-Ge bildirimim bununla açılır.
+- Tarama: 43 hesap, 571 sayfa, 4483 tıklama; yanlış bağ, çizim hatası, taşma, boş sayfa 0. Açılamayan sayfa kalmadı (Hokimlik sayfaları, kapalı faturalama/karbon ve Operatör'de bilerek gizli hr, zonecards dışında).
+- Ekran: ekranlar/113-yatirimci-ve-firma-hesaplari.png, 114-yatirimci-e-yatirim-surecim.png
+
+## v143 · 24.11.2026 · Giriş ekranı sadeleşti (fabriq "giriş ekranı berbat, kompakt sade olmalı, saydam açılabilir kutular")
+v142 (1795468724-44c2) üzerine kuruldu. v139'daki renkli kutular, noktalı zemin, çerçeveli panel ve tur şeridi kaldırıldı.
+- Tek sütun (760 px), çerçevesiz; sekmeler alt çizgili düz yazı; birim kutuları renksiz, saydam, yalnız küçük renkli nokta. Kişi tek satır: baş harf, ad, görev, kullanıcı adı. Yıldız ve rol simgesi yok.
+- Kutular "Sık kullanılanlar"da açık, öteki sekmelerde kapalı gelir (kapalıyken baş harfler ve sayı görünür); aramada hepsi açılır.
+- Tanıtım turu şeridi yerine sağ üstte küçük "Tanıtım turu" düğmesi. Telefonda sekmeler tek satırda kayar.
+- Ekran: ekranlar/115-giris-sade.png, 116-giris-kapali-kutular.png
+
+## v144 · 28.11.2026 · Simülasyon alanı (fabriq "her kullanıcı simülasyon alanına girip çeşitli verilerle demolar yapar... adımları açıklayan, hataları gösteren, ne yapması gerektiğini söyleyen kutucuklar")
+Canlı sürüm 1795855181-e45d, v143 (1795468955-ee5c) üzerine kuruldu. Önizleme (ayrı artifact, Bölge müdürü olarak Simülasyon alanı sayfasında açılır): https://claude.ai/artifact/Gsi6vaqiiyBrZZigDwH2AY. Blok: iqpark/sim-blok.js. Plan: iqpark/egitim-simulasyonu-plani.md.
+- Menü: Genel › Simülasyon alanı (Masam'ın altında), bütün rollere açık (`simPerm` her rolün yetkisine `sim: 'rw'` ekler, yalnız tanımsızsa).
+- Veri: simülasyona girince ortak demonun kopyası alınır; `dbSave`, `shPush`, `liveApply` simülasyondayken kopyaya yönlenir, kopya yalnız o tarayıcıda (`osb.sim.db.<kullanıcı>`). Ortak demo ve gerçek kayıt değişmez. Veri seçenekleri: Bugünkü demo verisi, Yoğun gün (+5 arıza, +3 onay bekleyen satınalma talebi). "Baştan al" yalnız kendi kopyasını sıfırlar; "Kaldığın yerden devam et".
+- Üst şerit: Simülasyon alanı etiketi, Rol listesi (her demo rolüne parolasız geçiş), Senaryolar, Baştan al, Simülasyondan çık. "Demoyu sıfırla" ve "Ortak demo" çipi simülasyonda gizli. Çıkış yap simülasyonu kapatır.
+- Kutucuk paneli (masaüstünde sağda sabit, telefonda alttan, küçültülebilir): Bu adımda (rol, menü yolu, Oraya git), Ne yapmalısın, Doğru (ne oldu + Sonraki adım), Hata (yanlış seçimin sonucu + Adımı yeniden dene), Platformun uyarısı (kırmızı toast ve bütçe engeli açıklamasıyla), Neden önemli, İpucu; Adımı yeniden dene / Senaryoyu baştan al; hata sayısı ve bitişte süre. Sıradaki düğme ekranda yanıp söner ve görünür alana kaydırılır.
+- 4 senaryo: Arızadan kapanışa (firma.e → operasyon.e → saha1.e → muhendis.e, 5 adım), Misafir ve tır girişi (firma.e → operasyon.e, 4), Boş alana kira teklifi (kiralama, 4; liste fiyatı altı teklif hata), Satınalma talebi ve bütçe kontrolü (muhendis.e → saha.e, 5; bütçe engelini bilerek gösterir).
+- Kısayol: #kullanıcı~sim, #kullanıcı~sim~ariza|kapi|kira|butce|yogun.
+- TR/EN/RU/UZ çeviriler.
+- Test: 4 senaryo uçtan uca ve hatalı yollarıyla (yanlış hizmet, düşük fiyat, bütçe engeli), ortak demo verisi simülasyon öncesi ve sonrası birebir aynı; 4 dil; 400 px taşma yok. Bağ taraması: 43 hesap, 614 sayfa, 4185 tıklama; çizim hatası, yanlış bağ, taşma, boş sayfa 0.
+- Ekran: ekranlar/117-simulasyon-alani.png, 118-simulasyon-hata-kutusu.png, 119-simulasyon-sonraki-adim.png
+
+## v146 · 28.11.2026 · Simülasyon alanı: muhasebe, İK, hukuk senaryoları ve yönetici karnesi (canlı 1795883266-8547)
+fabriq onayı: "evet" (muhasebe, İK, hukuk senaryoları + yöneticinin kimin hangi senaryoyu geçtiğini göreceği karne). v145 ara yayındı, karne bölümünün yerleşimi düzeltilip v146 yayımlandı.
+- Sözleşme yenileme ve imza (hukuk.merkez → saha.e → firma.e → saha.e, 4 adım): 2. adım "beklenen uyarı" adımıdır; firma imzalamadan onaylamaya çalışınca platformun "Firma henüz imzalamadı" uyarısı hata sayılmaz, Doğru kutusunda açıklanır. Gerekçe 15 karakterden kısaysa platformun uyarısı kutucukta açıklanır.
+- İşe alım ve izin (muhasebe, 3 adım): personel ekle, yeni kişiye izin aç (başka kişiye açarsa Hata kutusu; bitiş başlangıçtan önceyse platform uyarısı açıklanır), izni onayla.
+- Gelen fatura ve bordro (muhasebe, 3 adım): Qalqon Güvenlik faturasını kabul et (reddetme ya da başka tedarikçi Hata), bordroyu onayla ve muhasebeleştir, maaşları öde.
+- Motor: adımda `expect` (beklenen platform uyarısı), `pre` (adım öncesi ekran durumu), bağlamda şirket defteri `c.b`.
+- Simülasyon karnesi: senaryo bitince sonuç (kişi, demo hesabı, rol, senaryo, kaç kez, en iyi süre, son hata sayısı, tarih) ortak depoda `shared/simkarne` belgesine yazılır; ortak depo yoksa tarayıcıda kalır. Simülasyon verisi yazılmaz. Yalnız yöneticiler görür (platform, super_admin, zone_admin, operator, auditor). Kişi kimliği: izleyicinin claude kimliği (varsa) + demo hesabı; ad olarak demo hesabındaki kişi adı görünür.
+- Test: 3 yeni senaryo uçtan uca ve hatalı yollarıyla; eski 4 senaryo yeniden; ortak demo verisi simülasyon öncesi ve sonrası birebir aynı; 4 dil; 400 px taşma yok. Bağ taraması: 43 hesap, 614 sayfa, 4642 tıklama, hata 0.
+- Ekran: ekranlar/120-simulasyon-yeni-senaryolar.png, 121-simulasyon-beklenen-uyari.png, 122-simulasyon-karnesi.png
+
+## v147 · 28.11.2026 · Tek Durak Ofis: TD1–TD6 (fabriq "hepsini sırayla yap"; canlı 1795902739-a2fc)
+Canlı 1795896928-c30c (kapalı devre asistan sürümü) üzerine kuruldu. Blok: iqpark/td-blok.js ("// Kısayol: #kullanıcı~sim" satırından önce). Kaynak: OSTİM Modeli Özbekistan sunumu s.8 ve s.18.
+- TD1 Tek Durak Ofis: firma (mytdo) ve yatırımcı (invtdo) için 14 hizmet kartı, "Sizden beklenenler", Taleplerim; bölge için Tek Durak Ofis masası (tdo: hizmetler, talep kuyruğu, ruhsat takvimi; hedef süre, gecikme, birime hatırlat). Yeni talep türleri ve hedef süreler (TD_SLA).
+- TD2 Ruhsat ve izin dosyam (myizin, invizin): bölgenin verdiği belgeler + kurum izinleri, 90 gün önce uyarı, Yeniledim, Yenileme desteği iste, Belge ekle.
+- TD3 Parsel düzenleme (pdz): bölme, birleştirme, bitişik boş parselle genişleme, sınır düzeltme; kontroller, mini çizim, imar → ölçü → müdür onayı; onayda parsel kaydı, bağlantılar, sözleşmeler güncellenir.
+- TD4 Güç ve kapasite (guc): güç artırım talebi (canlı kapasite ön kontrolü), trafo doluluğu (N-1), kesinti göstergeleri (SAIDI, 12 ay).
+- TD5 Müşteri ilişkileri (musteri, ISO 10002 akışı, firma puanı) ve Kalite belgeleri (kalite: 9001, 10002, 14001, 45001, 27001, 50001, yeşil, sıfır atık; denetim takvimi, uygunsuzluk, kanıt ekranları).
+- TD6 Ortak tesisler sayfasına İlköğretim okulu, Sağlık birimi, Spor tesisleri sekmeleri; firmanın Ortak tesisler sayfasına okul kaydı, sağlık randevusu, spor üyeliği.
+- 4 dil (525 yeni çeviri), 400 px taşma yok (17 ekran), akış testleri (güç talebi uçtan uca, 6 form). Tarama: 43 hesap, 668 sayfa, 6100 tıklama, çizim hatası 0; menü yönlendirmesi 0 (taramadaki "sim" yönlendirmeleri v146'da da var, simülasyon alanına girişten).
+- Önizlemeler: TD1 SLeiXM5Xr4E1TioabA9BJJ, TD2 QHo9tLi8xa61vRkH3vQf3E, TD3 WpKCWApzTiHuVT4512tEfU, TD4 Cu95BhguJJqm4ywjcmUmuN, TD5 UH3YJsKHPYXcUathPhAs89, TD6 E1PopzBDED8QRqb2uLawYM.
+- Ekran: ekranlar/123–130 (td1…td6).
+
+## v147 · 28.11.2026 · C1 Kapalı devre: YZ yerine platformun kendi mantığı (canlı 1795896928-c30c)
+fabriq: "yapay zeka asistanı yerine platform içindeki mantık cevap versin bildirim versin. kapalı devre çalışacak bir sistem."
+- Dış YZ servisine giden bütün çağrılar kaldırıldı (`claude.use('sample')` yok, artifact yetkilerinden `sample` çıkarıldı). Asistan, Veriye sor, haftalık brif, bakım planı, arıza sınıflama yalnız platform verisi ve kurallarla çalışır.
+- Asistan ve Veriye sor liste cevapları: bugün neye öncelik, borçlu firmalar, geciken iş emirleri, bakımı geciken varlıklar, açık arızalar, biten sözleşmeler, teşvikte riskli firmalar, bekleyen başvurular, boş parseller.
+- 10 bildirim kuralı (Karar destek › Bildirim kuralları): arıza süresi, iş emri gecikmesi, fatura vadesi, sözleşme bitişi, bakım gecikmesi, teşvik riski, su kaybı, cevapsız evrak, bekleyen başvuru, denetim bulgusu. Eşik, aç/kapa, Telegram'a da gönder seçimi; kime gittiği rol bazlı. Aynı olay için bir kez bildirim (`S.db.rb`).
+- Üst çubukta bildirim zili (okunmamış sayısı, liste, Aç ile ilgili ekrana gider, hepsini okundu say). Firma, yatırımcı, yüklenici ve merkez rollerinde yok.
+- "YZ" rozetleri "Kural" oldu. TR/EN/RU/UZ.
+- Blok: betik sonunda fbInit'ten önce "C1 · Kapalı devre". Önizleme: https://claude.ai/artifact/F9VSi4a25yQ5uFvznQuKH6 (Bölge müdürü, Karar destek, bildirim listesi açık).
+- Test: bağ taraması 43 hesap, 614 sayfa, 5530 tıklama, hata 0; 400 px taşma yok.
+- Ekran: ekranlar/123-kural-tabanli-bildirimler.png, 124-bildirim-kurallari.png
+
+## v148 · 28.11.2026 · Menü sadeleşti ve yatırım zinciri (fabriq "yapıyı sadeleştir, modülleri tek zincire bağla ... bu işlere yoğunlaş")
+Canlı 1795902907-7111, TD v147 (1795902739-a2fc) ve C1 üzerine kuruldu. Önizleme (Bölge müdürü, Yatırım zinciri ekranında açılır): https://claude.ai/artifact/SNVGvMdjiFiaX1uxCj3HoX. Bloklar: iqpark/yapi-blok.js, iqpark/zincir-blok.js (betiğin sonunda, fbInit()'ten hemen önce).
+- Menü her çizimde sayfa anahtarına göre yeniden gruplanır (YP_GROUPS): Genel, Şirket, Yatırım ve yerleşim, Firmalar ve hizmetler, Gelişim ofisleri, Operasyon, Harita ve varlıklar, Enerji ve abonelik, Gelir ve tedarik, Yönetim; firma: Firmam, Talepler ve hizmetler, Ödemeler ve enerji. Grup sırası rolün menü listesinden gelir (mühendiste Operasyon başta). Listede olmayan yeni sayfa eski grup adından eşlenir (YP_OLD).
+- Birleşen ekranlar (YP_MERGE): menüde tek giriş, sayfada sekme; sayfa anahtarları ve PAGES aynı. Firmalar (companies, zmod, uyeler, tpark), talepler (requests, alter, svc), ortak+kongre, dış ticaret+MIU+kümelenme, istihdam+aday, yeşil+sıfır atık+karbon, saha takip+araç+saha uygulaması, enerji+enerji müdürlüğü+güç+kıyas, gelir noktaları+ticari+ATM+şarj, satınalma+tedarik+teminat, YK+strateji+teftiş+kalite, entegrasyonlar, myizin+myruhsat, invizin+invconst, mykongre+myortak, mytp+myarge, onboarding+zincir. Bölge müdürü menüsü 75 → 56 giriş.
+- Yatırım zinciri: 7 adım (başvuru, parsel, sözleşme, inşaat, ruhsat, abonelik, aidat ve fatura), her adım kendi modülünün verisinden okunur. Yerleşim süreci › Yatırım zinciri sekmesi (bütün firmalar tablosu, hücre ilgili kaydı açar) ve şerit: Firmam, Ruhsat ve izin dosyam/Ruhsatım, İnşaatım, Aidat ve ödemelerim, Tek Durak Ofis, Yatırım sürecim; personelde açık inşaat kartı, ruhsat kartı, aidat ekstresi.
+- Kendiliğinden açılan halkalar (zcSync, her çizimde, idempotent; ilk çalışmada mevcut demo verisi taban alınır, z.zcBase): firma bağlantı/sayaç aşamasına gelince ya da inşaatın kabulü onaylanınca işyeri uygunluk başvurusu açılır (yer ve varsa kullanma izni belgesi işaretli); hizmet bağlantısı açılınca o ayın aidatı ekstreye düşer; otomatik açılan ruhsat verilince firmaya bildirim. Bildirimler notify() ile z.notes.
+- Test: 43 hesap, 674 sayfa, 2572 tıklama; çizim hatası, taşma, boş sayfa, simgesiz sayfa 0. Zincir uçtan uca: sözleşme onayı → bağlantı aşaması → ruhsat başvurusu kendiliğinden açıldı, bildirim düştü.
+- Ekran: ekranlar/123-yatirim-zinciri.png
+
+## v149 · 28.11.2026 · Kalite taraması (fabriq onaylı üç işin üçüncüsü)
+Canlı 1795903296-5b7e, v148 üzerine. Blok: iqpark/kalite-blok.js (zincir-blok.js'ten sonra, fbInit()'ten önce). Önizleme aynı: https://claude.ai/artifact/SNVGvMdjiFiaX1uxCj3HoX.
+- Tarama: 43 hesap × bütün menü sayfaları; EN/RU/UZ çevrilmemiş metin, 390 px telefonda taşma, ilk çizim süresi, sayfa başlığı.
+- Çeviri: EN 47 → 21 çevrilmemiş metin. Kalanlar örnek veri cümleleri (firma faaliyet tanımları, birleştirilmiş kayıt satırları). Eksik etiketler eklendi (Kullanıcılarım, Teknoparkım, Rezervasyonlarım, Öğrencilerimiz, Mezunlarımız, Yaş, İştirak, geliştirme anahtarı ipucu vb.); "kod · metin" satırları parça parça çevriliyor (t sarmalayıcısı).
+- Telefon: tek taşan ekran Entegrasyonlar › Telegram ve SMS bildirimleriydi (646 px); düzeldi, 390 px'te taşan sayfa 0.
+- Hız: ilk açılışta en yavaş ekranlar Yönetim kurulu 0,8 sn, Varlıklar 0,75 sn (veri ilk kez üretiliyor); sonraki açılışlar 0,01–0,06 sn. Düzeltme gerekmedi.
+- Tasarım: bütün sayfalarda başlık var; yeni sekme şeridi ve zincir şeridi mevcut renk ve bileşenleri kullanıyor.
+- Bağ taraması: 674 sayfa, 6891 tıklama; çizim hatası, sayfa hatası, taşma, boş sayfa 0.
+
+## v150 · 29.11.2026 · Giriş: ikonlu birim kartları (fabriq "bu giriş tasarımını hiç beğenemedim"; karar kartında "İkonlu birim kartları" seçildi)
+Canlı sürüm 1795971998-9914 (artifact sürüm no 151), v149 (1795903296-5b7e) üzerine kuruldu. Blok: `LG_UNITS` ve yeni `loginView` (v141 bağ bloğundan hemen önce); v139/v143 giriş CSS'i artık kullanılmıyor ama dosyada duruyor.
+- Üstte başlık ve arama; altında "Sık kullanılanlar" 6 hızlı giriş çipi (tek tıkla girer).
+- 7 ikonlu, saydam birim kartı: Yönetim, Yatırım ve hukuk, Altyapı ve operasyon, Hizmet ve finans, Dış kullanıcılar, Entegre kurumlar, Platform. Kartta kişi sayısı ve ilk üç kişinin baş harfi.
+- Karta basınca altında o birimin kişileri saydam kutuda açılır (3 sütun; ad, görev, kullanıcı adı), tekrar basınca ya da × ile kapanır. Aramada kutu "Arama sonucu" olur.
+- Sekme yapısı (İşletmeci şirket / Yatırımcı ve firma …) kaldırıldı; aynı 43 hesap birimlere dağıldı. Tanıtım turu sağ üstte.
+- Test: 1280 ve 400 px, taşma ve sayfa hatası yok; çip, birim kişisi ve tur ile giriş çalışıyor.
+- Ekran: ekranlar/117-giris-birim-kartlari.png, 118-giris-birim-acik.png, 119-giris-telefon.png
