@@ -641,3 +641,6 @@ Canlı 1795977183-2b90 (artifact sürüm 153), v151 üzerine. Blok: iqpark/buz-b
 - Açık: buz mavisi zemin geçişi, buzlu cam yan menü ve üst çubuk, mavi çizgiler ve vurgu. Koyu: gece mavisi.
 - Akıcı: düğme/satır/bölüm renk geçişleri, sayfa değişince yumuşak giriş, bölüm açılınca hafif kayma; hareket azaltma tercihinde kapalı.
 - Test: 3 hesap 183 sayfa hata yok. Ekran: ekranlar/133-buz-mavisi-pano.png
+
+## v153 · 29.11.2026 · Beyaz buz mavisi (fabriq "beyaz buz mavisi yapalım")
+Canlı 1795980162-4bc6 (artifact sürüm 154). buz-blok.js güncellendi (v152 bloğunun yerine geçti). Zemin beyaz, yüzeyler saf beyaz, buz mavisi yalnız vurgu ve çok hafif alt geçiş. Otomatik kipte sistem koyu olsa da beyaz açılır (applyTheme auto → data-theme=light); koyu tema yalnız elle seçilirse. Önizleme: https://claude.ai/artifact/VcL7GRdS1BB9fve1ruNsHC. Ekran: ekranlar/135-beyaz-buz-mavisi-pano.png
