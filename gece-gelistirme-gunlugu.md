@@ -635,3 +635,9 @@ Canlı 1795975794-0e4c (artifact sürüm 152), v150 (1795971998-9914) üzerine. 
 - `secWrap()` yeniden tanımlandı: sayfadaki üst düzey bölüm/panellerin ilk ikisi açık, ötekiler kapalı başlık. Kullanıcının açtığı/kapattığı S.secOpen'da kalır.
 - Tarama: 43 hesap, 674 sayfa; çizim/sayfa hatası 0. Kısaltılmadan kalan 10+ listeler bilerek: harita katman çipleri, kongre takvimi, yatırımcı adım şeridi.
 - Ekran: ekranlar/131-sade-listeler-evraklar.png
+
+## v152 · 29.11.2026 · Akıcı buz mavisi tema (fabriq "tüm ekranları akıcı buz mavisi yap"; karar kartında "Akıcı buz mavisi" seçildi)
+Canlı 1795977183-2b90 (artifact sürüm 153), v151 üzerine. Blok: iqpark/buz-blok.js (fbInit()'ten hemen önce; stil body sonuna eklenir, seçiciler html:root ile eskisini ezer). Önizleme (Bölge müdürü, Pano): https://claude.ai/artifact/VcL7GRdS1BB9fve1ruNsHC
+- Açık: buz mavisi zemin geçişi, buzlu cam yan menü ve üst çubuk, mavi çizgiler ve vurgu. Koyu: gece mavisi.
+- Akıcı: düğme/satır/bölüm renk geçişleri, sayfa değişince yumuşak giriş, bölüm açılınca hafif kayma; hareket azaltma tercihinde kapalı.
+- Test: 3 hesap 183 sayfa hata yok. Ekran: ekranlar/133-buz-mavisi-pano.png
