@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/platform/iqpark.html" },
+    { "source": "/site", "destination": "/site-surumu/iqpark-site.html" }
+  ]
+}
