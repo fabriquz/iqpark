@@ -628,3 +628,10 @@ Canlı sürüm 1795971998-9914 (artifact sürüm no 151), v149 (1795903296-5b7e)
 - Sekme yapısı (İşletmeci şirket / Yatırımcı ve firma …) kaldırıldı; aynı 43 hesap birimlere dağıldı. Tanıtım turu sağ üstte.
 - Test: 1280 ve 400 px, taşma ve sayfa hatası yok; çip, birim kişisi ve tur ile giriş çalışıyor.
 - Ekran: ekranlar/117-giris-birim-kartlari.png, 118-giris-birim-acik.png, 119-giris-telefon.png
+
+## v151 · 29.11.2026 · Sade sayfa: uzun listeler açılır kapanır (fabriq: "10 maddeyi aşan listeleri kompakt açılır kapanır yap, bütün platformda")
+Canlı 1795975794-0e4c (artifact sürüm 152), v150 (1795971998-9914) üzerine. Blok: iqpark/kompakt-blok.js (betiğin en sonunda, fbInit()'ten hemen önce). Önizleme (Bölge müdürü saha.e, Evraklar sayfasında açılır): https://claude.ai/artifact/QKAdpvHny2uVr1tWHiiT7h
+- Ortak kural `lsCompact()` her çizimden sonra: 10'dan çok satırlı tablo, 10'dan çok öğeli kart/madde listesi ilk 5 öğeyi gösterir; altta "Tümünü göster · N tane daha" düğmesi, açınca "Daralt". Seçili öğe gizlenmez; grup başlıklı listelerde boş kalan başlık da gizlenir. Takvim, grafik, sekme, adım şeridi, kendi kaydırması olan kutular (telefon önizlemesi) atlanır.
+- `secWrap()` yeniden tanımlandı: sayfadaki üst düzey bölüm/panellerin ilk ikisi açık, ötekiler kapalı başlık. Kullanıcının açtığı/kapattığı S.secOpen'da kalır.
+- Tarama: 43 hesap, 674 sayfa; çizim/sayfa hatası 0. Kısaltılmadan kalan 10+ listeler bilerek: harita katman çipleri, kongre takvimi, yatırımcı adım şeridi.
+- Ekran: ekranlar/131-sade-listeler-evraklar.png
