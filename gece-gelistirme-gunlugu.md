@@ -644,3 +644,8 @@ Canlı 1795977183-2b90 (artifact sürüm 153), v151 üzerine. Blok: iqpark/buz-b
 
 ## v153 · 29.11.2026 · Beyaz buz mavisi (fabriq "beyaz buz mavisi yapalım")
 Canlı 1795980162-4bc6 (artifact sürüm 154). buz-blok.js güncellendi (v152 bloğunun yerine geçti). Zemin beyaz, yüzeyler saf beyaz, buz mavisi yalnız vurgu ve çok hafif alt geçiş. Otomatik kipte sistem koyu olsa da beyaz açılır (applyTheme auto → data-theme=light); koyu tema yalnız elle seçilirse. Önizleme: https://claude.ai/artifact/VcL7GRdS1BB9fve1ruNsHC. Ekran: ekranlar/135-beyaz-buz-mavisi-pano.png
+
+## v155 — Tanıtım sitesi girişte, platforma parola (30.11.2026)
+- Canlı adresin ana sayfası artık tanıtım sitesi (`tanitim-sitesi/iqpark-tanitim.html`); menüde ve girişte "Platforma gir" düğmesi.
+- Platform `/platform` adresinde; açılışta giriş parolası soruluyor (oturum boyunca bir kez). claude.ai önizlemesinde parola ekranı atlanır.
+- `/site` (IQPark Site) değişmedi.

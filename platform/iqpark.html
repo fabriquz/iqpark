@@ -18532,4 +18532,43 @@ render();
 
 })();</script>
 
+<!-- v155: platform giriş parolası (tanıtım sitesinden gelince sorulur; claude.ai önizlemesinde atlanır) -->
+<style>
+#iqGate{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;background:linear-gradient(180deg,#f7fbfd 0%,#f3f8fb 60%,#eef6fa 100%);font-family:"Golos Text",system-ui,-apple-system,"Segoe UI",sans-serif;color:#10283a}
+#iqGate .k{width:100%;max-width:380px;background:#fff;border:1px solid #d6e5ee;border-radius:18px;padding:32px 28px;box-shadow:0 20px 50px -24px rgba(13,107,140,.35);text-align:center}
+#iqGate .lg{display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:20px;margin-bottom:18px}
+#iqGate .lg i{display:inline-block;width:34px;height:34px;border-radius:10px;background:#0d6b8c;position:relative}
+#iqGate .lg i::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}
+#iqGate h1{font-size:19px;margin:0 0 6px}
+#iqGate p{margin:0 0 20px;color:#4a6475;font-size:14px}
+#iqGate input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;letter-spacing:.12em;text-align:center;padding:12px 14px;border:1px solid #d6e5ee;border-radius:10px;background:#f7fbfd;color:#10283a;outline:none}
+#iqGate input:focus{border-color:#0d6b8c;box-shadow:0 0 0 3px #d9eef6}
+#iqGate button{width:100%;margin-top:12px;font:inherit;font-weight:600;font-size:16px;padding:12px;border:0;border-radius:10px;background:#0d6b8c;color:#fff;cursor:pointer}
+#iqGate button:hover{background:#0a5873}
+#iqGate .er{min-height:20px;margin-top:10px;color:#b42318;font-size:14px}
+</style>
+<script>
+(function () {
+  var h = location.hostname || '';
+  if (/claude\.ai|claudeusercontent|anthropic/.test(h) || location.protocol === 'file:') return;
+  try { if (sessionStorage.getItem('iqpGate') === '1') return; } catch (e) { /* sessiz */ }
+  var d = document.createElement('div');
+  d.id = 'iqGate';
+  d.innerHTML = '<form class="k" autocomplete="off"><div class="lg"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0d6b8c"/><line x1="24" y1="24" x2="24.0" y2="10.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="10.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="35.7" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="17.2" r="3.6" fill="#9fe0f2"/><line x1="24" y1="24" x2="35.7" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="24.0" y2="37.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="37.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="17.2" r="3.6" fill="#fff"/><circle cx="24" cy="24" r="6.5" fill="#fff"/></svg><span><span style="color:#0d6b8c">IQ</span>Park</span></div>' +
+    '<h1>Platforma giriş</h1><p>Devam etmek için giriş parolasını yazın.</p>' +
+    '<input type="password" inputmode="numeric" aria-label="Giriş parolası" placeholder="Parola" required>' +
+    '<button type="submit">Gir</button><div class="er" role="alert"></div></form>';
+  document.body.appendChild(d);
+  var f = d.querySelector('form'), inp = d.querySelector('input'), er = d.querySelector('.er');
+  setTimeout(function () { inp.focus(); }, 50);
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (inp.value.trim() === '20230704') {
+      try { sessionStorage.setItem('iqpGate', '1'); } catch (e) { /* sessiz */ }
+      d.remove();
+    } else { er.textContent = 'Parola yanlış, yeniden deneyin.'; inp.select(); }
+  });
+})();
+</script>
+
 </body></html>

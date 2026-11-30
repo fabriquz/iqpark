@@ -2,7 +2,8 @@
 
 Tek dosyalık demo platform (Operatör sürümü) ve destek dosyaları.
 
-- `platform/iqpark.html` — IQPark platformu, canlı sürümün kopyası (29.11.2026)
+- `tanitim-sitesi/iqpark-tanitim.html` — tanıtım sitesi, canlı adresin ana sayfası
+- `platform/iqpark.html` — IQPark platformu (`/platform`, girişte parola)
 - `site-surumu/iqpark-site.html` — IQPark Site (küçük sanayi sitesi sürümü)
 - `arsiv/iqpark-hokimlik-surumu-v137.html` — arşivlenmiş Hokimlik sürümü
 - `*-blok.js` — platforma eklenen kod blokları; `surum-tarama.js`, `bag-tarama.js` — tarama betikleri
