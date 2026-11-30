@@ -2195,7 +2195,7 @@ const ROLE_LABEL = { super_admin: 'Merkezi kurum (bakanlık) yöneticisi', zone_
   meter: 'Abone / sayaç operatörü', finance: 'Finans / muhasebe uzmanı', sustain: 'Çevre ve sürdürülebilirlik uzmanı', crm: 'Firma ilişkileri uzmanı', trade: 'Dış ticaret uzmanı', press: 'Basın ve halkla ilişkiler uzmanı', employment: 'İstihdam ofisi uzmanı', procure: 'Satınalma uzmanı', it: 'Sistem yöneticisi (IT)', auditor: 'Denetçi', platform: 'Platform sağlayıcı (destek)', company: 'Yerleşik firma yetkilisi', contractor: 'Müteahhit / taşeron' };
 
 // ===== Hesaplar: kullanıcı adı + parola. Roller ve yetkiler kurum (OSB) bazlıdır; OSB yönetimi kendi kullanıcılarını ve rollerini yönetir.
-const DEMO_PASS = 'Demo2026!';
+const DEMO_PASS = '20230704';
 const DEMO_OPEN = true; // demo: giriş ekranında parolasız hesap listesi. Gerçek müşteri kurulumunda false yapılır.
 const DEMO_ACCOUNTS = [
   ['platform', 'Fabriq Destek', 'platform', null, 'Platform sağlayıcı: OSB kurar, modül lisanslar, destek verir'],
@@ -18522,6 +18522,9 @@ html { scroll-behavior: smooth; }
     try { const m = document.querySelector('main.main'); if (m) { if (S.page === lastPg) m.style.animation = 'none'; else m.style.animation = ''; lastPg = S.page; } } catch (e) { /* sessiz */ } return r; }; }
 // v153: Otomatik kipte sistem koyu olsa da beyaz buz mavisi açılır; koyu tema yalnız kullanıcı seçerse
 { const _at153 = applyTheme; applyTheme = function () { _at153.apply(this, arguments); try { if (THEME === 'auto') document.documentElement.setAttribute('data-theme', 'light'); } catch (e) { /* sessiz */ } }; applyTheme(); }
+
+// v154: giriş parolası 20230704; eski kayıtlı 'Demo2026!' parolaları girişte yenisine taşınır
+{ const _dl154 = doLogin; doLogin = function (un, pw) { try { let ch = false; ((S.db && S.db.users) || []).forEach(u => { if (u.password === 'Demo2026!') { u.password = DEMO_PASS; ch = true; } }); if (ch) dbSave(); } catch (e) { /* sessiz */ } return _dl154(un, pw); }; }
 
 fbInit();
 applyDocLang();
