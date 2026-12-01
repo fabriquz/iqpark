@@ -658,3 +658,15 @@ Canlı 1796102470-c6a8 (artifact sürüm 157), v155 üzerine. Blok: iqpark/profi
 - Masaüstünde (≥961 px) yan menünün altındaki kullanıcı kutusu gizlendi; üst çubuğun en sağında avatar + ad + rol düğmesi. Tıklayınca menü: Parolamı değiştir, Çıkış yap. Dışarı tıklama veya Esc kapatır.
 - Telefon görünümü (≤960 px) değişmedi. Vercel'e gönderilmedi.
 - Test: 5 hesap (bölge müdürü, firma, yatırımcı, çalışan, müteahhit) hata yok; menüden çıkış çalışıyor. Ekran: ekranlar/141-profil-sag-ust.png, 142-profil-menusu.png
+
+- 01.12.2026: fabriq "koy" dedi; Vercel main ae7c9aa ile canlıda (/platform içinde profil bloğu doğrulandı, tanıtım ana sayfası ve parola kapısı yerinde).
+
+## v157 · 01.12.2026 · Sade menü (fabriq "grill me" soru turu, sonra "uygula")
+Canlı 1796105600-b65d (artifact sürüm 158), v156 üzerine. Blok: iqpark/menu-blok.js (fbInit()'ten hemen önce; YP_GROUPS/YP_MERGE'i yeniden kurar, ypNav ve shell sarılır). Önizleme (Bölge müdürü, Pano): https://claude.ai/artifact/6vz7Ztb4RDAUyzhDB5EgEG
+- Ölçü bölge müdürü: menü 9 grup 56 girişten 6 grup 41 girişe indi (Genel 2, Yatırım 10, Firmalar 8, Operasyon ve altyapı 10, Gelişim 5, Finans ve yönetim 6).
+- Masam + Pano = "Pano" (üstte onay/dikkat, altta "Bölge sayıları"); Karar destek Pano'da sekme. Masam menüden kalktı, eski "home" bağlantıları Pano'ya gider.
+- Evraklar + Raporlar ve imzalar = "Belgeler ve imzalar" (sekmeli). Arıza + İş emirleri + Bakım = "Arıza ve bakım"; Harita + Varlıklar + Dijital ikiz = "Harita ve varlıklar".
+- Sol alt: Simülasyon alanı ve "Ayarlar" (Kullanıcılar, Roller, Modül ayarları, Entegrasyonlar, Kurum entegrasyonları, Mobil, Destek, Denetim izi sekmeli).
+- Bütün roller: aynı gruplar, yalnız yetkili girişler. Firma hesabında "Firmam" girişi "Firma bilgilerim" oldu; firma grupları (Firmam, Talepler ve hizmetler, Ödemeler ve enerji) yerinde. İşletmeci şirketin "Şirket" grubu ayrı kaldı.
+- 4 dil çevirisi eklendi. Telefon görünümüne dokunulmadı. Vercel'e gönderilmedi.
+- Test: 43 hesap, 5461 çizim, hata 0. Ekran: ekranlar/143-sade-menu-pano.png, 144-sade-menu-ayarlar.png
