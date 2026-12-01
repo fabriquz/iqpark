@@ -652,3 +652,9 @@ Bütün demo hesaplarının ortak parolası (`DEMO_PASS`) 20230704 oldu; eski ka
 - Canlı adresin ana sayfası artık tanıtım sitesi (`tanitim-sitesi/iqpark-tanitim.html`); menüde ve girişte "Platforma gir" düğmesi.
 - Platform `/platform` adresinde; açılışta giriş parolası soruluyor (oturum boyunca bir kez). claude.ai önizlemesinde parola ekranı atlanır.
 - `/site` (IQPark Site) değişmedi.
+
+## v156 · 01.12.2026 · Kullanıcı profili sağ üstte (fabriq "kullanıcı profili sağ üst köşeye yerleştir")
+Canlı 1796102470-c6a8 (artifact sürüm 157), v155 üzerine. Blok: iqpark/profil-blok.js (fbInit()'ten hemen önce; shell() sarılır). Önizleme (Bölge müdürü, Pano): https://claude.ai/artifact/3kH7dobcYANtQ1k14zHKdc
+- Masaüstünde (≥961 px) yan menünün altındaki kullanıcı kutusu gizlendi; üst çubuğun en sağında avatar + ad + rol düğmesi. Tıklayınca menü: Parolamı değiştir, Çıkış yap. Dışarı tıklama veya Esc kapatır.
+- Telefon görünümü (≤960 px) değişmedi. Vercel'e gönderilmedi.
+- Test: 5 hesap (bölge müdürü, firma, yatırımcı, çalışan, müteahhit) hata yok; menüden çıkış çalışıyor. Ekran: ekranlar/141-profil-sag-ust.png, 142-profil-menusu.png
