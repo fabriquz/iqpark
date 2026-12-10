@@ -670,3 +670,12 @@ Canlı 1796105600-b65d (artifact sürüm 158), v156 üzerine. Blok: iqpark/menu-
 - Bütün roller: aynı gruplar, yalnız yetkili girişler. Firma hesabında "Firmam" girişi "Firma bilgilerim" oldu; firma grupları (Firmam, Talepler ve hizmetler, Ödemeler ve enerji) yerinde. İşletmeci şirketin "Şirket" grubu ayrı kaldı.
 - 4 dil çevirisi eklendi. Telefon görünümüne dokunulmadı. Vercel'e gönderilmedi.
 - Test: 43 hesap, 5461 çizim, hata 0. Ekran: ekranlar/143-sade-menu-pano.png, 144-sade-menu-ayarlar.png
+- 01.12.2026: fabriq "gönder" dedi; Vercel main 75ad5d9 (Vercel durumu: Deployment has completed). Canlı adres bu ortamdan açılamadı, gözle doğrulanmadı.
+
+## v158 · 10.12.2026 · Karbon ve çevre demoda açık (fabriq "evet", kayıp menü denetiminden sonra)
+Canlı 1796896652-99aa (artifact sürüm 159), v157 (1796105600-b65d) üzerine. Blok: iqpark/karbon-blok.js (fbInit()'ten hemen önce). Önizleme (Bölge müdürü, Yeşil dönüşüm ofisi › Karbon ve çevre): https://claude.ai/artifact/GPS7RNsqNyJduqvsWGur1C
+- Denetim (aynı gün): v156 → v157 arasında silinen ya da ulaşılamayan sayfa yok; 43 hesap menü + sekmelerle tarandı. Betik: iqpark/menu-denetim.js.
+- Saha 1 ve Saha 2'de karbon lisansı bir kez açılır (`v158Migrate`, `db.v158carb`); platform hesabı Kurulumlar'dan kapatırsa yeniden açılmaz. Kayıtlı demo verisi girişte taşınır.
+- Görenler: bölge müdürü (saha.e, saha.f), genel müdür (isletmeci), çevre (cevre.e), yeşil dönüşüm (yesil.e) Yeşil dönüşüm ofisi içinde "Karbon ve çevre" sekmesi; firma hesabında Firma bilgilerim'de "Karbon karnem"; Ayarlar › Modül ayarları'nda "Etkin".
+- Test: 43 hesap menü taraması, kayıp 0, sayfa hatası 0; karbon sekmeleri (Pano, Firma karnesi, Beyanlar, Faktörler) hatasız. Vercel'e gönderilmedi.
+- Ekran: ekranlar/145-karbon-demoda-acik.png
