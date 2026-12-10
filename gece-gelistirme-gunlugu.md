@@ -679,3 +679,12 @@ Canlı 1796896652-99aa (artifact sürüm 159), v157 (1796105600-b65d) üzerine. 
 - Görenler: bölge müdürü (saha.e, saha.f), genel müdür (isletmeci), çevre (cevre.e), yeşil dönüşüm (yesil.e) Yeşil dönüşüm ofisi içinde "Karbon ve çevre" sekmesi; firma hesabında Firma bilgilerim'de "Karbon karnem"; Ayarlar › Modül ayarları'nda "Etkin".
 - Test: 43 hesap menü taraması, kayıp 0, sayfa hatası 0; karbon sekmeleri (Pano, Firma karnesi, Beyanlar, Faktörler) hatasız. Vercel'e gönderilmedi.
 - Ekran: ekranlar/145-karbon-demoda-acik.png
+
+## v159 · 10.12.2026 · Üst iş akışı + sade sol menü (fabriq "önizleme yap", sonra "ana platforma ve canlıya al"; ERP360 ekranı örnek)
+Ana artifact'e YAYIMLANMADI. Önizleme: https://claude.ai/artifact/8RurxrzpjwJkWKqevFLi2V (Bölge müdürü saha.e, Pano açılır; `AK_PREVIEW`). Taban: depo v157 + karbon-blok.js (v158). Blok: iqpark/akis-blok.js (menu-blok'tan sonra, fbInit()'ten önce). Dosya: iqpark/ust-akis-onizleme/index.html
+- Üstte numaralı adımlar, her biri açılır liste (bölge: Yatırımcı, Parsel, Yerleşim, İşletme, Hizmetler, Gelişim, Finans; firma/yatırımcı/müteahhit/çalışan: Yatırım, Tek Durak Ofis, İzinler, İnşaat, Hizmetler, Ödemeler). Tek girişli adım doğrudan açılır. Rolün görmediği adım çıkar, numaralar yeniden sıralanır.
+- Solda: Pano (yoksa rolün ana sayfası), Günlük plan (yeni, herkese açık `gplan`: bekleyen işler, sayılar navCount/queues'tan), Kayıtlar (Katılımcılar, Harita ve varlıklar, Evraklar…), Raporlar (Raporlar ve imzalar, Yönetim kurulu, Konsolide rapor), Ayarlar; sol altta Simülasyon alanı.
+- Kataloğa girmeyen görünür sayfa Kayıtlar'ın sonuna düşer (bugün 0). Telefonda (≤960 px) v157 menüsü aynen.
+- Test: 43 hesap kayıp sayfa 0 (menu-denetim karşılaştırması); bağ taraması 679 sayfa, 7.188 tıklama, hata ve yönlendirme 0 (sim sayfası taramadan çıkarıldı: ziyaret edilince sonraki sayfaları kendi kipine çekiyor, v157'de de aynı).
+- Ekran: ekranlar/145-ust-is-akisi-pano.png, 146-ust-is-akisi-acilir.png, 147-gunluk-plan.png
+- 10.12.2026 10:29: fabriq "ana platforma ve canlıya al". Ana artifact sürüm 1796898571-4232 (v158 1796896652-99aa üzerine; taban satır satır doğrulandı), Vercel main'e gönderildi. Ana platformda önizleme kısayolu (`AK_PREVIEW`) yok; giriş her zamanki gibi.
