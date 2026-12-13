@@ -688,3 +688,48 @@ Ana artifact'e YAYIMLANMADI. Önizleme: https://claude.ai/artifact/8RurxrzpjwJkW
 - Test: 43 hesap kayıp sayfa 0 (menu-denetim karşılaştırması); bağ taraması 679 sayfa, 7.188 tıklama, hata ve yönlendirme 0 (sim sayfası taramadan çıkarıldı: ziyaret edilince sonraki sayfaları kendi kipine çekiyor, v157'de de aynı).
 - Ekran: ekranlar/145-ust-is-akisi-pano.png, 146-ust-is-akisi-acilir.png, 147-gunluk-plan.png
 - 10.12.2026 10:29: fabriq "ana platforma ve canlıya al". Ana artifact sürüm 1796898571-4232 (v158 1796896652-99aa üzerine; taban satır satır doğrulandı), Vercel main'e gönderildi. Ana platformda önizleme kısayolu (`AK_PREVIEW`) yok; giriş her zamanki gibi.
+
+## v160 önizleme · 13.12.2026 · Sade giriş (fabriq "gerçekte böyle giriş olmaz", event360 girişi örnek)
+Ana artifact'e YAYIMLANMADI. Önizleme: https://claude.ai/artifact/FidB3bxyfjZ92kdviyVRkb (sürüm 1797184636-10cf). Taban: depo main 9d615b4 (= ana artifact 1796898571-4232, v159). Blok: iqpark/giris-v160/giris-blok.js (fbInit()'ten hemen önce) + giris-blok.css (</head> önüne). Dosya: iqpark/giris-v160/index.html
+- Solda koyu lacivert tanıtım paneli (IQPark, "Sanayi bölgesi yönetim sistemi", 3 madde, işletmeci adı). Sağda "Kim olarak giriyorsunuz?" ve 5 görev kartı: İşletmeci şirket, Bölge yönetimi, Operasyon ve saha, Firma, Yatırımcı ve müteahhit; her kartta 2 demo kişi rozeti (isme basınca o kişi olarak girer, karta basınca ilk kişi).
+- Öteki hesaplar (43) kapalı "Bütün demo hesapları" kutusunda: arama + v150 birim kartları aynen.
+- Altta "Prototip: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz." Sağ alttaki "Yardım ve platform asistanı" düğmesi yalnız giriş ekranında gizli.
+- Sık kullanılanlar satırı kaldırıldı (kartlar onun yerini aldı). Yalnız Operatör sürümü; telefon görünümüne dokunulmadı. 4 dil çevirisi eklendi.
+- Test: 10 kart kişisi doğru rol ve sayfaya giriyor, arama ve birim kutusu çalışıyor, sayfa hatası 0. Ekran: ekranlar/148-sade-giris.png
+- 13.12.2026 23:02 (fabriq: "daha sade olmalı, müteahhit ne alaka, bölge yönetimi ve firma yetmez mi", "işletmeci şirket zaten bölge yönetiminin", "kapalı devre bir sanayi bölgesinin yönetim platformudur"): önizleme sürüm 1797184958-fe93. Girişte yalnız iki grup: Bölge yönetimi (öne çıkan Saha müdürü, Genel müdür, Operasyon merkezi; kapalı "Öteki kişiler" 24) ve Firma (Kiracı firma, Üye çalışanı; "Öteki kişiler" 3). Yatırımcı, müteahhit, entegre kurumlar, platform hesabı ve Saha 2 girişte yok (veride duruyor). Sol panelde bölge adı + "Kapalı devre bölge yönetim platformu". Test: 32 kişi doğru girdi, hata 0. Ekran: ekranlar/149-sade-giris-iki-grup.png
+- 13.12.2026 23:03: fabriq "olur". Ana artifact sürüm 1797185002-98c4 (v159 1796898571-4232 üzerine; taban sha256 depo main 9d615b4 ile aynıydı). Depoya gönderilemedi (GitHub erişimi 403); dosya iqpark/giris-v160/index.html'de. Vercel main'e GÖNDERİLMEDİ (fabriq "vercele gönder" derse).
+- 13.12.2026 23:10: fabriq GitHub bağlantısını yeniledi; Vercel main 4014bcc (Deployment has completed). v160 canlıda.
+- 13.12.2026 23:16 (fabriq: "bölge müdürü nerde? en çok kullandığım hesap o"): saha.e (Lola Ergasheva) girişte ilk ve dolgulu düğme; platformdaki 7 "Saha müdürü" yazısı "Bölge müdürü" oldu (çeviriler Zone director / Директор зоны / Hudud direktori; build.py içinde). Ana artifact 1797185772-ea48, Vercel main e1ac5ed (Deployment has completed). Test 32 kişi, hata 0. Ekran: ekranlar/150-giris-bolge-muduru.png
+
+## v161 · 13.12.2026 · Kredi başvurusu bölge yönetiminden çıktı (fabriq: "kredi başvurusu bölge yönetimi ile ilgili değil")
+Ana artifact 1797186102-76af (v160.1 1797185772-ea48 üzerine; taban depo main e1ac5ed ile satır sayısı ve içerik aynı). Önizleme (Bölge müdürü saha.e › Yatırımcı adayları doğrudan açılır): https://claude.ai/artifact/Uj1WHrvSVYuGeVRghy9iWC . Dosya: iqpark/kredi-v161/index.html
+- Yatırımcı adayları sayfasında "Arsa + kredi başvuruları" sekmesi, kredi durumu tablosu ve "Banka yanıtını işle" düğmesi kaldırıldı; sayfa alt yazısından kredi cümlesi çıktı. Kalan sekmeler: Aday hunisi, Adaylar.
+- Yatırımcı portalındaki "Finansman: arsa + kredi tek başvuru / Kredi de istiyorum" paneli kaldırıldı (bölge işlemeyince dosya boşa düşerdi).
+- Entegre kurumlarda Demo Bank'a "Yatırım kredisi ön değerlendirme" işlemi artık gönderilemez (`PARTNER_OFF`; sıra numarası eski kayıtlar için korunur); örnek veride yerine "Borcu yoktur yazısı teyidi".
+- Kayıtlı demo verisi bir kez temizlenir (`v161Migrate`, `db.v161kredi`): leads.fin, banka kredi işlemleri ve entegrasyon günlüğü satırları.
+- Kalanlar bilerek: bölgenin verdiği "Uygunluk yazısı (banka, kredi, ruhsat için)", teşvik bilgisindeki "kredi faizi desteği", ihracat destek türü "İhracat kredisi ve sigortası".
+- Test: saha.e leads/links, kurum.banka, yatırımcı sayfası; eski veriyle geçiş denendi; sayfa hatası 0. Telefon görünümüne dokunulmadı. Ekran: ekranlar/151-kredi-basvurusu-kaldirildi.png
+- Depo: dal claude/project-thread-4swgqs cb0c97e. main'e (Vercel) gönderim otomatik kipte engellendi; fabriq onayı bekleniyor.
+
+## v162 · 13.12.2026 · Teşvik yükümlülük takibi bölge yönetiminden çıktı (fabriq: "bunu bölge neden takip etsin", "kime bildirecek bunu")
+Ana artifact 1797186673-17ea (v161 1797186102-76af üzerine). Önizleme aynı adres, Bölge müdürü Pano ile açılır: https://claude.ai/artifact/Uj1WHrvSVYuGeVRghy9iWC . Dosya: iqpark/kredi-v161/index.html (v162 içerir)
+- Operatör sürümünde `incentives` modülü kapalı (`ediHide` listesine eklendi, hr/zonecards gibi): Yatırımcı menüsünde Teşvik takibi yok, #…~incentives Pano'ya düşer.
+- Kaldırılan yerler: pano "Teşvik riski / ihlal" kartı, Dikkat gerektirenler satırı, hukuk ve denetçi Masam bölümleri, Karar destek satırı, yerel soru cevabı, "Teşvik uyum raporu" (r_tesvik), bildirim kuralı `tesvik` (RB_RULES), strateji hedefi S6 "Teşvik uyumunu sağlamak", Ayarlar'daki modül listesi ve rol yetki satırı, firma portalında teşvik çubukları (panel adı "Sözleşme").
+- Metin: vitrin avantajı "Sözleşme ve teşvik takibi şeffaf…" → "Bölgedeki vergi ve gümrük teşvikleri yatırım vitrininde açıkça yazılı."; tanıtım/hakkında metinlerinden "teşvik takibi" çıktı; vergi entegrasyon notu sadeleşti.
+- Kalan bilerek: vitrindeki teşvik bilgisi (vergi/gümrük muafiyetleri), vergi dairesine "Vergi muafiyeti ve teşvik teyidi" işlemi, veri modelindeki c.incentive (kullanılmıyor).
+- Kayıtlı veri: `v162Migrate` (`db.v162tesvik`) strateji hedefini ve vitrin metnini bir kez düzeltir.
+- Test: saha.e 8 sayfa, firma/finans/işletmeci, 29 hesabın açılış sayfası; sayfa hatası 0. Ekran: ekranlar/152-tesvik-takibi-kaldirildi-pano.png, 153-yatirimci-menusu-tesvik-yok.png
+- Depo: dal claude/project-thread-4swgqs f174af7. main'e (Vercel) gönderim fabriq onayı bekliyor.
+- 13.12.2026 23:35: fabriq "evet". Vercel main f174af7 (v161 + v162 birlikte; Deployment has completed). Canlıda.
+
+## v163 · 13.12.2026 · Bölge müdürü ekranlarından bölgenin işi olmayanlar çıktı (fabriq: "bunun gibi hangi adımlar var, hepsini kontrol edip gereksizleri çıkaralım", "diğer gereksiz yerleri de çıkar", "web sitesi burada olmaz, sol tarafta ayarlar tarafında olmalı")
+Ana artifact 1797187663-b430 (v162 1797186673-17ea üzerine; taban depo main f174af7 ile sha256 aynı). Önizleme (Bölge müdürü › Web sitesi doğrudan açılır): https://claude.ai/artifact/3kKTPMpTchU7PFrvCgdk7b . Dosyalar: iqpark/ayikla-v163/ (ayikla-blok.js fbInit()'ten önce + build.py kaynak değişiklikleri; öneri listesi iqpark/bolge-ayiklama/oneri.md)
+- Kaldırılan sayfalar (`V163_OFF`, ediHide): Made in Uzbekistan, Kurum entegrasyonları, İşyeri ruhsatları + firmanın Ruhsatım'ı, Dijital dönüşüm ofisi, Bölge içi teknopark, Kapasite paylaşımı (bölge + firma), Firma enerji kıyası, Rezidentler ve ofisler, Aday havuzu.
+- Kaldırılan sekmeler: Bankamatik › Banka karnesi, Maaş günü; Kümelenme › Yurtdışı kümeler, Bölge dışından üyeler, Ulusal küme kayıtları (firma portalındaki yurtdışı küme paneli de); Dijital altyapı › Dijital olgunluk (kutu ve sekme); Tedarik merkezi › Pano, Bölge pazarı, Ortak alım (sayfa adı "Bölge ihaleleri"); Dış ticaret › Alıcı talepleri, Danışmanlık talepleri (firma kartındaki danışmanlık ve pano segment kutusu da); Şarj › Tarife, Filo rezervasyonu, canlı OCPP düğmesi; Karbon › Beyanlar (firma beyanı doğrudan karneye girer); Rezidentler › Üyeler sekmesi (Üyeler ve tesisler → "Tesisler"); Evraklar › InvestPark bağlantısı.
+- Birleşenler: Müşteri ilişkileri Firma talepleri içinde sekme; Eğitim ve sanayi İstihdam ofisi içinde sekme.
+- Yalnız platform hesabında: Ek hizmetler, Destek talepleri, Ayarlar › Bölge türü paneli.
+- Ruhsat: yatırım zincirinden "Ruhsat" adımı ve kendiliğinden açılan başvuru çıktı; Tek Durak Ofis masasında ruhsat satırı İnşaat projelerine, teknopark satırı Tesisler'e gider; firma hizmet kataloğundan "İşyeri açma ve çalışma ruhsatı" çıktı.
+- Mevzuat listesi: "Organize Sanayi Bölgeleri mevzuatı" → "Özel ekonomik bölgeler mevzuatı (ZRU-604) ve bölge nizomu".
+- Web sitesi: Yatırımcı adımından çıktı, sol menüde Ayarlar'ın üstünde (`AK_WEB`).
+- Kayıtlı veri: `v163Migrate` (`db.v163ayikla`): mevzuat adı, bekleyen karbon beyanları onaylı, eski sekme durumları.
+- Test: 43 hesap menü denetimi (yalnız kaldırılanlar kayıp), bağ taraması 612 sayfa, 5.916 tıklama, sayfa hatası 0, yeni yönlendirme 0; saha.e ayrıca 74 sayfa 1.034 tıklama hata 0. Telefon görünümüne dokunulmadı. Ekran: ekranlar/154-web-sitesi-sol-menude.png, 155-yatirimci-adimi-sade.png

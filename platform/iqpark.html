@@ -3582,14 +3582,14 @@ function declDialog(z, company) {
 }
 function addDecl(z, v, company, by) {
   const cid = company ? company.id : Number(v.companyId) || v.companyId, co = coOf(z, cid);
-  z.carbon.decls.push({ id: 'BY-' + (z.carbon.seq++), companyId: co.id, period: v.period || carbonMonths()[5], fuel: v.fuel || DECL_FUELS[0], qty: v.qty, status: 'bekliyor', by: by, at: nowStr().slice(0, 10) });
+  z.carbon.decls.push({ id: 'BY-' + (z.carbon.seq++), companyId: co.id, period: v.period || carbonMonths()[5], fuel: v.fuel || DECL_FUELS[0], qty: v.qty, status: 'onay', by: by, at: nowStr().slice(0, 10) });
   audit('create', 'karbon beyanı · ' + co.name, FUELS[v.fuel || DECL_FUELS[0]].label + ' ' + fmt(v.qty));
 }
 function decideDecl(z, d, ok) { d.status = ok ? 'onay' : 'red'; audit('update', 'karbon beyanı ' + d.id, ok ? 'doğrulandı' : 'reddedildi'); toast(ok ? 'Beyan doğrulandı' : 'Beyan reddedildi', ok ? 'ok' : ''); render(); }
 
 function carbonPage() {
   const z = Z(), tab = S.carbTab || 'pano', sm = carbonSummary(z), w = can('carbon', 'w');
-  const tabs = h('div', { class: 'tabs' }, [['pano', 'Pano'], ['firma', 'Firma karnesi'], ['beyan', 'Beyanlar' + (sm.pending.length ? ' (' + sm.pending.length + ')' : '')], ['faktor', 'Faktörler ve hedef']].map(t => h('button', { class: tab === t[0] ? 'on' : '', onclick: () => { S.carbTab = t[0]; render(); } }, t[1])));
+  const tabs = h('div', { class: 'tabs' }, [['pano', 'Pano'], ['firma', 'Firma karnesi'], ['faktor', 'Faktörler ve hedef']].map(t => h('button', { class: tab === t[0] ? 'on' : '', onclick: () => { S.carbTab = t[0]; render(); } }, t[1])));
   const card = (v, l, cls, go) => h('button', { class: 'card ' + (cls || ''), onclick: go ? () => { S.carbTab = go; render(); } : null }, h('div', { class: 'v' }, v), h('div', { class: 'l' }, l));
   const lm = monthLabel(carbonMonths()[5]);
   let body;
@@ -3599,7 +3599,7 @@ function carbonPage() {
     const top = z.companies.filter(c => c.status === 'active').map(c => ({ c, e: carbonOf(z, c.id, carbonMonths()[5]) })).sort((a, b) => b.e.total - a.e.total).slice(0, 8);
     body = h('div', null,
       h('div', { class: 'cards' }, card(t1(L.total), lm + ' emisyonu (CO₂e)'), card(t1(L.s1), 'Kapsam 1 · doğrudan yakıt'), card(t1(L.s2), 'Kapsam 2 · satın alınan elektrik'),
-        card((sm.delta > 0 ? '+' : '') + sm.delta.toFixed(1).replace('.', ',') + '%', 'Önceki 5 ay ortalamasına göre', L.total > sm.goal ? 'warn' : ''), card(String(sm.pending.length), 'Doğrulama bekleyen beyan', sm.pending.length ? 'warn' : '', 'beyan')),
+        card((sm.delta > 0 ? '+' : '') + sm.delta.toFixed(1).replace('.', ',') + '%', 'Önceki 5 ay ortalamasına göre', L.total > sm.goal ? 'warn' : '')),
       h('div', { class: 'grid2' },
         h('div', { class: 'panel' }, h('h4', null, 'Aylık emisyon (ton CO₂e)'), barChart(sm.ser.map(x => Math.round(x.c.total / 100) / 10), sm.ser.map(x => monthLabel(x.k)), { color: 'var(--k-electric)', unit: 't', title: 'Aylık emisyon' }),
           h('p', { class: 'small muted' }, 'Hedef: önceki 5 ay ortalamasının %' + z.carbon.targetPct + ' altı = ' + t1(sm.goal) + ' / ay. ' + (L.total <= sm.goal ? 'Hedef tutuyor.' : 'Son ay hedefin üstünde.'))),
@@ -3635,7 +3635,7 @@ function carbonCompanyPanel(z, c) {
   const e = carbonOf(z, c.id, carbonMonths()[5]), mine = z.carbon.decls.filter(d => d.companyId === c.id).sort((a, b) => b.period.localeCompare(a.period)).slice(0, 4);
   return h('div', { class: 'panel' }, h('h4', null, 'Karbon karnem · ' + monthLabel(carbonMonths()[5])), kv([['Toplam', t1(e.total)], ['Elektrik (Kapsam 2)', t1(e.s2)], ['Doğalgaz ve yakıt (Kapsam 1)', t1(e.s1)], ['Çalışan başına', fmt(c.employees ? e.total / c.employees : 0) + ' kg']]),
     mine.length ? h('p', { class: 'small muted' }, 'Son beyanlarım: ' + mine.map(d => FUELS[d.fuel].label + ' ' + monthLabel(d.period) + ' (' + DECL_ST[d.status].toLowerCase() + ')').join(', ')) : null,
-    can('mycompany', 'w') ? h('button', { onclick: async () => { const v = await declDialog(z, c); if (!v) return; addDecl(z, v, c, c.name); toast('Beyanınız çevre birimine iletildi', 'ok'); render(); } }, 'Yakıt / GES beyanı ver') : null);
+    can('mycompany', 'w') ? h('button', { onclick: async () => { const v = await declDialog(z, c); if (!v) return; addDecl(z, v, c, c.name); toast('Beyanınız karbon karnenize eklendi', 'ok'); render(); } }, 'Yakıt / GES beyanı ver') : null);
 }
 
 // ===== Firma hizmetleri: talepler, duyurular ve kesintiler, belge arşivi, dış ticaret ve kümeler, girişsiz hizmetler =====
@@ -3711,7 +3711,7 @@ function announcePage() {
 function tradePage() {
   const z = Z(), w = can('trade', 'w'), tab = S.tradeTab || 'kume', T = z.trade;
   const pendApps = T.events.reduce((t, e) => t + e.apps.filter(a => a.status === 'bekliyor').length, 0), pendK = z.requests.filter(r => r.type === 'kume' && reqOpen(r)).length + interestsOf(z).filter(interestOpen).length;
-  const tabs = h('div', { class: 'tabs' }, [['kume', 'Kümeler' + (pendK ? ' (' + pendK + ')' : '')], ['firma', 'İhracatçı firmalar'], ['etkinlik', 'Fuar ve heyetler' + (pendApps ? ' (' + pendApps + ')' : '')], ['alici', 'Alıcı talepleri'], ['rehber', 'Küme rehberi'], ['yurtdisi', 'Yurtdışı kümeler' + (introsOf(z).filter(introOpen).length ? ' (' + introsOf(z).filter(introOpen).length + ')' : '')]].map(t => h('button', { class: tab === t[0] ? 'on' : '', onclick: () => { S.tradeTab = t[0]; render(); } }, t[1])));
+  const tabs = h('div', { class: 'tabs' }, [['kume', 'Kümeler' + (pendK ? ' (' + pendK + ')' : '')], ['firma', 'İhracatçı firmalar'], ['etkinlik', 'Fuar ve heyetler' + (pendApps ? ' (' + pendApps + ')' : '')], ['rehber', 'Küme rehberi'], ['yurtdisi', 'Yurtdışı kümeler' + (introsOf(z).filter(introOpen).length ? ' (' + introsOf(z).filter(introOpen).length + ')' : '')]].map(t => h('button', { class: tab === t[0] ? 'on' : '', onclick: () => { S.tradeTab = t[0]; render(); } }, t[1])));
   const act = z.companies.filter(c => c.status === 'active');
   let body;
   if (tab === 'kume') {
@@ -3799,7 +3799,7 @@ function myCompanyPage() {
 function coCatalog(z, c, bill) {
   const go = tab => () => { S.coTab = tab; render(); }, f = type => () => serviceForm(z, c, type);
   const groups = [
-    ['Başvurular', [['Şikayet ve talep', 'headset', f('sikayet')], ['Dilekçe ve evrak gönderimi', 'file', f('evrak')], ['İşyeri açma ve çalışma ruhsatı', 'building', f('ruhsat')], ['Ekspertiz başvurusu', 'search', f('ekspertiz')]]],
+    ['Başvurular', [['Şikayet ve talep', 'headset', f('sikayet')], ['Dilekçe ve evrak gönderimi', 'file', f('evrak')], ['Ekspertiz başvurusu', 'search', f('ekspertiz')]]],
     ['Abonelik ve altyapı', [['Yeni abonelik başvurusu', 'plus', f('abonelik')], ['Abonelik sonlandırma', 'x', f('abonelik_son')], ['Sözleşme gücü değişikliği', 'bolt', f('guc')], ['Servis hattı başvurusu', 'tool', f('servis')], ['Elektrik ve altyapı kesintisi sorgula', 'alert', go('duyuru')]]],
     ['Muhasebe' + (bill ? '' : ' (faturalama kapalı)'), bill ? [['Fatura öde / ödenmemiş faturalar', 'receipt', go('muhasebe')], ['Cari ekstre', 'clip', go('muhasebe')], ['Geçmiş ödemeler', 'history', go('muhasebe')], ['Borcu yoktur yazısı', 'scale', () => debtLetter(z, c)], ['Tüketim bilgilendirme ve anlık tüketim', 'gauge', go('tuketim')]] : []],
     ['Belge, küme ve dış ticaret', [['E-arşiv ve belge sorgulama', 'inbox', go('belge')], ['Küme üyelik başvurusu', 'users', go('ticaret')], ['İş ilanı ver', 'users', () => postJobForm(z, c)], ['Dış ticaret desteği', 'globe', f('disticaret')], ['Fuar ve ticaret heyetleri', 'globe', go('ticaret')], ['Duyurular', 'bell', go('duyuru')]]]];
@@ -4187,7 +4187,7 @@ function tipsFor(z, areas) {
   const sec = {}; interestsOf(z).filter(i => interestOpen(i) && !i.clusterId && i.sector).forEach(i => { const k = i.sector.toLowerCase(); (sec[k] = sec[k] || []).push(i); });
   Object.keys(sec).forEach(k => { if (sec[k].length >= 2) add({ id: 'ilgi-sektor-' + k + sec[k].length, area: 'kume', title: '“' + sec[k][0].sector + '” için ' + sec[k].length + ' firma küme açılırsa üye olacağını bildirdi', why: 'Bölgede bu sektörde henüz küme yok. İlgi bildirenlerle ilk görüşmeyi yapıp ortak bir koordinatör ve tanıtım belirlemek yeni bir küme için başlangıç olabilir.', label: 'Gelen ilgiye git', go: goPage('trade', { tradeTab: 'kume' }) }); });
   (z.clusters || []).forEach(cl => { const n = interestsOf(z).filter(i => interestOpen(i) && i.clusterId === cl.id).length; if (n >= 1) add({ id: 'ilgi-kume-' + cl.id + n, area: 'kume', title: cl.name + ' için ' + n + ' yeni üyelik başvurusu / ilgi var', why: 'InvestPark veya siteden gelen kayıtlar bekliyor. Kayıtlı firma ise tek tıkla üye yapılabilir; değilse yatırım başvurusuyla firma kaydı açılması gerekir.', label: 'Gelen ilgiye git', go: goPage('trade', { tradeTab: 'kume' }) }); });
-  const pi = introsOf(z).filter(i => i.status === 'yeni'); if (pi.length) add({ id: 'tanisma-' + pi.length, area: 'kume', title: pi.length + ' firma yurtdışı bir kümeyle tanışmak istiyor', why: 'Talepler kümeye iletilmeyi bekliyor. Küme sitelerindeki iletişim adresleri rehberde var; üyelik koşullarını ve yabancı firma kabul edip etmediklerini ilk görüşmede sormak yararlı olur.', label: 'Yurtdışı kümelere git', go: goPage('trade', { tradeTab: 'yurtdisi' }) });
+  const pi = introsOf(z).filter(i => i.status === 'yeni'); if (false && pi.length) add({ id: 'tanisma-' + pi.length, area: 'kume', title: pi.length + ' firma yurtdışı bir kümeyle tanışmak istiyor', why: 'Talepler kümeye iletilmeyi bekliyor. Küme sitelerindeki iletişim adresleri rehberde var; üyelik koşullarını ve yabancı firma kabul edip etmediklerini ilk görüşmede sormak yararlı olur.', label: 'Yurtdışı kümelere git', go: goPage('trade', { tradeTab: 'yurtdisi' }) });
   const unsent = z.jobs.filter(j => j.status === 'yayinda' && j.kind && j.kind !== 'tam' && !(j.univIds || []).length && matchUniv(z, j).length);
   if (unsent.length) add({ id: 'univ-iletilmedi-' + unsent.length, area: 'istihdam', title: unsent.length + ' staj / mezun ilanı ortak üniversitelere iletilmedi', why: 'Aranan bölümlerle uyuşan protokollü üniversiteler var. İlan iletilirse öğrencilere daha hızlı ulaşır.', label: 'İlanlara git', go: goPage('jobs', { jobTab: 'ilan' }) });
   const noPartner = z.jobs.filter(j => j.status === 'yayinda' && j.kind && j.kind !== 'tam' && !matchUniv(z, j).length && ucForJob(z, j).length);
@@ -4209,7 +4209,7 @@ function firmTips(z, c) {
   if (sug.length) add({ id: 'f-kume-' + c.id + sug[0].id, title: sug[0].name + ' faaliyetinize uygun', why: 'Aynı sektördeki firmalarla ortak alım, eğitim ve ihracat fırsatları için kümeye başvurabilirsiniz.', label: 'Küme başvurusu', go: () => { S.coTab = 'ticaret'; render(); } });
   if (!prof) add({ id: 'f-profil-' + c.id, title: 'İhracat profili oluşturmayı düşünün', why: 'Ürün, HS kodu ve hedef pazar bilgileriniz bölge sitesinde ve alıcı talebi eşleştirmede kullanılır.', label: 'Ticaret sekmesi', go: () => { S.coTab = 'ticaret'; render(); } });
   else if (String(prof.certs).indexOf('CE') < 0) add({ id: 'f-ce-' + c.id, title: 'CE gibi bir belge hedef pazarlarda işinizi kolaylaştırabilir', why: 'Alıcılar belge ister; hangi belgeler gerektiğini Dış ticaret birimine sorabilirsiniz.', label: 'Talep oluştur', go: () => { S.coTab = 'hizmet'; render(); } });
-  const fsug = fcSuggestedFor(z, c)[0]; if (fsug && !introsOf(z).some(i => i.companyId === c.id && i.fcId === fsug.id)) add({ id: 'f-yd-' + c.id + fsug.id, title: fsug.country + '’de ' + fsug.name + ' sektörünüzle ilgili olabilir', why: 'Aynı sektörde çalışan bir yurtdışı kümeyle tanışmak ortak iş, tedarik veya pazar fırsatı doğurabilir. İsterseniz OSB sizi tanıştırır.', label: 'Ticaret sekmesi', go: () => { S.coTab = 'ticaret'; render(); } });
+  const fsug = fcSuggestedFor(z, c)[0]; if (false && fsug && !introsOf(z).some(i => i.companyId === c.id && i.fcId === fsug.id)) add({ id: 'f-yd-' + c.id + fsug.id, title: fsug.country + '’de ' + fsug.name + ' sektörünüzle ilgili olabilir', why: 'Aynı sektörde çalışan bir yurtdışı kümeyle tanışmak ortak iş, tedarik veya pazar fırsatı doğurabilir. İsterseniz OSB sizi tanıştırır.', label: 'Ticaret sekmesi', go: () => { S.coTab = 'ticaret'; render(); } });
   const cl = (z.clusters || []).find(k => clusterMatch(k, c)), fair = cl ? fairsFor(z, cl, 200)[0] : null;
   if (fair) add({ id: 'f-fuar-' + c.id + fair.id, title: fair.name + ' (' + fmtRange(fair) + ') sektörünüzle ilgili', why: fair.place + ' · katılım için başvuru yapabilirsiniz.' + (fair.deadline >= todayS ? ' OSB iç son başvuru tarihi ' + fair.deadline + '.' : ''), label: 'Fuarlara bak', go: () => { S.coTab = 'ticaret'; render(); } });
   if (z.settings.carbon && z.carbon && !z.carbon.decls.some(d => d.companyId === c.id)) add({ id: 'f-karbon-' + c.id, title: 'Karbon beyanı girmediniz', why: 'Enerji ve yakıt tüketiminizi beyan ederek emisyonunuzu görebilir, azaltım hedefini izleyebilirsiniz.', label: 'Genel sekmesi', go: () => { S.coTab = 'genel'; render(); } });
@@ -5681,7 +5681,7 @@ function opState(z) {
   const ITYPE = ['Yangın ve acil durum', 'İş sağlığı ve güvenliği', 'Çevre ve atıksu', 'İmar ve yapı', 'Elektrik iç tesisat'];
   o.inspections = act.slice(0, 9).map((c, i) => { const bad = i % 3 === 1; return { id: 'DN-' + (60 + i), companyId: c.id, type: ITYPE[i % ITYPE.length], date: i < 6 ? addDays(-i * 11 - 3) : addDays(i * 6), inspector: pick(['Çevre ve sürdürülebilirlik', 'Altyapı mühendisi', 'İtfaiye']),
     result: i >= 6 ? 'planli' : bad ? 'bulgu' : 'uygun', findings: bad ? [{ text: pick(['Yangın tüpleri süresi geçmiş', 'Acil çıkış önü kapalı', 'Ön arıtma çıkışında KOİ yüksek', 'Pano topraklaması eksik']), due: addDays(15 - i * 4), status: 'acik' }] : [] }; });
-  o.regs = [['Organize Sanayi Bölgeleri mevzuatı', ['Yönetim kurulu kararları yayımlandı', 'Katılımcı listesi güncel', 'Yıllık faaliyet raporu verildi'], [1, 1, 0]],
+  o.regs = [['Özel ekonomik bölgeler mevzuatı (ZRU-604) ve bölge nizomu', ['Yönetim kurulu kararları yayımlandı', 'Katılımcı listesi güncel', 'Yıllık faaliyet raporu verildi'], [1, 1, 0]],
     ['Çevre ve atıksu', ['Arıtma tesisi deşarj izni geçerli', 'Aylık numune sonuçları kayıtlı', 'Atık yönetim planı onaylı'], [1, 1, 1]], ['Yangın ve acil durum', ['Acil durum planı güncel', 'Yıllık tatbikat yapıldı', 'Hidrant testleri tamam'], [1, 0, 1]],
     ['Kişisel veriler', ['Aydınlatma metni yayımlandı', 'Erişim yetkileri gözden geçirildi', 'Veri envanteri güncel'], [1, 1, 0]]].map(r => ({ name: r[0], items: r[1].map((t, i) => ({ text: t, ok: !!r[2][i] })) }));
   // Canlı izleme sensörleri
@@ -9235,14 +9235,13 @@ function dgHero(z, d, segs, downIds, silent) {
   return h('div', { class: 'dghero' }, h('div', { class: 'dgtiles' },
       tile(downIds.length ? 'bad' : 'ok', opPct(up, segs.length) / 100, 'network', up + '/' + segs.length, 'Fiber hat çalışıyor', downIds.length ? downIds.length + ' ' + t('kesik hat') : t('Çalışıyor'), () => { S.dgTab = 'ag'; render(); }),
       tile(silent.length ? 'warn' : 'ok', opPct(rep, d.dev.length) / 100, 'wifi', rep + '/' + d.dev.length, 'Cihaz veri gönderiyor', silent.length ? silent.length + ' ' + t('sessiz') : t('Normal'), () => { S.dgTab = 'iot'; S.dgDev = silent.length ? 'silent' : ''; render(); }),
-      tile('ok', d.dc.uptime / 100, 'server', '%' + d.dc.uptime, 'Veri merkezi erişilebilirliği', d.dc.backupOk ? t('Yedek başarılı') : t('Yedek hatalı'), () => { S.dgTab = 'dc'; render(); }),
-      tile('acc', mat / 100, 'award', mat + '/100', 'Dijital olgunluk', mat < 50 ? t('Geliştirilmeli') : mat < 70 ? t('Orta') : t('İyi'), () => { S.dgTab = 'olg'; render(); })),
+      tile('ok', d.dc.uptime / 100, 'server', '%' + d.dc.uptime, 'Veri merkezi erişilebilirliği', d.dc.backupOk ? t('Yedek başarılı') : t('Yedek hatalı'), () => { S.dgTab = 'dc'; render(); })),
     h('div', { class: 'dgmap' }, h('h4', null, icon('network', 18), 'Fiber ağ'), dgNetSvg(z, d, segs), h('div', { class: 'dgleg' }, h('span', null, h('i', { class: 'ln' }), 'Çalışan hat'), h('span', null, h('i', { class: 'ln dn' }), 'Kesik hat'), h('span', null, h('i', { class: 'cb' }), 'Saha dolabı'))));
 }
 function digitalPage() {
   const z = Z(), d = dgS(z), w = can('digital', 'w'), adm = can('digital', 'a');
   const segs = z.segs.filter(s0 => s0.kind === 'fiber'), downIds = Object.keys(d.down), silent = d.dev.filter(x => x.last >= 24), lowB = d.dev.filter(x => x.batt != null && x.batt < 25);
-  const [tab, tabs] = opTabs('dgTab', [['ag', 'Haberleşme ağı'], ['iot', 'IoT cihazları'], ['dc', 'Veri merkezi'], ['olg', 'Dijital olgunluk'], ['bag', 'Bağlantı hizmeti'], ['ort', 'Çözüm ortakları']]);
+  const [tab, tabs] = opTabs('dgTab', [['ag', 'Haberleşme ağı'], ['iot', 'IoT cihazları'], ['dc', 'Veri merkezi'], ['bag', 'Bağlantı hizmeti'], ['ort', 'Çözüm ortakları']]);
   let body;
   if (tab === 'ag') {
     const sel = S.dgSeg && segs.find(s0 => s0.id === S.dgSeg), xs = segs.flatMap(s0 => [s0.x1, s0.x2]), ys = segs.flatMap(s0 => [s0.y1, s0.y2]);
@@ -10578,7 +10577,7 @@ function evrPage() {
   evrIngest(o);
   const mg = evrIsMgmt(o), w = can('ebys', 'w'), vis = evrVisible(o), pend = evrPend(o), due = evrDueList(o), exp = due.filter(d => evrEnd(d) <= todayS && d.st !== 'destroyed');
   const tabsL = [['list', 'Evraklar'], ['inbox', [h('span', null, mg ? 'Havale bekleyen' : 'Birimime gelen'), pend.length ? h('span', { class: 'evcnt notr' }, String(pend.length)) : null]], ['ret', 'Saklama ve imha'], ['plan', 'Dosya planı']]
-    .concat(o.kind === 'zone' ? [['ip', [h('span', null, 'InvestPark bağlantısı'), o.inbox.length && mg ? h('span', { class: 'evcnt notr' }, String(o.inbox.length)) : null]]] : []).concat(mg || S.role === 'auditor' ? [['log', 'İşlem kaydı']] : []);
+    .concat(false ? [['ip', [h('span', null, 'InvestPark bağlantısı'), o.inbox.length && mg ? h('span', { class: 'evcnt notr' }, String(o.inbox.length)) : null]]] : []).concat(mg || S.role === 'auditor' ? [['log', 'İşlem kaydı']] : []);
   const [tab, tabs] = opTabs('evTab2', tabsL);
   const go = k => () => { S.evTab2 = k; render(); };
   const me = opMe(), unitL = evrUnitName(o, S.role);
@@ -10587,7 +10586,7 @@ function evrPage() {
       h('div', { class: 'toolbar nomargin' }, h('button', { onclick: () => evrCsv(o) }, 'Listeyi indir (CSV)'), w ? h('button', { class: 'primary', onclick: () => evrNew(o) }, '+ Evrak kaydet') : null)),
     h('p', { class: 'muted small evintro', title: '', onclick: ev => ev.currentTarget.classList.toggle('on') }, o.kind === 'zone' ? 'Kurumunuzun bütün evrakı tek yerde: kayıt numarası, dosya planı, sürüm, erişim, imza ve saklama süresiyle. Abonelik sözleşmeleri, borcu yoktur yazıları, izin belgeleri, arıza ve bakım tutanakları, firma talepleri, tahsis kararları ve müdür onayları buraya kendiliğinden düşer.' : 'Kurumunuzun bütün evrakı tek yerde. Bölgelerin evrakı burada görünmez; her kurum yalnız kendi kayıt defterini tutar.'),
     h('div', { class: 'evkpis' }, kp('file', vis.filter(d => d.st !== 'destroyed').length, 'Evrak', '', 'list'), kp('inbox', pend.length, mg ? 'Havale bekleyen' : 'Birimime gelen', pend.length ? 'warn' : 'ok', 'inbox'), kp('clock', exp.length, 'Saklama süresi dolan', exp.length ? 'bad' : 'ok', 'ret'),
-      o.kind === 'zone' ? kp('link', vis.filter(d => d.lk).length, 'InvestPark bağlantılı', '', 'ip') : kp('lock', vis.filter(d => d.acc === 'conf').length, 'Gizli', '', 'list'), kp('scale', vis.filter(d => d.hold).length, 'Yasal bekletmede', vis.some(d => d.hold) ? 'warn' : '', 'ret')));
+      false ? kp('link', vis.filter(d => d.lk).length, 'InvestPark bağlantılı', '', 'ip') : kp('lock', vis.filter(d => d.acc === 'conf').length, 'Gizli', '', 'list'), kp('scale', vis.filter(d => d.hold).length, 'Yasal bekletmede', vis.some(d => d.hold) ? 'warn' : '', 'ret')));
   let body;
   if (tab === 'list' || tab === 'inbox') body = evrListView(o, tab === 'inbox' ? pend : vis, tab === 'inbox');
   else if (tab === 'ret') body = evrRetView(o, due);
@@ -12865,18 +12864,18 @@ function dtSegBox(z) { const D = exZone(z), w = can('trade', 'w'), rq = dtS(z).r
     h('div', { class: 'exk' }, DT_SEG.map(s => exKpi(s[2], String(by[s[0]].length), t(s[1]), t(dtSv(s[3]).ad)))), seg,
     table([{ label: 'Firma', render: r => h('button', { type: 'button', class: 'exlink', onclick: () => exCard(z, r.c) }, r.c.name) }, { label: 'Faaliyet', render: r => r.c.activity || '—' }, { label: 'Geçen yıl', render: r => money(r.f.prev || 0), num: true }, { label: 'Bu yıl', render: r => money(r.ytd), num: true },
       { label: 'Önerilen hizmet', render: () => t(dtSv(sd[3]).ad) }, { label: '', render: r => has(r.c) ? h('span', { class: 'small muted' }, '✓ ', t('Talep açık')) : w ? h('button', { type: 'button', class: 'primary', onclick: () => dtOffer(z, r.c, sd[3]) }, 'Hizmet öner') : null }], L.slice(0, 15), 'Bu grupta firma yok')); }
-{ const _ep = exPano; exPano = function (z) { const v = _ep.apply(this, arguments);
+{ const _ep = exPano; if (false) exPano = function (z) { const v = _ep.apply(this, arguments);
     try { const X = dtStats(z), k = v.querySelector('.exk'); if (k) k.appendChild(exKpi('#2c8a7a', hokMoney(X.exp), t('Danışmanlık sonrası ihracat'), X.fu ? X.fu + ' ' + t('6 ay takibi geldi') : null));
       const hs = Array.from(v.querySelectorAll('h3')), at = hs.find(x => x.textContent === 'Destek planı' || x.textContent === t('Destek planı')) || hs[hs.length - 1], box = dtSegBox(z); if (at) at.before(box); else v.appendChild(box); } catch (e) { if (window.console) console.warn('dt', e); }
     return v; }; }
 // Dış ticaret sayfasına üçüncü sekme
-{ const _tp2 = PAGES.trade; if (_tp2) PAGES.trade = function () { const want = S.tradeTab; if (want !== 'exdan') { const v = _tp2.apply(this, arguments); try { const tabs = v.querySelector('.tabs'), b2 = tabs && tabs.children[1]; if (b2) b2.after(h('button', { onclick: () => { S.tradeTab = 'exdan'; render(); } }, h('span', null, t('Danışmanlık talepleri')), dtStats(Z()).open ? [' ', h('b', { class: 'notr' }, String(dtStats(Z()).open))] : null)); } catch (e) {} return v; }
+{ const _tp2 = PAGES.trade; if (false && _tp2) PAGES.trade = function () { const want = S.tradeTab; if (want !== 'exdan') { const v = _tp2.apply(this, arguments); try { const tabs = v.querySelector('.tabs'), b2 = tabs && tabs.children[1]; if (b2) b2.after(h('button', { onclick: () => { S.tradeTab = 'exdan'; render(); } }, h('span', null, t('Danışmanlık talepleri')), dtStats(Z()).open ? [' ', h('b', { class: 'notr' }, String(dtStats(Z()).open))] : null)); } catch (e) {} return v; }
     let v; S.tradeTab = 'expano'; try { v = _tp2.apply(this, arguments); } finally { S.tradeTab = want; }
     try { const tabs = v.querySelector('.tabs'); tabs.querySelectorAll('button.on').forEach(b => b.classList.remove('on')); const b2 = tabs.children[1];
       const me = h('button', { class: 'on' }, t('Danışmanlık talepleri')); if (b2) b2.after(me); else tabs.appendChild(me); while (tabs.nextSibling) tabs.nextSibling.remove(); tabs.after(dtPage(Z())); } catch (e) { if (window.console) console.warn('dt', e); }
     return v; }; }
 // Firma kartı ve firma portalı: segment, danışmanlık talepleri
-{ const _cb2 = exCardBody; exCardBody = function (z, c, f, p, draw) { const out = _cb2.apply(this, arguments);
+{ const _cb2 = exCardBody; if (false) exCardBody = function (z, c, f, p, draw) { const out = _cb2.apply(this, arguments);
     try { const sd = dtSegOf(dtSeg(f)), firm = S.role === 'company' && can('mycompany', 'w'), mine = dtS(z).rq.filter(x => x.cid === c.id);
       out.splice(1, 0, h('p', { class: 'small', style: 'margin:.1rem 0 .4rem' }, h('span', { class: 'v8lvl', style: 'color:' + sd[2] + ';border-color:' + sd[2] }, t(sd[1])), ' ', h('span', { class: 'muted' }, t('Önerilen hizmet') + ': ' + t(dtSv(sd[3]).ad))));
       out.push(h('h4', { style: 'margin:.8rem 0 .3rem' }, 'Dış ticaret danışmanlığı'), mine.length ? dtTable(z, mine, firm, draw) : h('p', { class: 'muted small' }, 'Danışmanlık talebi yok.'),
@@ -14017,9 +14016,8 @@ const t3Open = z => (z.proc || []).filter(p => p.status === 'acik' && !p.closedA
 
 function supplyPage() {
   const z = Z(), T = t3S(z), w = can('supply', 'w'), L = t3Local(z);
-  const [tab, seg] = v8seg('t3Tab', [['pano', 'Pano'], ['pazar', 'Bölge pazarı', T.reqs.filter(r => r.status === 'yeni').length || ''], ['ortak', 'Ortak alım', T.pools.filter(p => p.status === 'oneri' || p.status === 'teklif').length || ''], ['ihale', 'Bölge ihaleleri', t3Open(z).length || '']]);
-  const kpi = h('div', { class: 'exk' }, exKpi('#2c8a7a', '%' + L.pct, t('Bölge içi tedarik oranı'), t('il içi') + ' %' + L.il), exKpi('#1f7fb8', String(L.ads), t('Açık pazar ilanı')), exKpi('#b7791f', money(L.deals), t('Pazarda anlaşılan iş')),
-    exKpi('#6b5bd2', money(L.save), t('Ortak alım tasarrufu')), exKpi('#8a5a2b', '%' + L.zonePo, t('Bölge satınalmasında bölge firması payı')));
+  const [tab, seg] = v8seg('t3Tab', [['ihale', 'Bölge ihaleleri', t3Open(z).length || '']]);
+  const kpi = h('div', { class: 'exk' }, exKpi('#8a5a2b', '%' + L.zonePo, t('Bölge satınalmasında bölge firması payı')));
   let body;
   if (tab === 'pano') {
     const byS = {}; T.ads.filter(a => a.status === 'acik').forEach(a => { byS[a.sector] = (byS[a.sector] || 0) + 1; });
@@ -14048,13 +14046,13 @@ function supplyPage() {
       table([{ label: 'No', key: 'id', mono: true }, { label: 'Konu', render: p => h('div', null, h('b', null, p.title), h('div', { class: 'small muted' }, p.category + ' · ' + t('son teklif') + ' ' + p.deadline)) }, { label: 'Bütçe', num: true, render: p => money(p.budget) },
         { label: 'Teklif', num: true, render: p => h('div', null, String(p.bids.length), h('div', { class: 'small muted' }, t('bölge firması') + ' ' + loc(p))) }, { label: '', render: () => can('procure', 'r') ? h('button', { class: 'small-btn', onclick: () => { S.page = 'procure'; S.t1Tab = 'teklif'; render(); } }, 'Satınalmada aç') : null }], t3Open(z), 'Açık ihale yok'));
   }
-  return h('div', null, opHead('Tedarik merkezi', 'Bölge içi pazar, ortak alım ve bölge ihaleleri: firmalar önce bölgeden alır.'), kpi, seg, body);
+  return h('div', null, opHead('Bölge ihaleleri', 'Bölge yönetiminin ihaleleri bölge firmalarına da duyurulur; firmalar doğrudan teklif verir.'), kpi, seg, body);
 }
 
 function mySupplyPage() {
   const z = Z(), c = coOf(z, S.companyId); if (!c) return h('div', { class: 'empty' }, 'Firma kaydı bulunamadı');
   const T = t3S(z), w = can('mysupply', 'w'), mine = T.ads.filter(a => a.companyId === c.id), ids = mine.map(a => a.id), inc = T.reqs.filter(r => ids.indexOf(r.adId) >= 0), out = T.reqs.filter(r => r.companyId === c.id);
-  const [tab, seg] = v8seg('t3CoTab', [['pazar', 'Bölge pazarı', inc.filter(r => r.status === 'yeni').length || ''], ['ortak', 'Ortak alım', T.pools.filter(p => p.status === 'toplaniyor' && !p.joins.some(j => j.companyId === c.id)).length || ''], ['ihale', 'Bölge ihaleleri', t3Open(z).length || '']]);
+  const [tab, seg] = v8seg('t3CoTab', [['ihale', 'Bölge ihaleleri', t3Open(z).length || '']]);
   let body;
   if (tab === 'pazar') {
     const post = async () => { const v = await formDialog('Pazara ilan ver', [{ key: 'kind', label: 'Tür', type: 'select', options: Object.keys(T3_K).map(k => ({ value: k, label: t(T3_K[k]) })) }, { key: 'title', label: 'Ne sunuyorsunuz', required: true }, { key: 'unit', label: 'Birim', value: 'adet' }, { key: 'sector', label: 'Sektör', value: c.activity || '' }], { submit: 'Yayınla' }); if (!v) return;
@@ -14993,7 +14991,7 @@ function atmPage() {
   const z = Z(), D = atmS(z), w = can('atm', 'w'), act = D.list.filter(a => !a.closed), open = D.reps.filter(r => r.st !== 'cozuldu'), K = atmCard(D, 90), C = atmCover(z, D);
   const res = D.reps.filter(r => r.st === 'cozuldu' && r.at.slice(0, 10) >= addDays(-90)), avg = res.length ? Math.round(res.reduce((s, r) => s + v12Hrs(r.at, r.fixedAt), 0) / res.length * 10) / 10 : 0;
   const pays = atmPays(z, 21);
-  const [tab, seg] = v8seg('atmTab', [['liste', 'Bankamatikler', act.length], ['bildirim', 'Bildirimler', open.length], ['karne', 'Banka karnesi'], ['nakit', 'Maaş günü ve kapsama', pays.filter(p => !D.sent[p.date] && tcDays(p.date) <= 7).length]]);
+  const [tab, seg] = v8seg('atmTab', [['liste', 'Bankamatikler', act.length], ['bildirim', 'Bildirimler', open.length]]);
   let body;
   if (tab === 'liste') body = h('div', null, h('div', { class: 'toolbar' }, w ? tcBtn('+ Bankamatik ekle', () => atmForm(z, D, null), 'primary') : null, can('map', 'r') ? h('button', { onclick: () => { S.layers.tc = true; S.page = 'map'; render(); } }, 'Haritada gör') : null),
     table([{ label: 'Bankamatik', render: a => h('div', null, h('b', { class: 'notr' }, a.bank), h('div', { class: 'small muted' }, t(a.place) + ' · ' + t(a.indoor ? 'İç mekân' : 'Dış mekân'))) },
@@ -15088,11 +15086,11 @@ function sarjPage() {
   const z = Z(), D = evS(z), w = can('sarj', 'w'), adm = can('sarj', 'a'), T = evTar(D), L = evLoad(D), cur = evMonth(D, monthKey(0)), prev = evMonth(D, monthKey(-1));
   let free = 0, all = 0, bad = 0; D.st.forEach(st => st.socks.forEach(sk => { all++; const x = evSock(D, st, sk); if (x === 'bos') free++; if (x === 'ariza') bad++; }));
   const pend = D.tar.filter(x => x.st === 'onay');
-  const [tab, seg] = v8seg('evTab', [['ist', 'İstasyonlar', D.st.length], ['otu', 'Oturumlar ve gelir'], ['tar', 'Tarife', pend.length], ['filo', 'Filo rezervasyonu', D.rez.filter(r => r.date >= todayS).length], ['yuk', 'Trafo yükü']]);
+  const [tab, seg] = v8seg('evTab', [['ist', 'İstasyonlar', D.st.length], ['otu', 'Oturumlar ve gelir'], ['yuk', 'Trafo yükü']]);
   let body;
   if (tab === 'ist') body = h('div', null, h('div', { class: 'toolbar' }, w ? tcBtn('+ İstasyon ekle', () => evStForm(z, D, null), 'primary') : null, h('button', { onclick: () => render() }, icon('refresh', 14), ' ', h('span', null, 'Durumu yenile')), can('map', 'r') ? h('button', { onclick: () => { S.layers.tc = true; S.page = 'map'; render(); } }, 'Haritada gör') : null),
     h('div', null, h('div', null, D.st.map(st => h('div', { class: 'panel sp' }, h('div', { class: 'toolbar nomargin' }, h('h3', { class: 'nomargin' }, st.name), st.live ? badge(t('Canlı') + ' · OCPP · ' + (Math.floor(Date.now() / 1000) % 30 + 2) + ' ' + t('sn önce'), 'st-vacant') : badge(t('Elle güncellenir'), ''),
-        w ? h('button', { class: 'small-btn', onclick: () => { st.live = !st.live; audit('update', 'şarj istasyonu ' + st.id, st.live ? 'canlı bağlantı açıldı' : 'canlı bağlantı kapatıldı', z.code); render(); } }, st.live ? 'Canlı bağlantıyı kapat' : 'Canlı bağla (OCPP)') : null),
+        false && w ? h('button', { class: 'small-btn', onclick: () => { st.live = !st.live; audit('update', 'şarj istasyonu ' + st.id, st.live ? 'canlı bağlantı açıldı' : 'canlı bağlantı kapatıldı', z.code); render(); } }, st.live ? 'Canlı bağlantıyı kapat' : 'Canlı bağla (OCPP)') : null),
       h('p', { class: 'small muted' }, (st.op === 'bolge' ? t(tcGov() ? 'İşleten: bölge yönetimi' : 'İşleten: işletmeci şirket') : t('İşleten') + ': ' + st.opName + ' · ' + t('gelir paylaşımı')) + ' · ' + t('Alt sayaç') + ' ' + st.meter + ' · ' + t('Kurulum') + ' ' + st.installed),
       table([{ label: 'Soket', render: sk => h('b', null, sk.id) }, { label: 'Tür', render: sk => EV_SOCK[sk.k][0] + ' · ' + EV_SOCK[sk.k][1] + ' kW' }, { label: 'Durum', render: sk => v8st(EV_SST, evSock(D, st, sk)) },
         { label: '', render: sk => !w ? null : sk.st === 'ariza' ? tcBtn('Onarıldı', () => { evFault(z, D, st, sk, false); return true; }) : h('span', { class: 'toolbar nomargin' }, !st.live ? tcBtn(sk.st === 'sarjda' ? 'Boşaldı' : 'Şarjda', () => { sk.st = sk.st === 'sarjda' ? 'bos' : 'sarjda'; return true; }) : null, tcBtn('Arıza bildir', () => { evFault(z, D, st, sk, true); return true; })) }], st.socks)))),
@@ -16123,7 +16121,7 @@ async function uyAddMember(z) { const v = await formDialog('Yeni üye', [{ key: 
   audit('create', 'üye · ' + c.name, UY_GRP[c.grp][0] + ' · ' + UY_SUB[sub][1], z.code); toast(uyProd(c) ? t('Üye kaydedildi; yerleşim sürecine girdi.') : t('Üye kaydedildi.'), 'ok'); render(); }
 function uyelerPage() {
   const z = Z(); uyS(z); const w = can('uyeler', 'w'), all = z.companies.filter(c => c.status === 'active' || c.stage === 'parsel_teklif'), fac = uyFacs(z);
-  const [tab, seg] = v8seg('uyTab', [['uye', 'Üyeler', all.length], ['tesis', 'Tesisler', fac.length], ['kural', 'Gruplar ve modüller']]);
+  const [tab, seg] = v8seg('uyTab', [['tesis', 'Tesisler', fac.length], ['kural', 'Gruplar ve modüller']]);
   let body;
   if (tab === 'uye') { const g = S.uyG || '', q = (S.uyQ || '').toLocaleLowerCase('tr');
     const L = all.filter(c => (!g || uyG(c) === g) && (!q || (c.name + ' ' + (c.activity || '')).toLocaleLowerCase('tr').indexOf(q) >= 0)).sort((a, b) => 'DBCAX'.indexOf(uyG(a)) - 'DBCAX'.indexOf(uyG(b)) || uySb(a).localeCompare(uySb(b)) || a.name.localeCompare(b.name));
@@ -16156,7 +16154,7 @@ function uyModPanel(z) { const U = uyS(z), M = U.mods || (U.mods = { trade: true
   const row = (k, lab, d) => h('label', { class: 'inline', style: 'display:flex;gap:.5rem;align-items:flex-start;margin:.35rem 0' }, h('input', { type: 'checkbox', checked: M[k] !== false ? true : null, disabled: w ? null : true, onchange: ev => { M[k] = ev.target.checked; audit('update', 'modül · ' + lab, ev.target.checked ? 'açıldı' : 'kapatıldı', z.code); render(); } }), h('span', null, h('b', null, lab), h('div', { class: 'small muted' }, d)));
   return h('div', { class: 'panel sp' }, h('h4', null, 'Dış ticaret ve kümelenme'), h('p', { class: 'small muted' }, 'Aynı menü başlığı altında iki ayrı modül. Her biri ayrı lisanslanır, ayrı açılır ve ayrı rol alır.'),
     row('trade', t('Dış ticaret'), t('İhracat panosu, firma ihracat kartı, danışmanlık talepleri, fuar ve heyetler, alıcı talepleri. Rolü: Dış ticaret uzmanı.')),
-    row('cluster', t('Kümelenme'), t('Kümeler, küme üyeliği, zincir ve tedarikçi eşleştirme, küme rehberi, yurtdışı kümeler, bölge dışından üyeler. Rolü: Küme koordinatörü.'))); }
+    row('cluster', t('Kümelenme'), t('Kümeler, küme üyeliği, zincir ve tedarikçi eşleştirme, küme rehberi. Rolü: Küme koordinatörü.'))); }
 { const _s = PAGES.settings; PAGES.settings = function () { const v = _s.apply(this, arguments), z = Z(); try { if (z) v.appendChild(uyModPanel(z)); } catch (e) { /* sessiz */ } return v; }; }
 
 // Firma portalı: üstte üye grubu, alt tür ve hukuki ilişki; gruba uymayan sekmeler gizlenir
@@ -16296,7 +16294,7 @@ function uyTradeBody(tab) { const keep = S.tradeTab; let v; S.tradeTab = tab; tr
 if (uyTradeRaw) PAGES.trade = function () { const moved = UY_CLTABS.map(x => x[0]); if (moved.indexOf(S.tradeTab) >= 0) S.tradeTab = 'expano';
   const v = uyTradeRaw.apply(this, arguments);
   try { const h2 = v.querySelector('h2'); if (h2 && /küme/i.test(h2.textContent)) h2.textContent = t('Dış ticaret'); const sub = h2 && h2.nextElementSibling; if (sub && sub.tagName === 'P' && /Kümeleşme|Кластер|Klaster|Clustering/i.test(sub.textContent)) sub.textContent = t('İhracat panosu, danışmanlık talepleri, ihracatçı firmalar, fuar ve heyetler, yabancı alıcı talepleri.'); const tabs = v.querySelector('.tabs'); if (tabs) tabs.querySelectorAll('button').forEach(b => { const tx = b.textContent.trim(); if (UY_CLTABS.some(x => tx.indexOf(t(x[1])) === 0)) b.remove(); });
-    if (tabs && can('cluster', 'r')) tabs.after(h('p', { class: 'small muted' }, t('Kümeler, zincir ve eşleştirme, küme rehberi ve yurtdışı kümeler Kümelenme modülünde.'), ' ', h('button', { class: 'small-btn', onclick: () => { S.page = 'cluster'; render(); } }, t('Kümelenme sayfasını aç')))); } catch (e) { /* sessiz */ }
+    if (tabs && can('cluster', 'r')) tabs.after(h('p', { class: 'small muted' }, t('Kümeler, zincir ve eşleştirme ve küme rehberi Kümelenme modülünde.'), ' ', h('button', { class: 'small-btn', onclick: () => { S.page = 'cluster'; render(); } }, t('Kümelenme sayfasını aç')))); } catch (e) { /* sessiz */ }
   return v; };
 function uyExt(z) { const U = uyS(z); if (!U.extm) { U.extm = []; const cl = z.clusters || [];
     [['Toshkent Tekstil Fabrikasi (örnek)', 'Taşkent', 'Tekstil', 0, 'aktif'], ['Samarqand Ip LLC (örnek)', 'Semerkant', 'Tekstil', 0, 'aktif'], ['Andijon Avto Ehtiyot Qismlar (örnek)', 'Andican', 'Otomotiv parçası', 1, 'aktif'], ['Farg‘ona Kimyo (örnek)', 'Fergana', 'Kimya', 2, 'basvuru'], ['Buxoro Agro Mash (örnek)', 'Buhara', 'Tarım makineleri', 1, 'basvuru']]
@@ -16309,10 +16307,10 @@ function uyExtTab(z) { const E = uyExt(z), w = can('cluster', 'w'), cl = z.clust
       E.unshift({ id: 'DU-' + (z.seq++), name: v.name, city: v.city, sector: v.sector || '', clusterId: v.clusterId || null, contact: v.contact || '', st: 'aktif', at: todayS }); audit('create', 'küme dış üyesi', v.name + ' · ' + cn(v.clusterId), z.code); render(); } }, '+ Bölge dışından üye') : null),
     table([{ label: 'Firma', render: x => h('b', { class: 'notr' }, x.name) }, { label: 'Şehir', key: 'city' }, { label: 'Sektör', render: x => t(x.sector) }, { label: 'Küme', render: x => t(cn(x.clusterId)) }, { label: 'İletişim', key: 'contact', mono: true }, { label: 'Kayıt', key: 'at' }, { label: 'Durum', render: x => badge(t(x.st === 'aktif' ? 'Üye' : 'Başvuru'), x.st === 'aktif' ? 'st-vacant' : 'ps-talep') },
       { label: '', render: x => w && x.st === 'basvuru' ? h('span', { class: 'toolbar nomargin' }, h('button', { class: 'primary small-btn', onclick: () => { x.st = 'aktif'; audit('update', 'küme dış üyesi ' + x.name, 'onaylandı', z.code); render(); } }, 'Onayla'), h('button', { class: 'small-btn', onclick: () => { E.splice(E.indexOf(x), 1); audit('update', 'küme dış üyesi ' + x.name, 'reddedildi', z.code); render(); } }, 'Reddet')) : null }], E, 'Kayıt yok')); }
-{ const _cl = PAGES.cluster; PAGES.cluster = function () { const z = Z(), E = uyExt(z), L = UY_CLTABS.concat([['dis', 'Bölge dışından üyeler'], ['ulusal', 'Ulusal küme kayıtları']]);
+{ const _cl = PAGES.cluster; PAGES.cluster = function () { const z = Z(), E = uyExt(z), L = UY_CLTABS.filter(x => x[0] !== 'yurtdisi');
   const [tab, seg] = v8seg('uyClTab', L.map(x => [x[0], x[1], x[0] === 'dis' ? E.filter(y => y.st === 'basvuru').length : 0]));
   const body = tab === 'dis' ? uyExtTab(z) : tab === 'ulusal' ? (() => { const v = _cl.apply(this, arguments); const h2 = v.querySelector && v.querySelector('h2'); if (h2) h2.remove(); return v; })() : uyTradeBody(tab);
-  return h('div', null, opHead('Kümelenme', 'Dış ticaretten ayrı modül: kümeler ve üyelik, tedarik zinciri ve tedarikçi eşleştirme, küme rehberi, yurtdışı kümeler ve bölge dışından üyeler. Rolü: Küme koordinatörü.'), seg, body); }; }
+  return h('div', null, opHead('Kümelenme', 'Dış ticaretten ayrı modül: kümeler ve üyelik, tedarik zinciri ve tedarikçi eşleştirme, küme rehberi. Rolü: Küme koordinatörü.'), seg, body); }; }
 
 // ----- P2 · Ortak tesisler ve kreş: bölgenin işlettiği spor, toplantı ve eğitim salonları; kreş kaydı ve bekleme listesi; yemekhane abonelikleri; gelir
 const KR_ST = { kayitli: ['Kayıtlı', 'st-vacant'], bekleme: ['Bekleme listesinde', 'ps-talep'], ayrildi: ['Ayrıldı', ''] };
@@ -17428,7 +17426,7 @@ Object.assign(REQ_TYPES, { izin: { label: 'Ruhsat ve izin talebi', unit: 'licens
 const TD_SLA = { izin: 5, altyapi: 3, bina: 7, telekom: 3, yesil_t: 10, sosyal: 5, egitim_t: 10, tpark_t: 10, ticari_t: 7, sikayet: 5, evrak: 3, ekspertiz: 10, ruhsat: 15, abonelik: 5, abonelik_son: 5, guc: 10, servis: 7, borcyok: 2, kume: 15, disticaret: 10, yerlesim: 7, yapi: 10, sozlesme_gorus: 7, pdz: 20 };
 // [anahtar, ad, simge, sorumlu birim (rol), firma sayfaları, talep türü, açıklama]
 const TD_SVC = [
-  ['ruhsat', 'Ruhsat ve izinler tek noktadan', 'file', 'license', ['myizin', 'myruhsat', 'myconst'], 'izin', 'Bölgenin verdiği ve kurumlardan alınan bütün ruhsat ve izinler tek dosyada; süreler izlenir.'],
+  ['ruhsat', 'Ruhsat ve izinler tek noktadan', 'file', 'license', ['myizin', 'myruhsat', 'myconst'], 'izin', 'Kurumlardan alınan bütün ruhsat ve izinler tek dosyada; süreler izlenir.'],
   ['ihtiyac', 'İhtiyaçlarınız bürokrasisiz çözülür', 'headset', 'crm', ['mycompany'], 'sikayet', 'Talep ve şikâyetiniz doğru birime gider; hedef süre ve sorumlu görünür.'],
   ['enerji', '7/24 enerji arzı ve yönetimi', 'bolt', 'energy_u', ['myenergy'], 'guc', 'Kesinti göstergeleri, enerji karnesi ve güç artırım talebi.'],
   ['telekom', 'Telekomünikasyon ve internet', 'globe', 'digitr', ['netreq'], 'telekom', 'Fiber, internet hızı ve hat talepleri.'],
@@ -17543,7 +17541,7 @@ function tdFirmPage() {
 function tdDeskRows(z) { return TD_SVC.map((sv, i) => { const L = z.requests.filter(r => (r.svc || TD_TYPE2SVC[r.type]) === sv[0]), o = L.filter(reqOpen), mk = monthKey(0), dn = L.filter(r => !reqOpen(r) && r.ansAt), avg = dn.length ? Math.round(dn.reduce((a, r) => a + tdAge(r), 0) / dn.length) : null;
   const extra = sv[0] === 'parsel' && typeof pdzS === 'function' ? pdzS(z).list.filter(PDZ_OPEN).length : sv[0] === 'enerji' && typeof tdPwS === 'function' ? tdPwS(z).reqs.filter(x => TDP_OPEN(x)).length : 0;
   return { i: i + 1, sv, open: o.length + extra, late: o.filter(tdLate).length, month: dn.filter(r => r.ansAt.slice(0, 7) === mk).length, avg }; }); }
-const TD_DESK_PAGE = { ruhsat: 'ruhsat', ihtiyac: 'requests', enerji: 'guc', telekom: 'digital', altyapi: 'faults', trafo: 'guc', bina: 'lease', parsel: 'pdz', yesil: 'yesil', ihracat: 'trade', sosyal: 'ortak', egitim: 'egitim', tpark: 'tpark', ticari: 'ticari' };
+const TD_DESK_PAGE = { ruhsat: 'cproj', ihtiyac: 'requests', enerji: 'guc', telekom: 'digital', altyapi: 'faults', trafo: 'guc', bina: 'lease', parsel: 'pdz', yesil: 'yesil', ihracat: 'trade', sosyal: 'ortak', egitim: 'egitim', tpark: 'uyeler', ticari: 'ticari' };
 function tdDeskPage() {
   const z = Z(), w = can('tdo', 'w'), R = tdDeskRows(z), all = z.requests.filter(r => r.svc || TD_TYPE2SVC[r.type]), open = all.filter(reqOpen), late = open.filter(tdLate), dn = all.filter(r => !reqOpen(r) && r.ansAt), avg = dn.length ? Math.round(dn.reduce((a, r) => a + tdAge(r), 0) / dn.length * 10) / 10 : 0, inT = dn.length ? Math.round(100 * dn.filter(r => tdAge(r) <= tdSla(r)).length / dn.length) : 100;
   const tabs = [['hiz', 'Hizmetler'], ['kuy', 'Talep kuyruğu', open.length]].concat(typeof tdIzinDesk === 'function' ? [['izin', 'Ruhsat ve izin takvimi', tdIzinAll(z).filter(x => x.st === 'yakin' || x.st === 'gecti').length]] : []);
@@ -18287,7 +18285,7 @@ function ypTabs() { const vis = ypVisible(), mem = ypMembers(S.page, vis); if (!
 // ===== Yatırım zinciri · v148 =====
 // Başvuru → parsel → sözleşme → inşaat → ruhsat → abonelik → aidat ve fatura tek akış. Her adımın durumu kendi modülünün verisinden okunur;
 // bir ekranda yapılan iş zincirdeki öteki ekranlarda kendiliğinden görünür. Eksik halkalar (inşaat kabulü → ruhsat, bağlantı → ilk aidat) kendiliğinden açılır.
-const ZC_STEPS = [['basvuru', 'Başvuru'], ['parsel', 'Parsel'], ['sozlesme', 'Sözleşme'], ['insaat', 'İnşaat'], ['ruhsat', 'Ruhsat'], ['abonelik', 'Abonelik'], ['odeme', 'Aidat ve fatura']];
+const ZC_STEPS = [['basvuru', 'Başvuru'], ['parsel', 'Parsel'], ['sozlesme', 'Sözleşme'], ['insaat', 'İnşaat'], ['abonelik', 'Abonelik'], ['odeme', 'Aidat ve fatura']];
 const zcApp = (z, c) => z.applications.filter(a => a.company === c.name).pop() || null;
 const zcIns = (z, c) => { try { return insS(z).list.filter(p => p.companyId === c.id); } catch (e) { return []; } };
 const zcRs = (z, c) => { try { return rsS(z).list.filter(r => r.companyId === c.id); } catch (e) { return []; } };
@@ -18360,7 +18358,7 @@ function zcSync(z) {
     if (insDone.length || stReady) { const D = rsS(z), has = D.list.filter(r => r.companyId === c.id), openR = has.find(r => rsOpen(r));
       insDone.forEach(p => { p.zcRs = true; }); c.zcRs = true; ch = true;
       const hasIskan = !!(insDone.length || (c.build && c.build.iskanNo) || kind === 'bina' || kind === 'devir');
-      if (!openR) { const issued = has.some(r => r.st === 'ruhsat'), rec = { id: 'RS-' + (z.seq++), companyId: c.id, kind: issued ? 'degisiklik' : 'yeni', risk: /kimya|boya|döküm|plastik|metal/i.test(String(c.activity || '')) ? 'yuksek' : 'orta', activity: String(c.activity || '—'), area: (insDone[0] && insDone[0].area) || (c.build && c.build.area) || (c.parcelId && parcelOf(z, c.parcelId) ? Math.round(parcelOf(z, c.parcelId).area * 0.45) : 0), at: todayS, st: 'belge', docs: hasIskan ? { yer: true, iskan: true } : { yer: true }, insp: null, auto: true,
+      if (false && !openR) { const issued = has.some(r => r.st === 'ruhsat'), rec = { id: 'RS-' + (z.seq++), companyId: c.id, kind: issued ? 'degisiklik' : 'yeni', risk: /kimya|boya|döküm|plastik|metal/i.test(String(c.activity || '')) ? 'yuksek' : 'orta', activity: String(c.activity || '—'), area: (insDone[0] && insDone[0].area) || (c.build && c.build.area) || (c.parcelId && parcelOf(z, c.parcelId) ? Math.round(parcelOf(z, c.parcelId).area * 0.45) : 0), at: todayS, st: 'belge', docs: hasIskan ? { yer: true, iskan: true } : { yer: true }, insp: null, auto: true,
           log: [{ at: todayS, who: 'Platform', text: insDone.length || (c.build && c.build.iskanNo) ? 'İnşaat kabulünden kendiliğinden açıldı; yer ve kullanma izni belgeleri işaretli' : hasIskan ? 'Sözleşme onayından kendiliğinden açıldı; yer ve kullanma izni belgeleri işaretli' : 'Altyapı bağlantısı aşamasında kendiliğinden açıldı; yer belgesi işaretli' }] };
         D.list.push(rec); notify(z, 'Platform', c.id, rsName() + ' başvurunuz açıldı (' + rec.id + '). Zincirden gelen belgeler işaretli; kalan belgeleri yükleyin.');
         audit('create', 'ruhsat ' + rec.id, c.name + ': yatırım zincirinden kendiliğinden açıldı'); } } });
@@ -18368,7 +18366,7 @@ function zcSync(z) {
   if (!base && z.du && z.du.items) { const cur = monthKey(0); const need = duPayers(z).filter(c => !c.zcDu && (z.subs.some(s => s.companyId === c.id) || (z.conns || []).some(s => s.companyId === c.id)) && !z.du.items.some(i => i.companyId === c.id && i.period === cur));
     if (need.length) { duAccrue(z, z.du, cur, true); need.forEach(c => { c.zcDu = true; notify(z, 'Platform', c.id, monthLabel(cur) + ' aidat tahakkuku ekstrenize eklendi. Son ödeme ' + cur + '-20.'); }); ch = true; } }
   // 3 · Ruhsat verildi → firmaya ve abone birimine haber
-  if (!base && V10z.rs) V10z.rs.list.forEach(r => { if (r.st === 'ruhsat' && r.auto && !r.zcN) { r.zcN = true; ch = true; const c = coOf(z, r.companyId); if (c) notify(z, 'Platform', c.id, rsName() + ' verildi (' + (r.no || r.id) + '). ' + (c.stage === 'baglanti' ? 'Altyapı bağlantısı sırada.' : 'Zincirin sonraki adımı açık.')); } });
+  if (false && !base && V10z.rs) V10z.rs.list.forEach(r => { if (r.st === 'ruhsat' && r.auto && !r.zcN) { r.zcN = true; ch = true; const c = coOf(z, r.companyId); if (c) notify(z, 'Platform', c.id, rsName() + ' verildi (' + (r.no || r.id) + '). ' + (c.stage === 'baglanti' ? 'Altyapı bağlantısı sırada.' : 'Zincirin sonraki adımı açık.')); } });
   return ch;
 }
 { const _r = render; render = function () { try { if (S.view === 'app' && S.db && S.zone && S.db.zones[S.zone] && !(typeof isPlatform === 'function' && isPlatform())) zcSync(S.db.zones[S.zone]); } catch (e) { if (window.console) console.warn('zincir', e); } return _r.apply(this, arguments); }; }
@@ -18764,7 +18762,7 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
 {
   // Adım: n ad, i simge, c renk, it girişler. Giriş: k sayfa, m birlikte sayılan sekmeler (yoksa YP_MERGE seti), l giriş adı (yalnız k görünürken)
   const AK_ZONE = [
-    { n: 'Yatırımcı', i: 'target', c: '#7a5bd0', it: [{ k: 'leads' }, { k: 'applications' }, { k: 'tdo' }, { k: 'incentives' }, { k: 'site' }] },
+    { n: 'Yatırımcı', i: 'target', c: '#7a5bd0', it: [{ k: 'leads' }, { k: 'applications' }, { k: 'tdo' }, { k: 'incentives' }] },
     { n: 'Parsel', i: 'layers', c: '#c27a2c', it: [{ k: 'parcels' }, { k: 'pdz' }, { k: 'lease' }, { k: 'contracts' }] },
     { n: 'Yerleşim', i: 'building', c: '#cf4f6c', it: [{ k: 'onboarding' }, { k: 'cproj' }, { k: 'ruhsat' }, { k: 'inspsite' }] },
     { n: 'İşletme', i: 'wrench', c: '#3f8f3a', it: [{ k: 'faults', l: 'Arıza ve bakım' }, { k: 'dispatch' }, { k: 'permits' }, { k: 'ohs' }, { k: 'gate' }, { k: 'scada' }, { k: 'emerg' }, { k: 'digital' }, { k: 'energy' }] },
@@ -18784,7 +18782,7 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
   // Sol menü
   const AK_REC = [{ k: 'companies' }, { k: 'map', l: 'Harita ve varlıklar' }, { k: 'ebys', m: ['ebys'] }, { k: 'mycompany' }, { k: 'mydocs' }, { k: 'myusers' }, { k: 'tenants' }, { k: 'partner' }];
   const AK_REP = [{ k: 'reports', m: ['reports'] }, { k: 'board' }, { k: 'consolidated' }, { k: 'zonecards' }];
-  const AK_SET = { k: 'users', l: 'Ayarlar' };
+  const AK_SET = { k: 'users', l: 'Ayarlar' }, AK_WEB = { k: 'site' };
   const AK_SKIP = ['home', 'sim', 'gplan', 'zincir'];
 
   // Günlük plan: herkese açık sayfa (Simülasyon alanı gibi)
@@ -18826,15 +18824,15 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
     steps.forEach(st => { st.it = st.it.map(take).filter(Boolean); st.on = st.it.some(r => r.on); st.cnt = st.it.reduce((a, r) => a + r.cnt, 0); });
     const S2 = steps.filter(st => st.it.length);
     const rec = AK_REC.map(sp => take(akRes(sp, V))).filter(Boolean), rep = AK_REP.map(sp => take(akRes(sp, V))).filter(Boolean);
-    const set = take(akRes(AK_SET, V));
+    const web = take(akRes(AK_WEB, V)), set = take(akRes(AK_SET, V));
     const gp = V.indexOf('gplan') >= 0 ? { k: 'gplan', keys: ['gplan'], l: 'Günlük plan', on: S.page === 'gplan' } : null;
     const sim = V.indexOf('sim') >= 0 ? { k: 'sim', keys: ['sim'], l: akLbl('sim'), on: S.page === 'sim' } : null;
     // Kataloğa girmeyen görünür sayfalar kaybolmasın
     const known = {}; [AK_ZONE, AK_FIRM].forEach(C => C.forEach(st => st.it.forEach(sp => akAll(sp).forEach(k => { known[k] = 1; }))));
-    AK_REC.concat(AK_REP, [AK_SET]).forEach(sp => akAll(sp).forEach(k => { known[k] = 1; }));
+    AK_REC.concat(AK_REP, [AK_SET, AK_WEB]).forEach(sp => akAll(sp).forEach(k => { known[k] = 1; }));
     const rest = V.filter(k => !used[k] && AK_SKIP.indexOf(k) < 0 && !(YP_KEY2M[k] && YP_KEY2M[k].some(x => used[x])));
     rest.forEach(k => { const r = take(akRes({ k }, V)); if (r) rec.push(r); });
-    return { firm, home, gp, steps: S2, rec, rep, set, sim, unknown: rest.filter(k => !known[k]) };
+    return { firm, home, gp, steps: S2, rec, rep, web, set, sim, unknown: rest.filter(k => !known[k]) };
   }
   const akGo = k => { S.page = k; S.sel = null; S.akOpen = null; render(); };
 
@@ -18855,9 +18853,9 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
     const nav = h('nav', { class: 'snav aknav', 'aria-label': 'Ana menü' },
       M.home ? akItem(M.home, M.home.i) : null,
       M.gp ? akItem(M.gp, 'gplan') : null,
-      (M.home || M.gp) && (M.rec.length || M.rep.length || M.set) ? h('div', { class: 'aksep', role: 'separator' }) : null,
+      (M.home || M.gp) && (M.rec.length || M.rep.length || M.web || M.set) ? h('div', { class: 'aksep', role: 'separator' }) : null,
       akGroup('rec', 'Kayıtlar', 'cabinet', M.rec), akGroup('rep', 'Raporlar', 'chart', M.rep),
-      M.set ? akItem(M.set, 'sliders') : null);
+      M.web ? akItem(M.web, NAV_ICON.site || 'globe') : null, M.set ? akItem(M.set, 'sliders') : null);
     nav._akModel = M;
     return nav;
   }
@@ -19140,6 +19138,54 @@ const LG160_FIRMA = ['company', 'co_staff'];
   'Görevinizi seçin; yalnız size ait ekranlar açılır.': ['Choose your role; only your screens will open.', 'Выберите роль; откроются только ваши экраны.', 'Vazifangizni tanlang; faqat sizga tegishli ekranlar ochiladi.'],
   'Prototip: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.': ['Prototype: click a coloured name to sign in as that person without a password.', 'Прототип: нажмите на цветное имя, чтобы войти этим человеком без пароля.', 'Prototip: rangli ismni bossangiz, parolsiz oʻsha shaxs sifatida kirasiz.']
   }; Object.keys(TR160).forEach(k => { if (!I18N[k]) I18N[k] = TR160[k]; }); TRIE = null; TC.clear(); }
+
+// ===== v163 · 13.12.2026 · Bölge müdürü ekranlarından bölgenin işi olmayanlar çıktı (fabriq: "gereksizleri çıkaralım, bölgede gerçekten olması gerekenlere yoğunlaş", öncelikli 10 madde onaylandı) =====
+// Kaldırılan sayfalar: Made in Uzbekistan, Kurum entegrasyonları, İşyeri ruhsatları (+ firmanın Ruhsatım'ı), Dijital dönüşüm ofisi, Bölge içi teknopark,
+// Kapasite paylaşımı (bölge + firma), Firma enerji kıyası. Sekmeler (kaynakta): Bankamatik › Banka karnesi ve Maaş günü; Kümelenme › Yurtdışı kümeler, Bölge dışından üyeler,
+// Ulusal küme kayıtları; Dijital altyapı › Dijital olgunluk; Tedarik merkezi › Pano, Bölge pazarı, Ortak alım (yalnız Bölge ihaleleri kaldı). Mevzuat listesi Özbekistan'a göre.
+// 13.12 ek (fabriq: "diğer gereksiz yerleri de çıkar"): Rezidentler ve ofisler + Üyeler sekmesi (aynı firma listesi), Aday havuzu, Müşteri ilişkileri → Firma talepleri sekmesi,
+// Eğitim ve sanayi → İstihdam ofisi sekmesi, Dış ticaret alıcı ve danışmanlık talepleri, şarj tarife/filo/OCPP, karbon beyan doğrulaması, Evraklar InvestPark sekmesi,
+// Ek hizmetler, Bölge türü ve Destek talepleri yalnız platform hesabında.
+// Web sitesi Yatırımcı adımından çıktı, sol menüde Ayarlar'ın üstünde (fabriq: "sol tarafta ayarlar tarafında olmalı").
+const V163_OFF = ['miu', 'links', 'ruhsat', 'myruhsat', 'dijdon', 'tpark', 'share', 'myshare', 'enbench', 'zmod', 'aday'];
+{ const _eh163 = ediHide; ediHide = function (mod) { return V163_OFF.indexOf(mod) >= 0 || _eh163(mod); }; }
+{ const n1 = NAV.find(n => n[1] === 'supply'), n2 = NAV.find(n => n[1] === 'mysupply'); if (n1) n1[3] = 'Bölge ihaleleri'; if (n2) n2[3] = 'Bölge ihaleleri'; }
+// Ek hizmetler (modül aç/kapa) ve Destek talepleri platform hesabının işi; bölge yönetiminin menüsünden çıktı
+{ const _mo163 = menuOK; menuOK = function (page) { if ((page === 'ext' || page === 'support') && !isPlatform()) return false; return _mo163(page); }; }
+{ const _bp163 = btPanel; btPanel = function (z) { return isPlatform() ? _bp163(z) : h('div', { hidden: true }); }; }
+// Müşteri ilişkileri Firma talepleri içinde, Eğitim ve sanayi İstihdam ofisi içinde sekme
+{ const add = (host, k) => { const m = YP_MERGE.find(x => x.indexOf(host) >= 0); YP_MERGE.forEach(x => { if (x !== m) { const i = x.indexOf(k); if (i >= 0) x.splice(i, 1); } }); if (m && m.indexOf(k) < 0) m.push(k); };
+  add('requests', 'musteri'); add('jobs', 'egitim');
+  Object.keys(YP_KEY2M).forEach(k => { delete YP_KEY2M[k]; }); YP_MERGE.forEach(m => m.forEach(k => { YP_KEY2M[k] = m; })); }
+{ const n3 = NAV.find(n => n[1] === 'uyeler'); if (n3) n3[3] = 'Tesisler'; }
+{ const _ff163 = foreignFirmPanel; foreignFirmPanel = function () { return null; }; }
+const V163_REG_OLD = 'Organize Sanayi Bölgeleri mevzuatı', V163_REG_NEW = 'Özel ekonomik bölgeler mevzuatı (ZRU-604) ve bölge nizomu';
+function v163Migrate(db) { try {
+  if (!db || !db.zones || db.v163ayikla) return;
+  Object.keys(db.zones).forEach(k => { const z = db.zones[k]; if (!z || !z.ops || !Array.isArray(z.ops.regs)) return;
+    z.ops.regs.forEach(r => { if (r && r.name === V163_REG_OLD) r.name = V163_REG_NEW; }); });
+  Object.keys(db.zones).forEach(k => { const z = db.zones[k]; if (z && z.carbon && Array.isArray(z.carbon.decls)) z.carbon.decls.forEach(d => { if (d.status === 'bekliyor') d.status = 'onay'; }); });
+  if (S.atmTab === 'karne' || S.atmTab === 'nakit') S.atmTab = 'liste';
+  if (S.dgTab === 'olg') S.dgTab = 'ag';
+  if (S.carbTab === 'beyan') S.carbTab = 'pano';
+  if (S.evTab === 'tar' || S.evTab === 'filo') S.evTab = 'ist';
+  if (S.uyTab === 'uye') S.uyTab = 'tesis';
+  if (S.tradeTab === 'exdan' || S.tradeTab === 'alici') S.tradeTab = 'expano';
+  db.v163ayikla = 1;
+} catch (e) { /* sessiz */ } }
+try { v163Migrate(S.db); } catch (e) { /* sessiz */ }
+{ const _dl163 = doLogin; doLogin = function (un, pw) { try { v163Migrate(S.db); } catch (x) { /* sessiz */ } const e = _dl163(un, pw); try { v163Migrate(S.db); } catch (x) { /* sessiz */ } return e; }; }
+{ const TR163 = {
+  'Özel ekonomik bölgeler mevzuatı (ZRU-604) ve bölge nizomu': ['Special economic zones law (ZRU-604) and zone charter', 'Закон об особых экономических зонах (ЗРУ-604) и положение зоны', 'Maxsus iqtisodiy zonalar toʻgʻrisidagi qonun (OʻRQ-604) va hudud nizomi'],
+  'Tesisler': ['Facilities', 'Объекты', 'Obyektlar'],
+  'Beyanınız karbon karnenize eklendi': ['Your declaration was added to your carbon scorecard', 'Декларация добавлена в вашу углеродную карточку', 'Deklaratsiyangiz uglerod kartangizga qoʻshildi'],
+  'Bölge ihaleleri': ['Zone tenders', 'Тендеры зоны', 'Hudud tenderlari'],
+  'Bölge yönetiminin ihaleleri bölge firmalarına da duyurulur; firmalar doğrudan teklif verir.': ['Zone management tenders are also announced to zone companies; companies bid directly.', 'Тендеры администрации зоны объявляются и компаниям зоны; компании подают предложения напрямую.', 'Hudud boshqaruvi tenderlari hudud firmalariga ham eʼlon qilinadi; firmalar bevosita taklif beradi.'],
+  'Bölge satınalmasında bölge firması payı': ['Share of zone companies in zone purchasing', 'Доля компаний зоны в закупках зоны', 'Hudud xaridlarida hudud firmalari ulushi'],
+  'Kümeler, zincir ve eşleştirme ve küme rehberi Kümelenme modülünde.': ['Clusters, chain matching and the cluster guide are in the Clustering module.', 'Кластеры, цепочки и подбор, справочник кластеров находятся в модуле «Кластеризация».', 'Klasterlar, zanjir va moslashtirish hamda klaster qoʻllanmasi Klasterlash modulida.'],
+  'Kümeler, küme üyeliği, zincir ve tedarikçi eşleştirme, küme rehberi. Rolü: Küme koordinatörü.': ['Clusters, cluster membership, chain and supplier matching, cluster guide. Role: Cluster coordinator.', 'Кластеры, членство, цепочки и подбор поставщиков, справочник кластеров. Роль: координатор кластера.', 'Klasterlar, aʼzolik, zanjir va yetkazib beruvchi moslashtirish, klaster qoʻllanmasi. Roli: klaster koordinatori.'],
+  'Kurumlardan alınan bütün ruhsat ve izinler tek dosyada; süreler izlenir.': ['All licences and permits obtained from agencies in one file; deadlines are tracked.', 'Все лицензии и разрешения от ведомств в одном деле; сроки отслеживаются.', 'Idoralardan olingan barcha litsenziya va ruxsatlar bitta jildda; muddatlar kuzatiladi.']
+}; Object.keys(TR163).forEach(k => { I18N[k] = TR163[k]; }); }
 
 fbInit();
 applyDocLang();
