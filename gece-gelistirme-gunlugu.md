@@ -733,3 +733,13 @@ Ana artifact 1797187663-b430 (v162 1797186673-17ea üzerine; taban depo main f17
 - Web sitesi: Yatırımcı adımından çıktı, sol menüde Ayarlar'ın üstünde (`AK_WEB`).
 - Kayıtlı veri: `v163Migrate` (`db.v163ayikla`): mevzuat adı, bekleyen karbon beyanları onaylı, eski sekme durumları.
 - Test: 43 hesap menü denetimi (yalnız kaldırılanlar kayıp), bağ taraması 612 sayfa, 5.916 tıklama, sayfa hatası 0, yeni yönlendirme 0; saha.e ayrıca 74 sayfa 1.034 tıklama hata 0. Telefon görünümüne dokunulmadı. Ekran: ekranlar/154-web-sitesi-sol-menude.png, 155-yatirimci-adimi-sade.png
+- 13.12.2026 23:50: fabriq "vercel adresi değiştirmeden gönder"; Vercel main 4899ac5 (Deployment has completed). v163 canlıda (iqpark-ashen.vercel.app).
+
+## v164 · 13.12.2026 · Bölge müdürüne para, işe alım ve müdürlük
+fabriq: "bölge yönetimine para gelmez mi, gitmez mi, İK işe insan almaz mı" (kart: İkisini de ekle) ve "bölge müdürlüğünün yönetimi olur, kararları, karar defteri olur" (kart: Üçünü de ekle).
+- Finans › Bölge gelir-gider (`zfin`): bölgenin kâr merkezi şirket muhasebesinden salt okunur (bu ay gelir/gider/kâr, 6 ay kâr ve marj, alıcılardan alacak, aylık sonuç, kalemler, son hareketler). Bölge müdürü ve finans görür.
+- Finans › İşe alım (`isealim`, işletmecide İK ve bordro yanında sekme): kadro talebi → genel müdür onayı → ilan → aday → mülakat → teklif → işe başlat (personel listesine ve bordroya düşer). Bölge rolleri yalnız kendi bölgesini görür.
+- Raporlar › Müdürlük (`mudurluk`): karar defteri MK-yıl/n (dayanak, E-IMZO, uygulayacak birim, Uygulandı/İptal), iç talimat IT-yıl/n (birime süreli, Okudum, Yanıtla, müdür kapatır), vekâlet (tarih aralığı; vekil girişte müdür yetki ve menüsünü kendi yetkisine ekler, kayda girmeyen `_vekil` rol tanımı; denetim izine "vekâleten" yazılır). Bütün bölge birimleri okur, birimin talimatı menüde sayı çıkar.
+- Yönetim kurulu örneğindeki teşvik kararı ve gündemi aidat borcuna çevrildi (v164Migrate).
+- Blok: iqpark/para-ik-v164/ (para-ik-blok.js, mudurluk-blok.js, build.py). Tarama: 43 hesap, 644 sayfa, 6013 tıklama, hata 0; menü denetimi kayıp yok.
+- Ana artifact 1797189655-ce0d; önizleme https://claude.ai/artifact/GCU9YQo3oyiSAXwjwPaHg6 (saha.e › Müdürlük).
