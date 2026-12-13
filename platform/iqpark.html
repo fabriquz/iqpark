@@ -1,4 +1,70 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* v160 Sade giriş (13.12.2026) */
+.lgwrap.lg160 { flex-direction: row; min-height: 100vh; min-height: 100dvh; background: var(--bg, #fff); }
+.lg160l { position: sticky; top: 0; height: 100vh; height: 100dvh; box-sizing: border-box; flex: 0 0 42%; max-width: 620px; background: linear-gradient(165deg, #1d5f8a 0%, #0f3557 45%, #0a2340 100%); color: #fff; display: flex; align-items: center; padding: 3rem 3.2rem; }
+.lg160l .in { max-width: 440px; }
+.lg160l .br { display: flex; align-items: center; gap: .7rem; }
+.lg160l .br b { font-size: 2.6rem; font-weight: 700; letter-spacing: -.02em; }
+.lg160l .sl { margin: .6rem 0 2rem; font-size: 1.15rem; color: #c9dcec; }
+.lg160l ul { list-style: none; margin: 0; padding: 0 0 1.6rem; display: flex; flex-direction: column; gap: 1rem; border-bottom: 1px solid rgba(255,255,255,.16); }
+.lg160l li { display: flex; align-items: center; gap: .75rem; font-size: 1rem; color: #e8f1f8; }
+.lg160l li .ico { color: #8cc4ec; flex: none; }
+.lg160l .org { display: flex; align-items: center; gap: .75rem; margin-top: 1.4rem; }
+.lg160l .org .ico { color: #8cc4ec; flex: none; }
+.lg160l .org b { display: block; font-size: 1rem; }
+.lg160l .org span { font-size: .85rem; color: #a9c3d8; }
+.lg160r { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 4rem 2rem 2rem; position: relative; overflow: auto; }
+.lg160r .tr { position: absolute; top: 1rem; right: 1.2rem; display: flex; gap: .5rem; }
+.lg160r .card { width: min(760px, 100%); background: var(--panel, #fff); border: 1px solid var(--line, #e3ebf1); border-radius: 18px; padding: 2rem 2rem 1.4rem; box-shadow: 0 18px 40px -28px rgba(15, 53, 87, .35); }
+.lg160r h1 { margin: 0; font-size: 1.7rem; font-weight: 700; letter-spacing: -.02em; color: var(--ink, #142838); }
+.lg160r .sub { margin: .3rem 0 1.4rem; color: var(--muted, #5b6f80); font-size: .98rem; }
+.lg160r .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .85rem; }
+.lg160c { display: flex; align-items: flex-start; gap: .9rem; padding: 1.05rem 1rem 1rem 1.05rem; border: 1px solid var(--line, #e3ebf1); border-radius: 14px; background: var(--panel, #fff); cursor: pointer; text-align: left; transition: border-color .15s, box-shadow .15s; }
+.lg160c.wide { grid-column: 1 / -1; }
+.lg160c:hover, .lg160c:focus-visible { border-color: color-mix(in srgb, var(--uc) 55%, transparent); box-shadow: 0 6px 18px -12px color-mix(in srgb, var(--uc) 70%, transparent); outline: none; }
+.lg160c .ic { flex: none; width: 46px; height: 46px; border-radius: 12px; display: grid; place-items: center; color: var(--uc); background: color-mix(in srgb, var(--uc) 11%, transparent); }
+.lg160c .tx { flex: 1 1 auto; min-width: 0; }
+.lg160c .tx > b { display: block; font-size: 1.08rem; color: var(--ink, #142838); }
+.lg160c .tx > p { margin: .2rem 0 .65rem; font-size: .88rem; line-height: 1.35; color: var(--muted, #5b6f80); }
+.lg160c .pp { display: flex; flex-wrap: wrap; gap: .4rem; }
+.lg160c .ch { flex: none; color: var(--muted, #8aa0b2); margin-top: .9rem; }
+.lg160p { white-space: nowrap; display: inline-flex; align-items: center; gap: .35rem; padding: .28rem .65rem; border: 0; border-radius: 999px; font: inherit; font-size: .85rem; cursor: pointer; color: color-mix(in srgb, var(--uc) 85%, #000); background: color-mix(in srgb, var(--uc) 11%, transparent); }
+.lg160p b { font-weight: 600; }
+.lg160p span { opacity: .75; font-size: .78rem; overflow: hidden; text-overflow: ellipsis; }
+.lg160p { max-width: 100%; }
+.lg160p b { flex: none; }
+.lg160p .ico { flex: none; }
+.lg160p span::before { content: '· '; }
+.lg160p:hover, .lg160p:focus-visible { background: color-mix(in srgb, var(--uc) 20%, transparent); outline: none; }
+.lg160more { margin-top: 1rem; border-top: 1px solid var(--line, #e3ebf1); padding-top: .7rem; }
+.lg160more > summary { list-style: none; display: inline-flex; align-items: center; gap: .4rem; cursor: pointer; font-size: .9rem; color: var(--muted, #5b6f80); padding: .25rem 0; }
+.lg160more > summary::-webkit-details-marker { display: none; }
+.lg160more > summary .ico { transition: transform .15s; }
+.lg160more[open] > summary .ico { transform: rotate(90deg); }
+.lg160more > summary .ct { font-size: .78rem; padding: 0 .45rem; border-radius: 999px; background: var(--line, #e3ebf1); }
+.lg160more .lgbox { width: 100%; display: flex; flex-direction: column; gap: .8rem; margin-top: .7rem; }
+.lg160more .lghd { display: flex; }
+.lg160more .lgq { flex: 1 1 100%; height: 36px; border-radius: 10px; }
+.lg160more .lgunits { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.lg160r .lg160n { display: flex; align-items: center; gap: .4rem; margin: 1rem 0 0; font-size: .84rem; color: var(--muted, #5b6f80); }
+body.lg160on #yzfab, body.lg160on #yzpanel { display: none !important; }
+.lg160r .grid { grid-template-columns: minmax(0, 1fr); }
+.lg160c { cursor: default; }
+.lg160c .tx > b { font-size: 1.15rem; }
+.lg160m { margin-top: .6rem; }
+.lg160mt { display: inline-flex; align-items: center; gap: .35rem; border: 0; background: none; padding: .2rem 0; font: inherit; font-size: .86rem; color: var(--muted, #5b6f80); cursor: pointer; }
+.lg160mt:hover, .lg160mt:focus-visible { color: var(--ink, #142838); outline: none; }
+.lg160mt .ico { transition: transform .15s; }
+.lg160m.on .lg160mt .ico { transform: rotate(90deg); }
+.lg160mt .ct { font-size: .75rem; padding: 0 .45rem; border-radius: 999px; background: var(--line, #e3ebf1); }
+.lg160list { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: .15rem .6rem; margin-top: .4rem; max-height: 280px; overflow: auto; }
+.lg160row { display: flex; flex-direction: column; align-items: flex-start; border: 0; background: none; text-align: left; padding: .35rem .5rem; border-radius: 8px; font: inherit; cursor: pointer; }
+.lg160row b { font-size: .86rem; font-weight: 600; color: var(--ink, #142838); }
+.lg160row span { font-size: .76rem; color: var(--muted, #5b6f80); }
+.lg160row:hover, .lg160row:focus-visible { background: color-mix(in srgb, var(--uc) 10%, transparent); outline: none; }
+.lg160foot { margin-top: 1rem; padding-top: .3rem; border-top: 1px solid var(--line, #e3ebf1); }
+</style>
+</head><body>
 <title>IQPark</title>
 <meta name="claude:search" content="IQPark sanayi bölgesi yönetim platformu demosu. Üstte numaralı, açılır listeli iş akışı adımları; solda Pano, Günlük plan, Kayıtlar, Raporlar ve Ayarlar. Bölge yönetimi, firma portalı, yatırımcı ve kurum ekranları.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18985,6 +19051,81 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
 try { if (typeof AK_PREVIEW === 'string' && !(((window.location && window.location.hash) || '').replace(/^#/, ''))) { const pv = AK_PREVIEW.split('~'), cur = S.userId && S.db.users.find(u => u.id === S.userId);
     if (!cur || cur.username !== pv[0]) { if (S.userId) logout(); doLogin(pv[0], DEMO_PASS); }
     if (S.userId && pv[1] && pageOK(pv[1])) S.page = pv[1]; S.view = S.userId ? 'app' : S.view; } } catch (e) { /* önizleme kısayolu çalışmazsa normal açılış */ }
+// ===== v160 Sade giriş (fabriq, 13.12.2026: "gerçekte böyle giriş olmaz"; event360 girişi örnek) =====
+// Solda koyu tanıtım paneli; sağda "Kim olarak giriyorsunuz?" ve iki kullanıcı grubu (fabriq 13.12: Bölge yönetimi ve Firma yeter). Her grupta öne çıkan kişiler ve kapalı "Öteki kişiler"; kapalı devre: yatırımcı, müteahhit, kurum ve platform hesapları girişte yok.
+const LG160 = [
+  ['shield', '#0d6b8c', 'Bölge yönetimi', 'Bölgeyi işleten ekip: yönetim, kiralama, altyapı, arıza ve finans', ['saha.e', 'isletmeci', 'operasyon.e']],
+  ['factory', '#2c8a7a', 'Firma', 'Bölgedeki firma: fatura, talep, izin ve belgeler', ['firma.e', 'calisan.e']]
+];
+const LG160_FIRMA = ['company', 'co_staff'];
+{ const _lv150 = loginView;
+  loginView = function () {
+    if (!EDITION || EDITION !== 'op') return _lv150.apply(this, arguments);
+    const go = u => { const e = doLogin(u, DEMO_PASS); S.loginErr = e; if (e) toast(e, 'err'); render(); };
+    const lab = a => t(EDI_QL[a[0]] || roleLabel(a[2]));
+    // Girişte görünen bütün hesaplar (v150 ile aynı süzgeç), üç kümeye ayrılır
+    const seen = [];
+    Object.keys(EDI_ORGS[EDITION] || {}).forEach(k => { const o = DEMO_ORGS.find(x => x[0] === k); if (!o) return; const f = ((EDI_FILT[EDITION] || {})[k]) || o[3];
+      DEMO_ACCOUNTS.filter(a => f(a) && (k === 'ent' || a[2] !== 'partner') && (k === 'plat' || a[2] !== 'platform') && !(EDI_BLOCK[EDITION] || []).includes(a[2])).forEach(a => { if (seen.indexOf(a) < 0) seen.push(a); }); });
+    const ext = a => DEMO_EXT.indexOf(a[2]) >= 0 || a[2] === 'partner' || a[2] === 'platform';
+    // Kapalı devre, tek bölge: yalnız bölge yönetimi (Saha 1 ve şirket merkezi) ve firmalar; yatırımcı, müteahhit, kurumlar ve platform hesabı girişte yok
+    const one = a => !a[3] || a[3] === 'E';
+    const G = [seen.filter(a => !ext(a) && one(a)), seen.filter(a => LG160_FIRMA.indexOf(a[2]) >= 0 && one(a))];
+    const person = (a, c) => h('button', { type: 'button', class: 'lg160p notr', style: '--uc:' + c, title: a[1] + ' · ' + lab(a), onclick: ev => { ev.stopPropagation(); go(a[0]); } },
+      icon('user', 13), h('b', null, a[1]), h('span', null, lab(a)));
+    const row = (a, c) => h('button', { type: 'button', class: 'lg160row', style: '--uc:' + c, onclick: ev => { ev.stopPropagation(); go(a[0]); } },
+      h('b', { class: 'notr' }, a[1]), h('span', null, lab(a)));
+    const more = (key, L, c, title) => { if (!L.length) return null; const on = S.lg160Open === key;
+      return h('div', { class: 'lg160m' + (on ? ' on' : '') },
+        h('button', { type: 'button', class: 'lg160mt', 'aria-expanded': on ? 'true' : 'false', onclick: ev => { ev.stopPropagation(); S.lg160Open = on ? null : key; render(); } },
+          icon('chev', 13), h('span', null, title), h('span', { class: 'ct notr' }, String(L.length))),
+        on ? h('div', { class: 'lg160list' }, L.map(a => row(a, c))) : null); };
+    const cards = LG160.map((x, i) => { const L = G[i], F = x[4].map(k => L.find(a => a[0] === k)).filter(Boolean); if (!L.length) return null;
+      return h('div', { class: 'lg160c', style: '--uc:' + x[1] },
+        h('span', { class: 'ic', 'aria-hidden': 'true' }, icon(x[0], 22)),
+        h('div', { class: 'tx' }, h('b', null, x[2]), h('p', null, x[3]),
+          h('div', { class: 'pp' }, F.map(a => person(a, x[1]))),
+          more('g' + i, L.filter(a => F.indexOf(a) < 0), x[1], 'Öteki kişiler'))); }).filter(Boolean);
+    return h('div', { class: 'lgwrap lg160' },
+      h('aside', { class: 'lg160l' },
+        h('div', { class: 'in' },
+          h('div', { class: 'br' }, logoMark(34), h('b', null, 'IQPark')),
+          h('p', { class: 'sl' }, 'Sanayi bölgesi yönetim sistemi'),
+          h('ul', null, [['flow', 'Bölge yönetimi ve firmalar tek platformda'], ['wrench', 'Arıza, bakım ve saha ekipleri tek ekranda'], ['receipt', 'Fatura, sözleşme ve raporlar her an hazır']].map(f => h('li', null, icon(f[0], 18), h('span', null, f[1])))),
+          h('div', { class: 'org' }, icon('building', 18), h('div', null, h('b', { class: 'notr' }, ((S.db && S.db.zones && S.db.zones.E) || {}).name || 'Sanayi bölgesi'), h('span', null, 'Kapalı devre bölge yönetim platformu'))))),
+      h('main', { class: 'lg160r' },
+        h('div', { class: 'tr' }, typeof turStart === 'function' ? h('button', { type: 'button', class: 'small-btn turbtn', onclick: turStart }, icon('star', 13), h('span', null, 'Tanıtım turu')) : null, langPicker('small-btn')),
+        h('div', { class: 'card' },
+          h('h1', null, 'Kim olarak giriyorsunuz?'),
+          h('p', { class: 'sub' }, 'Görevinizi seçin; yalnız size ait ekranlar açılır.'),
+          h('div', { class: 'grid' }, cards),
+          h('p', { class: 'lg160n' }, icon('info', 14), h('span', null, 'Prototip: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.')))));
+  }; }
+{ const _r160 = render; render = function () { const r = _r160.apply(this, arguments); try { document.body.classList.toggle('lg160on', !!document.querySelector('.lg160')); } catch (e) { /* sessiz */ } return r; }; }
+{ const TR160 = {
+  'İşletmeci şirket': ['Operating company', 'Управляющая компания', 'Boshqaruvchi kompaniya'],
+  'Bütün sahaları, geliri, sözleşmeleri ve şirket muhasebesini izler': ['Monitors all sites, revenue, contracts and company accounting', 'Следит за всеми площадками, доходами, договорами и бухгалтерией компании', 'Barcha maydonlar, daromad, shartnomalar va kompaniya buxgalteriyasini kuzatadi'],
+  'Bölge yönetimi': ['Zone management', 'Управление зоны', 'Zona boshqaruvi'],
+  'Bölgenin günlük işini, onayları, kiralama ve satışı yürütür': ['Runs the zone’s daily work, approvals, leasing and sales', 'Ведёт ежедневную работу зоны, согласования, аренду и продажи', 'Zonaning kundalik ishi, tasdiqlar, ijara va sotuvni yuritadi'],
+  'Operasyon ve saha': ['Operations and field', 'Операции и выездные бригады', 'Operatsiya va dala'],
+  'Arıza, bakım, sayaç ve saha ekiplerini yönetir': ['Manages faults, maintenance, meters and field crews', 'Управляет авариями, обслуживанием, счётчиками и выездными бригадами', 'Nosozliklar, texnik xizmat, hisoblagichlar va dala brigadalarini boshqaradi'],
+  'Firma': ['Company', 'Компания', 'Korxona'],
+  'Faturasını öder, talep açar, izin ve belgelerini izler': ['Pays invoices, opens requests, tracks permits and documents', 'Оплачивает счета, подаёт запросы, следит за разрешениями и документами', 'Hisobini toʻlaydi, soʻrov ochadi, ruxsatnoma va hujjatlarini kuzatadi'],
+  'Yatırımcı ve müteahhit': ['Investor and contractor', 'Инвестор и подрядчик', 'Investor va pudratchi'],
+  'Başvurudan yerleşime ve inşaata kadar kendi sürecini izler': ['Follows its own process from application to settlement and construction', 'Следит за своим процессом от заявки до размещения и строительства', 'Arizadan joylashish va qurilishgacha oʻz jarayonini kuzatadi'],
+  'Öteki kişiler': ['Other people', 'Другие сотрудники', 'Boshqa xodimlar'],
+  'Bölgeyi işleten ekip: yönetim, kiralama, altyapı, arıza ve finans': ['The team running the zone: management, leasing, infrastructure, faults and finance', 'Команда, управляющая зоной: руководство, аренда, инфраструктура, аварии и финансы', 'Zonani boshqaruvchi jamoa: rahbariyat, ijara, infratuzilma, nosozliklar va moliya'],
+  'Bölgedeki firma: fatura, talep, izin ve belgeler': ['Company in the zone: invoices, requests, permits and documents', 'Компания в зоне: счета, запросы, разрешения и документы', 'Zonadagi korxona: hisob-faktura, soʻrov, ruxsatnoma va hujjatlar'],
+  'Sanayi bölgesi yönetim sistemi': ['Industrial zone management system', 'Система управления промышленной зоной', 'Sanoat zonasini boshqarish tizimi'],
+  'Bölge yönetimi ve firmalar tek platformda': ['Zone management and companies on one platform', 'Управление зоны и компании на одной платформе', 'Zona boshqaruvi va korxonalar bitta platformada'],
+  'Arıza, bakım ve saha ekipleri tek ekranda': ['Faults, maintenance and field crews on one screen', 'Аварии, обслуживание и бригады на одном экране', 'Nosozlik, texnik xizmat va dala brigadalari bitta ekranda'],
+  'Fatura, sözleşme ve raporlar her an hazır': ['Invoices, contracts and reports always ready', 'Счета, договоры и отчёты всегда под рукой', 'Hisob-faktura, shartnoma va hisobotlar doim tayyor'],
+  'Kapalı devre bölge yönetim platformu': ['Closed-circuit zone management platform', 'Замкнутая платформа управления зоной', 'Yopiq kontur zona boshqaruv platformasi'],
+  'Kim olarak giriyorsunuz?': ['Who are you signing in as?', 'Под какой ролью вы входите?', 'Kim sifatida kirasiz?'],
+  'Görevinizi seçin; yalnız size ait ekranlar açılır.': ['Choose your role; only your screens will open.', 'Выберите роль; откроются только ваши экраны.', 'Vazifangizni tanlang; faqat sizga tegishli ekranlar ochiladi.'],
+  'Prototip: renkli isme tıklayınca parola sormadan o kişi olarak girersiniz.': ['Prototype: click a coloured name to sign in as that person without a password.', 'Прототип: нажмите на цветное имя, чтобы войти этим человеком без пароля.', 'Prototip: rangli ismni bossangiz, parolsiz oʻsha shaxs sifatida kirasiz.']
+  }; Object.keys(TR160).forEach(k => { if (!I18N[k]) I18N[k] = TR160[k]; }); TRIE = null; TC.clear(); }
+
 fbInit();
 applyDocLang();
 render();
