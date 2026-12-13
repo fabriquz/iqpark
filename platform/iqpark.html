@@ -1,5 +1,5 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
-/* v160 Sade giriş (13.12.2026) */
+/* v160 Sade giriş (13.12.2026) · v161 Kredi başvurusu bölge yönetiminden çıktı (13.12.2026) */
 .lgwrap.lg160 { flex-direction: row; min-height: 100vh; min-height: 100dvh; background: var(--bg, #fff); }
 .lg160l { position: sticky; top: 0; height: 100vh; height: 100dvh; box-sizing: border-box; flex: 0 0 42%; max-width: 620px; background: linear-gradient(165deg, #1d5f8a 0%, #0f3557 45%, #0a2340 100%); color: #fff; display: flex; align-items: center; padding: 3rem 3.2rem; }
 .lg160l .in { max-width: 440px; }
@@ -2352,6 +2352,7 @@ const PARTNERS = {
   banka: { name: 'Demo Bank', kind: 'resmi', icon: 'coins', unit: 'finance', types: ['Teminat mektubu doğrulama', 'Yatırım kredisi ön değerlendirme', 'Borcu yoktur yazısı teyidi'] },
   gumruk: { name: 'Bölge Gümrük Müdürlüğü', kind: 'resmi', icon: 'globe', unit: 'trade', types: ['İhracat beyannamesi ön kontrol', 'Bölgeye giriş-çıkış ve gümrük muafiyeti'] },
   vergi: { name: 'İlçe Vergi Dairesi', kind: 'resmi', icon: 'receipt', unit: 'finance', types: ['Vergi muafiyeti ve teşvik teyidi', 'Vergi borcu sorgusu'] } };
+const PARTNER_OFF = { 'banka|1': 1 }; // v161: kredi ön değerlendirmesi bölge yönetiminin işi değil (sıra numarası kayıtlı işlemler için korunur)
 const PARTNER_KIND = { altyapi: 'Altyapı şirketleri', resmi: 'Finans ve resmi kurumlar' };
 const LINK_ST = { yeni: 'Gönderildi', islemde: 'Kurumda işlemde', tamam: 'Sonuçlandı', red: 'Reddedildi' };
 PERM.partner = { partner: 'rw' };
@@ -2376,7 +2377,7 @@ function partnerSeed(db) {
   const co = i => cos[i % cos.length].id, P = PARTNERS;
   const seed = [['elektrik', 0, 0, 'Yeni üretim hattı için 630 kVA bağlantı', 'Parsel trafosundan besleme talep edilir.', 'yeni'], ['elektrik', 1, 1, 'Güç artırımı: 400 kVA → 800 kVA', 'Firma ikinci vardiyaya geçiyor.', 'islemde'],
     ['dogalgaz', 0, 2, 'Fırın hattı için doğalgaz aboneliği', '', 'yeni'], ['su', 1, 3, 'Proses suyu ve kanalizasyon bağlantısı', '', 'tamam', 'Bağlantı yapıldı, abone no SU-44871.'], ['su', 1, 4, 'Atıksu deşarj izni', 'Ön arıtma raporu ekte.', 'islemde'],
-    ['telekom', 0, 5, '1 Gbit fiber bağlantı', '', 'yeni'], ['banka', 0, 6, 'Arsa sözleşmesi kesin teminatı', 'Teminat tutarı 120.000.000 UZS, vade 12 ay.', 'yeni'], ['banka', 1, 7, 'Yatırım kredisi ön değerlendirme', 'Makine alımı için kredi talebi.', 'tamam', 'Ön onay verildi, firma şubeye davet edildi.'],
+    ['telekom', 0, 5, '1 Gbit fiber bağlantı', '', 'yeni'], ['banka', 0, 6, 'Arsa sözleşmesi kesin teminatı', 'Teminat tutarı 120.000.000 UZS, vade 12 ay.', 'yeni'], ['banka', 2, 7, 'Borcu yoktur yazısı teyidi', 'Firma ihale dosyası için banka yazısı istedi.', 'tamam', 'Bankaya borcu yoktur.'],
     ['gumruk', 0, 8, 'İhracat beyannamesi ön kontrol', 'Kazakistan sevkiyatı, 2 TIR.', 'yeni'], ['gumruk', 1, 1, 'Makine ithalatında gümrük muafiyeti', '', 'islemde'], ['vergi', 0, 2, 'Teşvik kapsamında vergi muafiyeti teyidi', '', 'yeni'], ['vergi', 1, 3, 'Vergi borcu sorgusu', '', 'tamam', 'Vergi borcu yoktur.']];
   seed.forEach(s => { const r = addLink(z, s[0], s[1], co(s[2]), s[3], s[4], 'OSB yönetimi', s[5]); if (s[6]) r.answer = s[6]; });
 }
@@ -5460,7 +5461,7 @@ function partnerPage() {
       { label: 'Durum', render: r => h('div', null, linkBadge(r), h('div', { class: 'small muted' }, r.at)) }, { label: '', render: act }], rows, tab === 'acik' ? 'Açık işlem yok' : 'Henüz sonuçlanan işlem yok'));
 }
 async function newLink(z, pre) {
-  const opts = []; Object.keys(PARTNERS).forEach(o => PARTNERS[o].types.forEach((t, i) => { if (z.integ && z.integ[o] && z.integ[o].status === 'kapali') return; if (!pre || can('links', 'w') && (S.role === 'zone_admin' || PARTNERS[o].unit === S.role)) opts.push({ value: o + '|' + i, label: PARTNERS[o].name + ' · ' + t }); }));
+  const opts = []; Object.keys(PARTNERS).forEach(o => PARTNERS[o].types.forEach((t, i) => { if (PARTNER_OFF[o + '|' + i]) return; if (z.integ && z.integ[o] && z.integ[o].status === 'kapali') return; if (!pre || can('links', 'w') && (S.role === 'zone_admin' || PARTNERS[o].unit === S.role)) opts.push({ value: o + '|' + i, label: PARTNERS[o].name + ' · ' + t }); }));
   const v = await formDialog('Kuruma işlem gönder', [{ key: 'ot', label: 'Kurum ve işlem', type: 'select', options: opts, required: true }, { key: 'co', label: 'Firma', type: 'select', options: z.companies.filter(c => c.status === 'active').map(c => ({ value: c.id, label: c.name })), required: true },
     { key: 'subject', label: 'Konu', required: true }, { key: 'body', label: 'Açıklama', type: 'textarea' }], { submit: 'Gönder' });
   if (!v) return; const p = String(v.ot).split('|'), r = addLink(z, p[0], Number(p[1]), Number(v.co) || v.co, v.subject, v.body, unitName(S.role));
@@ -13295,25 +13296,21 @@ function ohsPage() {
   return h('div', null, opHead('İSG ve çalışma izinleri', 'Ortak alanda iş kazası, ramak kala ve tehlikeli durum kaydı; kök neden ve düzeltici faaliyet; yükleniciye işe özel çalışma izni.'), seg, body);
 }
 
-// ===== 4 · Yatırımcı adayları ve 5 · arsa + kredi tek başvuru =====
+// ===== 4 · Yatırımcı adayları (v161: arsa + kredi başvurusu kaldırıldı; fabriq 13.12.2026 "kredi başvurusu bölge yönetimi ile ilgili değil") =====
 const LD_ST = [['ilgi', 'İlgi'], ['gorusme', 'Görüşme'], ['gezi', 'Bölge gezisi'], ['basvuru', 'Başvuru'], ['kayip', 'Kaybedildi']];
 const LD_SRC = ['Fuar', 'Telefon', 'İl yatırım vitrini', 'InvestPark', 'Büyükelçilik', 'Tavsiye'];
-const FN_BANKS = ['Banka A (örnek)', 'Banka B (örnek)', 'Sanayi kalkınma fonu (örnek)'];
-const FN_ST = { gonderildi: ['Bankaya gönderildi', 'ps-talep'], inceleme: ['Banka inceliyor', 'ps-devam'], onay: ['Kredi ön onayı', 'st-vacant'], red: ['Banka reddetti', 'as-fault'] };
 function ldS(z) {
-  const V = V8(z); if (V.leads) return V.leads;
-  const L = { leads: [], fin: [] };
+  const V = V8(z); if (V.leads) { if (V.leads.fin) delete V.leads.fin; return V.leads; }
+  const L = { leads: [] };
   [['Anatolia Tekstil (örnek)', 'Türkiye', 'Hazır giyim', 4500000, 12000, 'Fuar', 'gezi', 3], ['Shandong Pipe Co. (örnek)', 'Çin', 'Plastik boru', 8000000, 20000, 'Büyükelçilik', 'gorusme', -2], ['Almaty Foods (örnek)', 'Kazakistan', 'Gıda işleme', 2500000, 8000, 'InvestPark', 'ilgi', 5],
     ['Baltic Cable (örnek)', 'Letonya', 'Kablo ve pano', 6000000, 15000, 'Tavsiye', 'gorusme', 1], ['Seoul Parts (örnek)', 'Kore', 'Otomotiv yan sanayi', 12000000, 30000, 'Fuar', 'ilgi', -5], ['Yerel girişimci (örnek)', 'Özbekistan', 'Ambalaj', 900000, 4000, 'Telefon', 'basvuru', 10], ['Gulf Steel (örnek)', 'BAE', 'Metal yapı', 7000000, 18000, btEd() === 'op' ? 'Bölge sitesi' : 'İl yatırım vitrini', 'kayip', 0]]
     .forEach((x, i) => L.leads.push({ id: 'AY-' + (z.seq++), name: x[0], country: x[1], sector: x[2], size: x[3], area: x[4], src: x[5], stage: x[6], owner: 'Aziza Nazarova', next: x[6] === 'kayip' || x[6] === 'basvuru' ? null : addDays(x[7]), notes: [{ at: addDays(-12 - i), text: x[5] + ': ' + 'ilk temas' }].concat(i % 2 ? [{ at: addDays(-4), text: 'Elektrik ihtiyacı ve parsel seçenekleri gönderildi' }] : []), lostWhy: x[6] === 'kayip' ? 'Başka ülkede daha düşük enerji fiyatı' : '' }));
-  const inv = z.companies.filter(c => c.stage && c.stage !== 'tamam').slice(0, 2);
-  inv.forEach((c, i) => L.fin.push({ id: 'FN-' + (z.seq++), companyId: c.id, bank: FN_BANKS[i % FN_BANKS.length], amount: Math.round((c.investment || 1000000) * 0.6 / 10000) * 10000, purpose: 'Bina ve makine', status: i ? 'inceleme' : 'gonderildi', at: addDays(-6 + i), consent: true }));
   V.leads = L; return L;
 }
 const ldIdx = s => LD_ST.findIndex(x => x[0] === s);
 function leadsPage() {
   const z = Z(), L = ldS(z), w = can('leads', 'w'), late = L.leads.filter(l => l.next && l.next < todayS && l.stage !== 'kayip' && l.stage !== 'basvuru');
-  const [tab, seg] = v8seg('ldTab', [['huni', 'Aday hunisi'], ['aday', 'Adaylar', late.length], ['fin', 'Arsa + kredi başvuruları', L.fin.filter(f => f.status === 'gonderildi' || f.status === 'inceleme').length]]);
+  const [tab, seg] = v8seg('ldTab', [['huni', 'Aday hunisi'], ['aday', 'Adaylar', late.length]]);
   const add = async () => { const v = await formDialog('Yeni yatırımcı adayı', [{ key: 'name', label: 'Firma / kişi', required: true }, { key: 'country', label: 'Ülke', required: true }, { key: 'sector', label: 'Sektör', required: true }, { key: 'size', label: 'Tahmini yatırım (USD)', type: 'number' }, { key: 'area', label: 'İstenen alan (m²)', type: 'number' }, { key: 'src', label: 'Kaynak', type: 'select', options: (btEd() === 'op' ? LD_SRC.map(x => x === 'İl yatırım vitrini' ? 'Bölge sitesi' : x) : LD_SRC).map(x => ({ value: x, label: t(x) })) }, { key: 'next', label: 'Sonraki takip', type: 'date', value: addDays(7) }], { submit: 'Kaydet' }); if (!v) return;
     const l = { id: 'AY-' + (z.seq++), name: v.name, country: v.country, sector: v.sector, size: v.size || 0, area: v.area || 0, src: v.src, stage: 'ilgi', owner: S.person, next: v.next || null, notes: [], lostWhy: '' }; L.leads.unshift(l); audit('create', 'yatırımcı adayı ' + l.id, l.name, z.code); render(); };
   const note = async l => { const v = await formDialog(t('Görüşme notu') + ' · ' + l.name, [{ key: 'text', label: 'Not', type: 'textarea', required: true }, { key: 'next', label: 'Sonraki takip', type: 'date', value: addDays(7) }], { submit: 'Kaydet' }); if (!v) return; l.notes.unshift({ at: todayS, text: v.text }); l.next = v.next || null; audit('update', 'yatırımcı adayı ' + l.id, 'not', z.code); render(); };
@@ -13327,23 +13324,12 @@ function leadsPage() {
     body = h('div', null, h('div', { class: 'exk' }, exKpi('#1f7fb8', String(L.leads.filter(l => l.stage !== 'kayip' && l.stage !== 'basvuru').length), t('Takipteki aday')), exKpi('#2c8a7a', hokMoney(pipe), t('Adaylardaki tahmini yatırım')), exKpi(hokPc(conv * 2), '%' + conv, t('Başvuruya dönüşme oranı')), exKpi('#c0392b', String(late.length), t('Takibi geciken'))),
       h('div', { class: 'exbox' }, h('h4', null, 'Aday hunisi'), h('div', { class: 'v8fun' }, LD_ST.slice(0, 4).map((s, i) => h('div', null, h('span', null, s[1]), h('s', null, h('i', { style: 'width:' + Math.round(100 * cnt[i] / mx) + '%' })), h('b', { class: 'notr' }, String(cnt[i]))))), h('div', { class: 'small muted' }, t('Kaybedilen') + ': ' + cnt[4])),
       h('p', { class: 'exnote' }, t('Başvurudan önceki aşamayı da kayda alır: fuarda tanışılan, telefonla arayan, gezi isteyen her aday. Başvuru gelince kart başvuruya bağlanır; yatırım hedefi aday aşamasından izlenir.'))); }
-  else if (tab === 'aday') body = h('div', null, w ? h('div', { class: 'toolbar' }, h('button', { class: 'primary', onclick: add }, '+ Yeni aday')) : null,
+  else body = h('div', null, w ? h('div', { class: 'toolbar' }, h('button', { class: 'primary', onclick: add }, '+ Yeni aday')) : null,
     table([{ label: 'Aday', render: l => h('button', { type: 'button', class: 'exlink', onclick: () => show(l) }, t(l.name)) }, { label: 'Ülke · sektör', render: l => h('span', { class: 'small' }, l.country + ' · ' + l.sector) }, { label: 'Yatırım', render: l => money(l.size), num: true }, { label: 'Kaynak', render: l => t(l.src) }, { label: 'Aşama', render: l => badge(t(LD_ST[ldIdx(l.stage)][1]), l.stage === 'kayip' ? 'as-fault' : l.stage === 'basvuru' ? 'st-vacant' : 'ps-devam') },
       { label: 'Sonraki takip', render: l => l.next ? h('span', { class: 'mono small', style: l.next < todayS ? 'color:var(--bad);font-weight:700' : '' }, l.next) : '—' },
       { label: '', render: l => w && l.stage !== 'kayip' && l.stage !== 'basvuru' ? h('span', { class: 'toolbar nomargin' }, h('button', { onclick: () => note(l) }, 'Not ekle'), h('button', { class: 'primary', onclick: () => adv(l) }, t('İlerlet') + ' → ' + t(LD_ST[ldIdx(l.stage) + 1][1])), h('button', { onclick: () => lose(l) }, 'Kaybedildi')) : null }], L.leads.slice().sort((a, b) => ldIdx(a.stage === 'kayip' ? 'zz' : a.stage) - ldIdx(b.stage === 'kayip' ? 'zz' : b.stage)), 'Aday yok'));
-  else { const step = f => { f.status = { gonderildi: 'inceleme', inceleme: 'onay' }[f.status] || f.status; audit('update', 'finansman ' + f.id, t(FN_ST[f.status][0]), z.code); notify(z, 'Portal', f.companyId, t('Finansman başvurunuz') + ': ' + t(FN_ST[f.status][0])); render(); };
-    body = h('div', null, h('p', { class: 'muted small' }, 'Yatırımcı yer başvurusuyla birlikte kredi de ister; dosya izin verdiği bankaya ya da fona kurum masasından gider. Tahsis kararı ve kredi kararı aynı ekranda izlenir. Banka kararı bankanın kendi sürecidir; platform yalnız dosyayı taşır.'),
-      table([{ label: 'No', key: 'id', mono: true }, { label: 'Yatırımcı', render: f => h('span', { class: 'notr' }, v8nm(z, f.companyId)) }, { label: 'Banka / fon', render: f => t(f.bank) }, { label: 'Tutar', render: f => money(f.amount), num: true }, { label: 'Amaç', key: 'purpose' }, { label: 'Yer başvurusu', render: f => { const c = coOf(z, f.companyId); return c && c.stage ? h('span', { class: 'small' }, (STAGES.find(s => s.key === c.stage) || {}).label || c.stage) : '—'; } },
-        { label: 'Kredi durumu', render: f => v8st(FN_ST, f.status) }, { label: '', render: f => can('leads', 'w') && (f.status === 'gonderildi' || f.status === 'inceleme') ? h('button', { onclick: () => step(f) }, 'Banka yanıtını işle (simülasyon)') : null }], L.fin, 'Finansman başvurusu yok')); }
-  return h('div', null, opHead('Yatırımcı adayları', 'Başvurudan önceki aşama: ilgi, görüşme, bölge gezisi. Her adayın notu, sonraki takip tarihi ve kaynağı kayıtlı; arsa ile birlikte kredi isteyen yatırımcının dosyası bankaya da gider.'), seg, body);
+  return h('div', null, opHead('Yatırımcı adayları', 'Başvurudan önceki aşama: ilgi, görüşme, bölge gezisi. Her adayın notu, sonraki takip tarihi ve kaynağı kayıtlı.'), seg, body);
 }
-{ const _iv = PAGES.invest; if (_iv) PAGES.invest = function () { const v = _iv.apply(this, arguments);
-  try { const z = Z(), u = invUser(), c = u && u.companyId ? coOf(z, u.companyId) : null; if (!c) return v; const L = ldS(z), f = L.fin.find(x => x.companyId === c.id);
-    const ask = async () => { const r = await formDialog(t('Arsa ile birlikte kredi de istiyorum'), [{ key: 'bank', label: 'Banka / fon', type: 'select', options: FN_BANKS.map(b => ({ value: b, label: b })) }, { key: 'amount', label: 'Kredi tutarı (USD)', type: 'number', required: true, value: Math.round((c.investment || 1000000) * 0.6 / 10000) * 10000 }, { key: 'purpose', label: 'Amaç', value: 'Bina ve makine' }, { key: 'ok', label: 'Başvuru dosyamın bankaya gönderilmesine izin veriyorum', type: 'select', required: true, options: [{ value: '', label: t('Seçin') }, { value: '1', label: t('Evet, izin veriyorum') }] }], { submit: 'Gönder' }); if (!r) return;
-      L.fin.unshift({ id: 'FN-' + (z.seq++), companyId: c.id, bank: r.bank, amount: r.amount, purpose: r.purpose || '', status: 'gonderildi', at: todayS, consent: true }); audit('create', 'finansman başvurusu', c.name + ' · ' + r.bank + ' · ' + money(r.amount), z.code); toast(t('Dosyanız bankaya gönderildi; yanıt bu ekrana düşer.'), 'ok'); render(); };
-    v.appendChild(h('div', { class: 'oppanel', style: 'margin-top:1rem' }, h('h4', null, 'Finansman: arsa + kredi tek başvuru'), f ? kvList([['Banka / fon', f.bank], ['Tutar', money(f.amount)], ['Durum', t(FN_ST[f.status][0])], ['Gönderim', f.at]])
-      : [h('p', { class: 'small muted' }, 'Yer başvurunuzla birlikte kredi de isteyebilirsiniz. Dosyanız izin verdiğiniz bankaya gider; tahsis ve kredi kararını aynı ekranda izlersiniz.'), h('div', { class: 'toolbar' }, h('button', { class: 'primary', onclick: ask }, 'Kredi de istiyorum'))])); } catch (e) { if (window.console) console.warn('v8 fin', e); }
-  return v; }; }
 
 // ===== 7 · Tadilat, ek yapı ve uygunluk yazısı; dijital kılavuz =====
 const AL_K = { tadilat: ['Tadilat', 10], ekbina: ['Ek bina / yapı', 15], tabela: ['Tabela ve cephe', 5], kapasite: ['Kapasite artırımı', 10], uygunluk: ['Uygunluk yazısı (banka, kredi, ruhsat için)', 3] };
@@ -19050,6 +19036,19 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
   ].join('\n');
   document.head.appendChild(css);
 }
+// ===== v161 · 13.12.2026 · Kredi başvurusu bölge yönetiminden çıktı (fabriq: "kredi başvurusu bölge yönetimi ile ilgili değil") =====
+// Yatırımcı adaylarındaki "Arsa + kredi başvuruları" sekmesi, yatırımcının "Kredi de istiyorum" paneli ve Demo Bank'a "Yatırım kredisi ön değerlendirme" işlemi kaldırıldı. Kayıtlı veride bir kez temizlenir (db.v161kredi).
+function v161Migrate(db) { try {
+  if (!db || !db.zones || db.v161kredi) return;
+  Object.keys(db.zones).forEach(k => { const z = db.zones[k]; if (!z) return;
+    if (z.v8 && z.v8.leads && z.v8.leads.fin) delete z.v8.leads.fin;
+    if (Array.isArray(z.links)) z.links = z.links.filter(r => !(r.org === 'banka' && r.type === 1));
+    if (Array.isArray(z.integLog)) z.integLog = z.integLog.filter(r => String(r.text || '').indexOf('Yatırım kredisi ön değerlendirme') < 0); });
+  if (S.ldTab === 'fin') S.ldTab = 'huni';
+  db.v161kredi = 1;
+} catch (e) { /* sessiz */ } }
+try { v161Migrate(S.db); } catch (e) { /* sessiz */ }
+{ const _dl161 = doLogin; doLogin = function (un, pw) { try { v161Migrate(S.db); } catch (x) { /* sessiz */ } const e = _dl161(un, pw); try { v161Migrate(S.db); } catch (x) { /* sessiz */ } return e; }; }
 // Önizleme kopyası: AK_PREVIEW = 'kullanıcı~sayfa' tanımlıysa doğrudan o ekranla açılır
 try { if (typeof AK_PREVIEW === 'string' && !(((window.location && window.location.hash) || '').replace(/^#/, ''))) { const pv = AK_PREVIEW.split('~'), cur = S.userId && S.db.users.find(u => u.id === S.userId);
     if (!cur || cur.username !== pv[0]) { if (S.userId) logout(); doLogin(pv[0], DEMO_PASS); }
