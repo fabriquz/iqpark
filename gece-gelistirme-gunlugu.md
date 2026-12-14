@@ -770,3 +770,11 @@ fabriq: "firma her zaman sistemden haber vermez telefonla arar acil durumlarda, 
 - Blok iqpark/dayanak-v167/ (dayanak-blok.js, build.py). Test: telefon zorunluluğu, 7 formda dayanak kaydı, firma portalı; bağ taraması 43 hesap 644 sayfa 6066 tıklama sayfa hatası 0, yeni yönlendirme 0; menü denetimi fark yok. Ekran: ekranlar/162-telefonla-acil-ariza.png, 163-is-emri-dayanak.png, 164-yeni-is-emri-dayanak-formu.png
 - Ana artifact 1797237433-1087 (taban v166 1797236715-5548); önizleme https://claude.ai/artifact/LF8LKCiS9KzezQETh1R9CT (operasyon.e › Arıza ve talepler).
 - 14.12.2026 (Taşkent 13:38): Vercel main 8aba508 (Deployment has completed). v167 canlıda.
+
+## v168 · 14.12.2026 · Sade üst menü: firmalar ve operasyon üstte, iç işler solda
+fabriq: "7 numara finans bölgenin iç işidir. firmalarla ilgili olanlar çok görünür bir yerde olmalı" ve "üst menüyü daha sade hale getir. bölgenin iç işleri ve yönetim mevzuları sol menüde, firmalar ve bölge operasyonları üstte" (kart: "Bu düzenle uygula").
+- Üst akış 7 adımdan 4'e: Yatırım (aday, başvuru, Tek Durak Ofis, parsel, kiralama, sözleşme), Firmalar (firma listesi, yerleşim, inşaat, firma talepleri, aidat ve hizmet bedelleri, teminat mektupları), İşletme (değişmedi), Hizmetler (duyuru, ortak tesis, gelir noktaları, dış ticaret, istihdam, yeşil dönüşüm).
+- Sol menüde yeni grup "Bölge müdürlüğü" (işletmeci şirkette "Şirket yönetimi"): Müdürlük, Yönetim kurulu, Bölge gelir-gider, Satınalma ve ihale, İşe alım, Basın ve halkla ilişkiler; işletmecide şirket muhasebesi sayfaları. Kayıtlar'da harita ve evraklar kaldı, Raporlar'da raporlar.
+- Teminat mektupları satınalma sekmesinden ayrıldı (YP_MERGE), Firmalar'da ayrı giriş. Firma hesaplarının menüsü ve telefon görünümü değişmedi.
+- Akış kataloğu (AK_ZONE, AK_MUD) build.py ile akis bloğunda; blok iqpark/ustmenu-v168/. Test: 43 hesap menü denetimi kayıp yok, hesap başı ulaşılan sayfa kümesi v167 ile aynı; 13 hesapta 264 menü sayfası hata 0. Ekran: ekranlar/165-ust-menu-firmalar.png, 166-sol-bolge-mudurlugu.png
+- Ana artifact 1797240286-2051 (taban v167 1797237433-1087); önizleme https://claude.ai/artifact/GEuQBu6WUDHrhcpsJjsDg9 (saha.e › Pano).

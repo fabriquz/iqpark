@@ -18763,13 +18763,10 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
 {
   // Adım: n ad, i simge, c renk, it girişler. Giriş: k sayfa, m birlikte sayılan sekmeler (yoksa YP_MERGE seti), l giriş adı (yalnız k görünürken)
   const AK_ZONE = [
-    { n: 'Yatırımcı', i: 'target', c: '#7a5bd0', it: [{ k: 'leads' }, { k: 'applications' }, { k: 'tdo' }, { k: 'incentives' }] },
-    { n: 'Parsel', i: 'layers', c: '#c27a2c', it: [{ k: 'parcels' }, { k: 'pdz' }, { k: 'lease' }, { k: 'contracts' }] },
-    { n: 'Yerleşim', i: 'building', c: '#cf4f6c', it: [{ k: 'onboarding' }, { k: 'cproj' }, { k: 'ruhsat' }, { k: 'inspsite' }] },
+    { n: 'Yatırım', i: 'target', c: '#7a5bd0', it: [{ k: 'leads' }, { k: 'applications' }, { k: 'tdo' }, { k: 'incentives' }, { k: 'parcels' }, { k: 'pdz' }, { k: 'lease' }, { k: 'contracts' }] },
+    { n: 'Firmalar', i: 'users', c: '#cf4f6c', it: [{ k: 'companies', l: 'Firma listesi' }, { k: 'onboarding' }, { k: 'cproj' }, { k: 'ruhsat' }, { k: 'inspsite' }, { k: 'requests' }, { k: 'musteri' }, { k: 'dues' }, { k: 'billing' }, { k: 'guar' }] },
     { n: 'İşletme', i: 'wrench', c: '#3f8f3a', it: [{ k: 'faults', l: 'Arıza ve bakım' }, { k: 'dispatch' }, { k: 'permits' }, { k: 'ohs' }, { k: 'gate' }, { k: 'scada' }, { k: 'emerg' }, { k: 'digital' }, { k: 'energy' }] },
-    { n: 'Hizmetler', i: 'headset', c: '#d4612f', it: [{ k: 'requests' }, { k: 'musteri' }, { k: 'announce' }, { k: 'share' }, { k: 'ext' }, { k: 'ortak' }, { k: 'halkla' }] },
-    { n: 'Gelişim', i: 'rocket', c: '#2f72c4', it: [{ k: 'trade' }, { k: 'jobs' }, { k: 'egitim' }, { k: 'dijdon' }, { k: 'yesil' }] },
-    { n: 'Finans', i: 'coins', c: '#23877a', it: [{ k: 'zfin' }, { k: 'dues' }, { k: 'billing' }, { k: 'gelirnok' }, { k: 'procure' }, { k: 'co_home' }, { k: 'co_gl' }, { k: 'co_bud' }, { k: 'co_tax' }, { k: 'co_hr' }, { k: 'co_corp' }, { k: 'hr' }] }
+    { n: 'Hizmetler', i: 'headset', c: '#d4612f', it: [{ k: 'announce' }, { k: 'ortak' }, { k: 'gelirnok' }, { k: 'share' }, { k: 'ext' }, { k: 'trade' }, { k: 'jobs' }, { k: 'egitim' }, { k: 'dijdon' }, { k: 'yesil' }] }
   ];
   const AK_FIRM = [
     { n: 'Yatırım', i: 'target', c: '#7a5bd0', it: [{ k: 'invest' }] },
@@ -18782,7 +18779,10 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
   const AK_FIRM_ROLES = ['company', 'investor', 'contractor', 'co_staff'];
   // Sol menü
   const AK_REC = [{ k: 'companies' }, { k: 'map', l: 'Harita ve varlıklar' }, { k: 'ebys', m: ['ebys'] }, { k: 'mycompany' }, { k: 'mydocs' }, { k: 'myusers' }, { k: 'tenants' }, { k: 'partner' }];
-  const AK_REP = [{ k: 'reports', m: ['reports'] }, { k: 'board' }, { k: 'mudurluk' }, { k: 'consolidated' }, { k: 'zonecards' }];
+  const AK_REP = [{ k: 'reports', m: ['reports'] }, { k: 'consolidated' }, { k: 'zonecards' }];
+  // Bölgenin iç işi ve yönetimi (v168)
+  const AK_MUD = [{ k: 'mudurluk' }, { k: 'board' }, { k: 'zfin' }, { k: 'procure' }, { k: 'co_home' }, { k: 'co_gl' }, { k: 'co_bud' }, { k: 'co_tax' }, { k: 'co_hr' }, { k: 'co_corp' }, { k: 'hr' }, { k: 'isealim' }, { k: 'halkla' }];
+  const akMudName = () => (S.role === 'operator' || /^co_/.test(S.role || '')) ? 'Şirket yönetimi' : 'Bölge müdürlüğü';
   const AK_SET = { k: 'users', l: 'Ayarlar' }, AK_WEB = { k: 'site' };
   const AK_SKIP = ['home', 'sim', 'gplan', 'zincir'];
 
@@ -18824,16 +18824,17 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
     if (home) { home.on = home.keys.indexOf(S.page) >= 0; home.cnt = home.keys.reduce((a, x) => a + akCnt(x), 0); home.keys.forEach(k => { used[k] = 1; }); }
     steps.forEach(st => { st.it = st.it.map(take).filter(Boolean); st.on = st.it.some(r => r.on); st.cnt = st.it.reduce((a, r) => a + r.cnt, 0); });
     const S2 = steps.filter(st => st.it.length);
+    const mud = AK_MUD.map(sp => take(akRes(sp, V))).filter(Boolean);
     const rec = AK_REC.map(sp => take(akRes(sp, V))).filter(Boolean), rep = AK_REP.map(sp => take(akRes(sp, V))).filter(Boolean);
     const web = take(akRes(AK_WEB, V)), set = take(akRes(AK_SET, V));
     const gp = V.indexOf('gplan') >= 0 ? { k: 'gplan', keys: ['gplan'], l: 'Günlük plan', on: S.page === 'gplan' } : null;
     const sim = V.indexOf('sim') >= 0 ? { k: 'sim', keys: ['sim'], l: akLbl('sim'), on: S.page === 'sim' } : null;
     // Kataloğa girmeyen görünür sayfalar kaybolmasın
     const known = {}; [AK_ZONE, AK_FIRM].forEach(C => C.forEach(st => st.it.forEach(sp => akAll(sp).forEach(k => { known[k] = 1; }))));
-    AK_REC.concat(AK_REP, [AK_SET, AK_WEB]).forEach(sp => akAll(sp).forEach(k => { known[k] = 1; }));
+    AK_REC.concat(AK_REP, AK_MUD, [AK_SET, AK_WEB]).forEach(sp => akAll(sp).forEach(k => { known[k] = 1; }));
     const rest = V.filter(k => !used[k] && AK_SKIP.indexOf(k) < 0 && !(YP_KEY2M[k] && YP_KEY2M[k].some(x => used[x])));
     rest.forEach(k => { const r = take(akRes({ k }, V)); if (r) rec.push(r); });
-    return { firm, home, gp, steps: S2, rec, rep, web, set, sim, unknown: rest.filter(k => !known[k]) };
+    return { firm, home, gp, steps: S2, mud, rec, rep, web, set, sim, unknown: rest.filter(k => !known[k]) };
   }
   const akGo = k => { S.page = k; S.sel = null; S.akOpen = null; render(); };
 
@@ -18854,8 +18855,8 @@ try { const pg = ((window.location && window.location.hash) || '').split('~')[1]
     const nav = h('nav', { class: 'snav aknav', 'aria-label': 'Ana menü' },
       M.home ? akItem(M.home, M.home.i) : null,
       M.gp ? akItem(M.gp, 'gplan') : null,
-      (M.home || M.gp) && (M.rec.length || M.rep.length || M.web || M.set) ? h('div', { class: 'aksep', role: 'separator' }) : null,
-      akGroup('rec', 'Kayıtlar', 'cabinet', M.rec), akGroup('rep', 'Raporlar', 'chart', M.rep),
+      (M.home || M.gp) && (M.mud.length || M.rec.length || M.rep.length || M.web || M.set) ? h('div', { class: 'aksep', role: 'separator' }) : null,
+      akGroup('mud', akMudName(), NAV_ICON.mudurluk || 'scale', M.mud), akGroup('rec', 'Kayıtlar', 'cabinet', M.rec), akGroup('rep', 'Raporlar', 'chart', M.rep),
       M.web ? akItem(M.web, NAV_ICON.site || 'globe') : null, M.set ? akItem(M.set, 'sliders') : null);
     nav._akModel = M;
     return nav;
@@ -19647,6 +19648,22 @@ ${W} .shell .sidebar .sname span, ${W} .shell .sidebar .suser .iconbtn { color: 
     'Bildiriminiz kayda alındı': ['Your report has been recorded', 'Ваше сообщение зарегистрировано', 'Xabaringiz qayd etildi'], 'Telefonla ve diğer kanallardan bildirdiğiniz arızalar': ['Faults you reported by phone and other channels', 'Аварии, о которых вы сообщили по телефону и другим каналам', 'Telefon va boshqa kanallar orqali bildirgan nosozliklaringiz'],
     'vardiya amiri': ['shift supervisor', 'начальник смены', 'smena boshligʻi'], 'kaydı alan:': ['taken by:', 'принял:', 'qabul qilgan:']
   }; Object.keys(TR167).forEach(k => { if (!I18N[k]) I18N[k] = TR167[k]; });
+}
+
+// ===== v168 · Üst menü sade: firmalar ve bölge operasyonu üstte, iç işler ve yönetim solda (fabriq, 14.12.2026, kart: "Bu düzenle uygula") =====
+// Üst akış 4 adım: Yatırım, Firmalar, İşletme, Hizmetler. Bölgenin iç işi (müdürlük, yönetim kurulu, bölge gelir-gider, satınalma, işe alım,
+// basın) sol menüde "Bölge müdürlüğü" (işletmeci şirkette "Şirket yönetimi") grubunda. Teminat mektupları satınalmadan ayrılıp Firmalar'a geçti.
+// Katalog akis bloğunda (AK_ZONE, AK_MUD); bu blok yalnız birleşen sekme setini ve çevirileri düzeltir.
+{
+  { const m = YP_MERGE.find(x => x.indexOf('guar') >= 0 && x.indexOf('procure') >= 0); if (m) { m.splice(m.indexOf('guar'), 1); if (YP_KEY2M.guar === m) delete YP_KEY2M.guar; } }
+  const TR168 = {
+    'Firmalar': ['Companies', 'Компании', 'Kompaniyalar'],
+    'Firma listesi': ['Company list', 'Список компаний', 'Kompaniyalar roʻyxati'],
+    'Bölge müdürlüğü': ['Zone directorate', 'Дирекция зоны', 'Hudud direksiyasi'],
+    'Şirket yönetimi': ['Company management', 'Управление компанией', 'Kompaniya boshqaruvi'],
+    'Yatırım': ['Investment', 'Инвестиции', 'Investitsiya']
+  };
+  Object.keys(TR168).forEach(k => { if (!I18N[k]) I18N[k] = TR168[k]; }); if (typeof TC !== 'undefined' && TC.clear) TC.clear();
 }
 
 fbInit();
