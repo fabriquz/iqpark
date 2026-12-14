@@ -743,3 +743,12 @@ fabriq: "bölge yönetimine para gelmez mi, gitmez mi, İK işe insan almaz mı"
 - Yönetim kurulu örneğindeki teşvik kararı ve gündemi aidat borcuna çevrildi (v164Migrate).
 - Blok: iqpark/para-ik-v164/ (para-ik-blok.js, mudurluk-blok.js, build.py). Tarama: 43 hesap, 644 sayfa, 6013 tıklama, hata 0; menü denetimi kayıp yok.
 - Ana artifact 1797189655-ce0d; önizleme https://claude.ai/artifact/GCU9YQo3oyiSAXwjwPaHg6 (saha.e › Müdürlük).
+- 13.12.2026 (Taşkent 00:23): Vercel main ab6dea9 (Deployment has completed). v164 canlıda (iqpark-ashen.vercel.app).
+
+## v165 · 14.12.2026 · İşletme adımı: kapanış onayı ve aylık işletme raporu
+fabriq: "işletme bölümündeki işleri kim açıyor kim kapatıyor kim takip ediyor" sonrası kart: "Üçünü de yap".
+- Arıza "Çözüldü olarak kapat" artık iş emri onayına bağlı (`faultCloseBtn`): iş emri açıksa operasyon merkezi "Çözüldü, onaya gönder" der (iş emri onay bekliyor), mühendis ya da bölge müdürü onaylar; iş emri yoksa "İş emri olmadan kapat" gerekçe ister (uzaktan giderildi, asılsız, dağıtım şirketi, mükerrer).
+- Onay akışlarından "İşyeri açma ruhsatı" ve "Teşvik uyum raporu" çıktı (kayıtlı veride de, doLogin'de).
+- Yeni dönem raporu "Aylık işletme raporu" (`r_isletme`): operasyon merkezi hazırlar, bölge müdürü onaylar; arıza, iş emri, kazı izni, İSG, giriş, acil durum özeti.
+- Blok iqpark/isletme-v165/. Tarama: 43 hesap, 644 sayfa, 6015 tıklama, hata 0; menü kaybı yok.
+- Ana artifact 1797230269-b1c0; önizleme https://claude.ai/artifact/NSLT8yVdGRVwBHEyvEcHma (operasyon.e › Arıza ve talepler).
