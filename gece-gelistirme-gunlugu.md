@@ -752,3 +752,20 @@ fabriq: "işletme bölümündeki işleri kim açıyor kim kapatıyor kim takip e
 - Yeni dönem raporu "Aylık işletme raporu" (`r_isletme`): operasyon merkezi hazırlar, bölge müdürü onaylar; arıza, iş emri, kazı izni, İSG, giriş, acil durum özeti.
 - Blok iqpark/isletme-v165/. Tarama: 43 hesap, 644 sayfa, 6015 tıklama, hata 0; menü kaybı yok.
 - Ana artifact 1797230269-b1c0; önizleme https://claude.ai/artifact/NSLT8yVdGRVwBHEyvEcHma (operasyon.e › Arıza ve talepler).
+- 14.12.2026 (Taşkent 11:40): Vercel main b81103c (Deployment has completed). v165 canlıda.
+
+## v166 · 14.12.2026 · Sol menü lacivert, üst bölüm açık mavi
+fabriq: "sol ve üst menü bölümünü biraz farklı renkte mi göstersen". İki önizleme (A açık mavi WnN5ikXoohyRbRmyNyNKjG, B lacivert 5M9CLSZnK7DsQqhKpn6Q1n); kart: "B: Lacivert sol menü".
+- Sol menü giriş ekranındaki lacivert (#164466 → #0b2843), yazılar açık, seçili satır yarı saydam beyaz; sayfa çubuğu ve iş akışı açık mavi bant (#e6f0f8 / #eaf3fa); içerik zemini düz #f8fbfd.
+- Yalnız açık tema ve masaüstü (min-width 961px); telefon ve koyu tema değişmedi. Blok iqpark/renk-v166/renk-blok.js (`RK_SECENEK`), build.py.
+- Kontrol: saha.e, isletmeci, firma.e panoları ve giriş ekranı, sayfa hatası 0. Ekran: ekranlar/166c-lacivert-sol-menu-yayinda.png
+- Ana artifact 1797236715-5548 (taban v165 1797230269-b1c0). Vercel main 801fe4e (Deployment has completed), canlıda.
+
+## v167 · 14.12.2026 · Telefonla gelen acil arıza ve her işin dayanağı
+fabriq: "firma her zaman sistemden haber vermez telefonla arar acil durumlarda, bu da sisteme girilmeli. neye istinaden iş emri açıldığı belli olmalı" (kart: İkisini de yap) ve "diğer yapılacak işlerde de dayanak olmalı".
+- Yeni arıza formu: kanal Telefon ise arayan kişi ve telefon zorunlu, arama saati (kayıt saati olur), öncelik Normal / "Acil: can veya mal güvenliği". Kaydı alan otomatik yazılır, firmaya portal bildirimi gider, kayıt izine girer.
+- Arıza listesinde Kanal sütununda Acil rozeti, arayan, telefon, kaydı alan; açık acil arızalar en üstte. Yeni bildirim kuralı "Acil arıza bildirimi" (operasyon, mühendis, bölge müdürü). Firma portalında "Telefonla ve diğer kanallardan bildirdiğiniz arızalar" tablosu.
+- Dayanak: iş emri, kazı izni, çalışma izni, satınalma talebi, iç talimat, duyuru ve acil durum ilanı formlarında "Dayanak" (arıza, talep, iş emri, bakım planı, kazı izni, müdürlük kararı, YK kararı, iç talimat, proje, alarm, sayaç, dijital, hizmet, tatbikat, elle) + "Dayanak kaydı" + açıklama. Elle/alarm/tatbikat en az 10 karakter açıklama ister. Kayıt listelerinde numaranın altında "Dayanak: …" satırı, tıklanınca o kayda gider (görme yetkisi varsa).
+- Eski iş emirlerine dayanak türetildi (arıza, talep, bakım, alarm, sayaç, dijital, hizmet); AR-101 örnek telefon kaydı (v167Migrate, `db.v167flag`). Veri `z.dy[id]`.
+- Blok iqpark/dayanak-v167/ (dayanak-blok.js, build.py). Test: telefon zorunluluğu, 7 formda dayanak kaydı, firma portalı; bağ taraması 43 hesap 644 sayfa 6066 tıklama sayfa hatası 0, yeni yönlendirme 0; menü denetimi fark yok. Ekran: ekranlar/162-telefonla-acil-ariza.png, 163-is-emri-dayanak.png, 164-yeni-is-emri-dayanak-formu.png
+- Ana artifact 1797237433-1087 (taban v166 1797236715-5548); önizleme https://claude.ai/artifact/LF8LKCiS9KzezQETh1R9CT (operasyon.e › Arıza ve talepler).
