@@ -778,3 +778,4 @@ fabriq: "7 numara finans bölgenin iç işidir. firmalarla ilgili olanlar çok g
 - Teminat mektupları satınalma sekmesinden ayrıldı (YP_MERGE), Firmalar'da ayrı giriş. Firma hesaplarının menüsü ve telefon görünümü değişmedi.
 - Akış kataloğu (AK_ZONE, AK_MUD) build.py ile akis bloğunda; blok iqpark/ustmenu-v168/. Test: 43 hesap menü denetimi kayıp yok, hesap başı ulaşılan sayfa kümesi v167 ile aynı; 13 hesapta 264 menü sayfası hata 0. Ekran: ekranlar/165-ust-menu-firmalar.png, 166-sol-bolge-mudurlugu.png
 - Ana artifact 1797240286-2051 (taban v167 1797237433-1087); önizleme https://claude.ai/artifact/GEuQBu6WUDHrhcpsJjsDg9 (saha.e › Pano).
+- 14.12.2026 (Taşkent 14:26): Vercel main cfc61f2 (Deployment has completed). v168 canlıda.
