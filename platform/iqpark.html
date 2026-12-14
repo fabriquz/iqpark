@@ -19468,6 +19468,51 @@ function faultCloseBtn(z, f) {
   }; Object.keys(TR165).forEach(k => { if (!I18N[k]) I18N[k] = TR165[k]; });
 }
 
+const RK_SECENEK = 'B';
+// ===== v166 Menü renkleri: sol menü ve üst bölüm (sayfa çubuğu + iş akışı) içerikten ayrı renkte. Yalnız açık tema ve masaüstü (telefon ve koyu tema değişmez) =====
+{ const RK_OPT = typeof RK_SECENEK === 'string' ? RK_SECENEK : 'B';
+  const W = 'html:not([data-theme="dark"])';
+  // Ortak: üst bölüm açık buz mavisi bant, içerik zemini düz ve açık
+  const ortak = `
+${W} body { background-image: none; background-color: #f8fbfd; }
+${W} .pagebar { background: #e6f0f8; border-bottom: 1px solid #cfe0ee; -webkit-backdrop-filter: none; backdrop-filter: none; }
+${W} .akbar { background: #eaf3fa; border-color: #cfe0ee; box-shadow: 0 6px 18px -14px rgba(20,60,100,.30); }
+${W} .akstep.open { background: #ffffff; }
+${W} .pagebar .crumbs .zname { color: #2b4558; }`;
+  const A = `
+${W} .shell .sidebar { background: #e6f0f8; border-right: 1px solid #cfe0ee; -webkit-backdrop-filter: none; backdrop-filter: none; }
+${W} .shell .sidebar .sbrand { border-bottom-color: #cfe0ee; }
+${W} .shell .sidebar .nitem:hover { background: rgba(255,255,255,.65); }
+${W} .shell .sidebar .nitem.on { background: #ffffff; color: var(--accent); box-shadow: 0 1px 3px rgba(20,60,95,.10); }
+${W} .shell .sidebar .aksep { background: #cfe0ee; }
+${W} .shell .sidebar .mbfoot, ${W} .shell .sidebar .aksubs { border-color: #cfe0ee; }`;
+  const B = `
+${W} .shell .sidebar { background: linear-gradient(180deg, #164466 0%, #0f3352 55%, #0b2843 100%); color: #dbe9f4; border-right: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+${W} .shell .sidebar .sbrand { border-bottom-color: rgba(255,255,255,.12); }
+${W} .shell .sidebar .sbrand b { color: #ffffff; }
+${W} .shell .sidebar .sbrand span { color: #9dbad0; }
+${W} .shell .sidebar .sbrand .logo { --logo-eye: #0f3352; }
+${W} .shell .sidebar .nitem { color: #d3e4f1; }
+${W} .shell .sidebar .nitem .ico, ${W} .shell .sidebar .nitem > svg.ico { color: #8fb6d2; }
+${W} .shell .sidebar .nitem:hover { background: rgba(255,255,255,.08); color: #ffffff; }
+${W} .shell .sidebar .nitem:hover .ico { color: #cfe6f6; }
+${W} .shell .sidebar .nitem.on { background: rgba(255,255,255,.16); color: #ffffff; font-weight: 600; }
+${W} .shell .sidebar .nitem.on .ico, ${W} .shell .sidebar .nitem.on > svg.ico { color: #8fd0f7; }
+${W} .shell .sidebar .nlabel, ${W} .shell .sidebar .ncount { color: #9dbad0; }
+${W} .shell .sidebar hr, ${W} .shell .sidebar .nsep { border-color: rgba(255,255,255,.12); background: rgba(255,255,255,.12); }
+${W} .shell .sidebar .aksep { background: rgba(255,255,255,.12); }
+${W} .shell .sidebar .mbfoot, ${W} .shell .sidebar .aksubs { border-color: rgba(255,255,255,.14); }
+${W} .shell .sidebar .mbfoot .nitem { color: #b9d0e1; }
+${W} .shell .sidebar .mbfoot .nitem.on, ${W} .shell .sidebar .akhead.onp { color: #ffffff; }
+${W} .shell .sidebar .npill { background: #2f8fd0; color: #ffffff; }
+${W} .shell .sidebar .snav { scrollbar-color: rgba(255,255,255,.2) transparent; }
+${W} .shell .sidebar .suser { border-top-color: rgba(255,255,255,.12); }
+${W} .shell .sidebar .sname b { color: #ffffff; }
+${W} .shell .sidebar .sname span, ${W} .shell .sidebar .suser .iconbtn { color: #9dbad0; }`;
+  const css = document.createElement('style'); css.id = 'renk-menu';
+  css.textContent = '@media (min-width: 961px) {' + ortak + (RK_OPT === 'A' ? A : B) + '\n}';
+  (document.body || document.head).appendChild(css); }
+
 fbInit();
 applyDocLang();
 render();
