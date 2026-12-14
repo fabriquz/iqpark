@@ -769,3 +769,4 @@ fabriq: "firma her zaman sistemden haber vermez telefonla arar acil durumlarda, 
 - Eski iş emirlerine dayanak türetildi (arıza, talep, bakım, alarm, sayaç, dijital, hizmet); AR-101 örnek telefon kaydı (v167Migrate, `db.v167flag`). Veri `z.dy[id]`.
 - Blok iqpark/dayanak-v167/ (dayanak-blok.js, build.py). Test: telefon zorunluluğu, 7 formda dayanak kaydı, firma portalı; bağ taraması 43 hesap 644 sayfa 6066 tıklama sayfa hatası 0, yeni yönlendirme 0; menü denetimi fark yok. Ekran: ekranlar/162-telefonla-acil-ariza.png, 163-is-emri-dayanak.png, 164-yeni-is-emri-dayanak-formu.png
 - Ana artifact 1797237433-1087 (taban v166 1797236715-5548); önizleme https://claude.ai/artifact/LF8LKCiS9KzezQETh1R9CT (operasyon.e › Arıza ve talepler).
+- 14.12.2026 (Taşkent 13:38): Vercel main 8aba508 (Deployment has completed). v167 canlıda.
