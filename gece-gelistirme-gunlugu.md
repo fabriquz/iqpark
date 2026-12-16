@@ -789,3 +789,4 @@ fabriq (e-OSB 30 madde karşılaştırmasından sonra): "olmayanları koy, çık
 - Yetkiler V169_P (bölge müdürü rwa; hukuk, satınalma, operasyon, çevre, mühendis, BT, finans, ilişki birimleri kendi işinde). Çeviri TR169 (en/ru/uz).
 - Blok iqpark/eosb-v169/ (eosb-blok.js, eosb-ceviri.js, build.py, onizleme/, ekranlar/). Test: 43 hesap menü denetimi kayıp yok; 8 ekranın 23 sekmesinde 141 tıklama, form doldur-gönder, sayfa hatası 0; İngilizce taramada yeni metin kalmadı.
 - Ana artifact 1797419488-c0b1 (taban v168 1797240286-2051). Önizlemeler (saha.e): Kişisel veriler WQZLaPZ5856eML8aFYDePy, Depo KYoNAZyemFEwpTNyEN3kSN, İdari J2Vn697HhstVPD6yvzLhFh, Güvenlik AUsSHueDLBAjLEiuoz5qSU, Hukuk 1pyhgJuU5R8dWcth8WS3tV, Laboratuvar BJbZduAxCkng4gZnaULBM7, Atık su 8B7Ty4WvtskLPwC3zoSt9S, Ruhsat DJ9wLh8bPzwk7EdfWXHPkE.
+- 16.12.2026 (Taşkent 16:13): Vercel main cd30330 (Deployment has completed). v169 canlıda.
