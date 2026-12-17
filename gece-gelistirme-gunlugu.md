@@ -790,3 +790,14 @@ fabriq (e-OSB 30 madde karşılaştırmasından sonra): "olmayanları koy, çık
 - Blok iqpark/eosb-v169/ (eosb-blok.js, eosb-ceviri.js, build.py, onizleme/, ekranlar/). Test: 43 hesap menü denetimi kayıp yok; 8 ekranın 23 sekmesinde 141 tıklama, form doldur-gönder, sayfa hatası 0; İngilizce taramada yeni metin kalmadı.
 - Ana artifact 1797419488-c0b1 (taban v168 1797240286-2051). Önizlemeler (saha.e): Kişisel veriler WQZLaPZ5856eML8aFYDePy, Depo KYoNAZyemFEwpTNyEN3kSN, İdari J2Vn697HhstVPD6yvzLhFh, Güvenlik AUsSHueDLBAjLEiuoz5qSU, Hukuk 1pyhgJuU5R8dWcth8WS3tV, Laboratuvar BJbZduAxCkng4gZnaULBM7, Atık su 8B7Ty4WvtskLPwC3zoSt9S, Ruhsat DJ9wLh8bPzwk7EdfWXHPkE.
 - 16.12.2026 (Taşkent 16:13): Vercel main cd30330 (Deployment has completed). v169 canlıda.
+
+## v170 · 17.12.2026 · Yönetim kurulu: üyeler, gündeme görüş, konu geçmişi, denetim kurulu
+fabriq OSBİM (osbim.com.tr) karşılaştırmasından sonra kartla seçti: "Kurul eksiklerini ekle (1-4)". Yönetim kurulu sayfası (`PAGES.board`) yeniden çizildi; toplantı/karar verisi eskisi gibi `opState(z).meetings/decisions`, ek veri `z.ops.yk170`.
+- Sekmeler: Kararlar ve takip · Toplantılar · Üyeler ve görev süreleri · Konu geçmişi · Denetim kurulu. Üstte dikkat şeridi (süresi dolan/60 gün içinde dolan üye, yaklaşan denetim raporu, görüş bildirmeyen üye).
+- Üyeler: temsil ettiği, görev başlangıç/bitiş, kalan gün rozeti, katılım (x/y), görüş sayısı; "Süreyi uzat" ve "Yerine üye seç" dayanak (karar no) ister; geçmiş dönem üyeleri açılır kutuda. Süresi dolan üye gündeme davet edilmez.
+- Toplantılar: "Gündemi üyelere gönder" (görüş son tarihi) → "Görüş kaydet" (üye, madde, Uygun görüş / Değişiklik önerisi / Ek bilgi istiyor / Karşı, not) → "Toplantıyı yap" (katılım yoklaması). Kararlar gündem maddesine bağlanır (`d.item`); karar çıkmayan madde "Bilgi verildi" ya da "Ertelendi" (sonraki planlı toplantının gündemine kendiliğinden girer). "+ Madde" önceki konuya bağlanabilir.
+- Konu geçmişi: konunun görüşüldüğü toplantılar, maddeler, kararlar ve son durum.
+- Denetim kurulu: üyeler (görev süresi) ve çeyreklik denetim raporları (dönem sonu + 20 gün teslim); "Raporu kaydet" → "Yönetim kuruluna ilet" (gündeme madde).
+- Bildirim kuralları: "Kurul üyesinin görev süresi doluyor" (60 gün), "Denetim raporu dönemi" (45 gün); bölge müdürü ve hukuk. Telegram kapalı (kapalı devre).
+- Çeviri TR170 (en/ru/uz, var olan anahtarların üzerine yazmaz). Blok iqpark/kurul-v170/ (kurul-blok.js, kurul-ceviri.js, build.py). Test: 5 sekme × 5 hesap (saha.e, saha.f, hukuk.merkez, finans.e, isletmeci), formların hepsi doldur-gönder, kurallar, İngilizce görünüm; sayfa hatası 0.
+- Ana artifact 1797484413-97eb (taban v169 1797419488-c0b1, sha eşleşti). Önizleme https://claude.ai/artifact/My14jMJGLxhNWot5CWQja2 (saha.e › Yönetim kurulu › Toplantılar). Ekran: ekranlar/174-177.
