@@ -1,0 +1,32 @@
+name: Sunucuya yayın
+# main'e her gönderimde siteyi sunucuya yükler. Anahtar yalnız /opt/sites/iqpark klasörüne yazabilir.
+on:
+  push: { branches: [main] }
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  yayin:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    concurrency: { group: yayin, cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@v5
+      - run: deploy/paketle.sh
+      - name: SSH anahtarı
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/id_ed25519 && chmod 600 ~/.ssh/id_ed25519
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+        env:
+          SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      - name: Yükle
+        run: |
+          # .surum en son gider: sunucu yeni sürümü dosyalar tamamlanınca görür
+          rsync -rtz --delete --delay-updates --exclude=/.surum dist/ "$DEPLOY_HOST:/"
+          rsync -tz dist/.surum "$DEPLOY_HOST:/"
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
