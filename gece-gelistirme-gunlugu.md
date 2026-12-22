@@ -801,3 +801,13 @@ fabriq OSBİM (osbim.com.tr) karşılaştırmasından sonra kartla seçti: "Kuru
 - Bildirim kuralları: "Kurul üyesinin görev süresi doluyor" (60 gün), "Denetim raporu dönemi" (45 gün); bölge müdürü ve hukuk. Telegram kapalı (kapalı devre).
 - Çeviri TR170 (en/ru/uz, var olan anahtarların üzerine yazmaz). Blok iqpark/kurul-v170/ (kurul-blok.js, kurul-ceviri.js, build.py). Test: 5 sekme × 5 hesap (saha.e, saha.f, hukuk.merkez, finans.e, isletmeci), formların hepsi doldur-gönder, kurallar, İngilizce görünüm; sayfa hatası 0.
 - Ana artifact 1797484413-97eb (taban v169 1797419488-c0b1, sha eşleşti). Önizleme https://claude.ai/artifact/My14jMJGLxhNWot5CWQja2 (saha.e › Yönetim kurulu › Toplantılar). Ekran: ekranlar/174-177.
+
+## v171 · 22.12.2026 · Kesinti bildirimi
+fabriq 8 geliştirme önerisinden kartla yalnız 1.'yi seçti: "Kesinti bildirimi". Öteki yedi öneri ayrıca onay ister. Enerji müdürlüğü › Kesintiler yeniden çizildi (`ksPage`, veri yine `enmS(z).outs`; arıza bildirimleri `D.fn`).
+- Etkilenen firma sayısı elle yazılmaz; seçilen hattın aboneleri ve aynı parseldeki kiracılardan bulunur (`ksComps`). Hat kaydı olmayan kurumlar ayrı listelenir, "+ Firma ekle" ile eklenir.
+- Planlı kesinti en az 3 iş günü önce (hafta sonu ve sabit resmî tatiller sayılmaz; dinî bayramlar listede yok), acil kesinti 24 saat içinde. Süreleri bölge müdürü değiştirir; gönderilmiş kayıt kendi günündeki süreyle değerlendirilir. İki formda da dayanak zorunlu.
+- İletim kaydı: firma başına gönderim zamanı, kanal, gördü/telefonla bildirildi; CSV ve yazdırma. Tarih değişince, iptalde ve bitince firmalara yeniden bildirim gider. Arıza ekranındaki "Etkilenenleri bilgilendir" de aynı kaydı açar.
+- Firma portalında kesinti kartı ve "Bildirimi aldım". Haritada hat seçilince "Bu hatta planlı kesinti gir". Bildirim kuralları: bildirilmemiş kesinti (6 saat), görmeyen firma (1 iş günü).
+- Düzeltme: firma sayısının başında fazladan rakam çıkıyordu (`.coav` baş harf simgesi sayı hücresine de konuyordu; 9 "99", 18 "118" gibi okunuyordu). Örnek sayılar da hatlara bağlandı.
+- Çeviri TR171. Blok iqpark/kesinti-v171/. Test: 49 hesapta açılış, formlar doldur-gönder, üç dil, sayfa hatası 0.
+- Ana artifact 1797922920-82d8 (taban v170 1797484413-97eb). Önizleme https://claude.ai/artifact/EtVdrQWWaCv7GRHJygdCje (saha.e › Kesintiler).
