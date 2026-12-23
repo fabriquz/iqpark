@@ -811,3 +811,16 @@ fabriq 8 geliştirme önerisinden kartla yalnız 1.'yi seçti: "Kesinti bildirim
 - Düzeltme: firma sayısının başında fazladan rakam çıkıyordu (`.coav` baş harf simgesi sayı hücresine de konuyordu; 9 "99", 18 "118" gibi okunuyordu). Örnek sayılar da hatlara bağlandı.
 - Çeviri TR171. Blok iqpark/kesinti-v171/. Test: 49 hesapta açılış, formlar doldur-gönder, üç dil, sayfa hatası 0.
 - Ana artifact 1797922920-82d8 (taban v170 1797484413-97eb). Önizleme https://claude.ai/artifact/EtVdrQWWaCv7GRHJygdCje (saha.e › Kesintiler).
+- 22.12.2026: Vercel main 459459f (Deployment has completed). v171 canlıda.
+
+## v172 · 23.12.2026 · Ölçüm raporları (veri üreten raporlar, IQState dosyası)
+fabriq: "İqpark içine veri üreten raporlar bölümü ekle"; kartla "6 raporu ekle" seçti. IQ ailesi kuralı: IQPark ölçer, değerlendirme ve tavsiye yalnız IQState'te; bu yüzden sayfada puan, yorum, hedef yok.
+- Yeni sayfa `olcum` (sol menüde Günlük plan'ın altında tek giriş; akModel `olc`). Yetki V172_P: bölge müdürü rwa, işletmeci r. Öteki hesaplarda görünmez.
+- 6 rapor, 49 ölçüm (`OL_REP`; kodlar ARZ, YAT, FRM, ALT, CEV, MAL). Kodlar IQState dosyasında sabit kalır, değiştirme. Her ölçümde dönem, birim, önceki ay, değişim, kaynak sayfa ve kayıt sayısı. Kaydı olmayan ölçüm null, ekranda "veri yok".
+- Tür: `akis` (dönem içi) ve `stok` (hesap günündeki durum). Stok yalnız bu ay ve son biten ay için hesaplanır; eski aylar için ancak onaylanıp kilitlendiyse vardır.
+- Onay: biten ayı bölge müdürü E-IMZO ile kilitler (`z.olc.per[YYYY-AA]`, dosya no OLC-<bölge>-<dönem>-<sürüm>, özet kodu, imza kaydına düşer). "Düzelt" gerekçe ister, dönem yeni sürümle yeniden onaylanır, eski sürümün izi `old`'da kalır.
+- Dosya: JSON (sema `iqpark-olcum/1`, yalnız toplamlar; firma adı, kişi yok) ve CSV. Canlı bağlantı yok, IQState hazır olunca kurulacak.
+- Yeni kayıt: başvuru sonuçlanınca `a.decAt`, arıza çözülünce `f.solvedAt` (`olStamp`, her çizimde; hangi ekrandan yapılırsa yapılsın). Süre ölçümleri bundan çıkar.
+- Fatura tutarları yalnız faturalama modülü açıkken sayılır. Firma üretim hacmi platformda tutulmuyor (ayrı seçenekti, seçilmedi).
+- Çeviri TR172 (en/ru/uz). Blok iqpark/olcum-v172/. Test: menü denetimi 86 hesap, kayıp sayfa yok, sayfa hatası 0; onay, kilit, düzeltme, iki dosya indirme, üç dil. Ekran: 178, 179.
+- Ana artifact 1798051777-4d91 (taban v171 1797922920-82d8). Önizleme https://claude.ai/artifact/2KwUyY9VQyK9SB8PdNkwFh (saha.e › Ölçüm raporları).
