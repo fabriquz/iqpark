@@ -824,3 +824,14 @@ fabriq: "İqpark içine veri üreten raporlar bölümü ekle"; kartla "6 raporu 
 - Fatura tutarları yalnız faturalama modülü açıkken sayılır. Firma üretim hacmi platformda tutulmuyor (ayrı seçenekti, seçilmedi).
 - Çeviri TR172 (en/ru/uz). Blok iqpark/olcum-v172/. Test: menü denetimi 86 hesap, kayıp sayfa yok, sayfa hatası 0; onay, kilit, düzeltme, iki dosya indirme, üç dil. Ekran: 178, 179.
 - Ana artifact 1798051777-4d91 (taban v171 1797922920-82d8). Önizleme https://claude.ai/artifact/2KwUyY9VQyK9SB8PdNkwFh (saha.e › Ölçüm raporları).
+
+## v173 · 24.12.2026 · IQState bağlantısı (çeyrek beyanı, raporlar, gönderim listesi)
+fabriq: "hepsini yap" (plan ve ek plan, https://claude.ai/artifact/PTSzSoFUzpnXLrWADBXotV). Sunucu kodu bu depoda değildir, kapalı depoda durur.
+- Ayarlar › Modül ayarları: "IQState bağlantısı" (ortak bölge kodu, vilayet, devlet/özel, IQSales). Sunucu bulunan adreste giriş ve "Kayıtları sunucuya aktar" düğmesi de çıkar; claude.ai ve Vercel'de çıkmaz.
+- Firmalar: "Üretime başlaması beklenen firmalar" şeridi ve firma kartı ("Üretime başladı", firmanın sözleri, bağlantı günleri, son beyan). "Bağlantı aç" formuna başvuru günü eklendi.
+- Firma hesabı: "Çeyrek beyanı" (üç zorunlu, dokuz isteğe bağlı soru). Onaylanan çeyrek firma için kapanır.
+- Ölçüm raporları › IQState raporları: çeyrek, işletme, kapasite, üretim, imtiyaz ve yıllık rapor; bölge müdürü E-IMZO ile onaylar, "Düzelt" gerekçe ister. Gönderim listesi neyin gittiğini gösterir. Firma beyan etmediyse sayı "veri yok" kalır.
+- Özel bölge parsel, firma ve kayıt numarası göndermez; 3 firmadan az beyanda rapor çıkmaz.
+- Düzeltme: ihracat kaydı yıl dönümünde siliniyordu (Ocakta 4. çeyrek "veri yok" çıkıyordu); artık eski yıllar saklanır.
+- Veri `z.iqs`, işlevler `iqs*`, bağ `#saha.e~olcum~iqs`. Çeviri TR173. Blok iqpark/iqstate-v173/. Test: devlet ve özel bölge akışı, çıkan her olay iq-core 0.6.0 ile denetlendi; ekrandan yerel sunucuya 143 olay gitti; saat Ocak 2027'ye alınarak denendi; 86 hesapta kayıp sayfa yok, 44 hesapta tıklama taraması, sayfa hatası 0; üç dil. Ekran: 180, 181, 182.
+- Taban v172 1798051777-4d91. Önizleme https://claude.ai/artifact/7b6eaxEPsfFTD8i4LqX1uu.
