@@ -837,3 +837,14 @@ fabriq: "hepsini yap" (plan ve ek plan, https://claude.ai/artifact/PTSzSoFUzpnXL
 - Veri `z.iqs`, işlevler `iqs*`, bağ `#saha.e~olcum~iqs`. Çeviri TR173. Blok iqpark/iqstate-v173/. Test: devlet ve özel bölge akışı, çıkan her olay iq-core 0.6.0 ile denetlendi; ekrandan yerel sunucuya 143 olay gitti; saat Ocak 2027'ye alınarak denendi; 86 hesapta kayıp sayfa yok, 44 hesapta tıklama taraması, sayfa hatası 0; üç dil. Ekran: 180, 181, 182.
 - Taban v172 1798051777-4d91. Önizleme https://claude.ai/artifact/7b6eaxEPsfFTD8i4LqX1uu.
 - iq-core sürümü ana dalla birleşince 0.9.0 oldu (PR 2); alanlar değişmedi. Canlıya henüz alınmadı.
+
+## v174 · 25.12.2026 · Çeyrek raporuna yeni bilgiler (IQIndustry'nin istedikleri)
+fabriq: "tavsiyeleri gönder yoksa yapsınlar". Önce var olanlar tarandı, yalnız eksikler eklendi. Yalnız ölçüm; yorum ve tavsiye yok.
+- Ölçüm raporları › IQState raporları: üç yeni kart (Sayaç ve kesinti, Aranan meslekler, Yeşil sanayi), iki döküm (Sektörlere göre; Ürün ve ülkeye göre). Üretim kartına "Yurt dışından alınan girdi" geldi.
+- Firma hesabı › Çeyrek beyanı: "Ürün ve ülke dökümü" (HS6, ülke, tutar; ihracat dökümü beyan edilen ihracatı aşamaz) ve "Yeşil sanayi belgeleri" (yeşil sertifika, I-REC, ISO 14001, ISO 50001, doğrulanmış karbon raporu). Belgeleri bölge yönetimi firma kartından da yazar. İkisi de isteğe bağlı.
+- İş ilanı formuna zorunlu "Meslek grubu" (ISCO-08) eklendi. Elektrik ve doğalgaz sayaçları ile kesintiler var olan kayıtlardan toplanır.
+- Özel bölgede 3 firmadan az olan satır ayrı yazılmaz; kalan tek satırdan da çıkarılamaz.
+- Gönderim listesine giren yeni olaylar (adlar IQIndustry'nin önerisi, iq-core'a henüz girmedi): report/production/capacity.approved içinde `sector`, `export.approved`, `import.approved`, `utility.metered`, `utility.outage`, `workforce.demand`, `green.approved`. Alan adları kesinleşince denetlenmeli; sunucu bu olayları ve `trade`, `env`, `isco` verisini henüz tanımıyor.
+- Eklenmedi, onay bekliyor: Akıllı Sanayi Hazırlık Endeksi, teknoloji ihtiyacı, yıllık memnuniyetin "kaç firmaya soruldu, kaçı memnun" biçimi. Ayrıca yok: çeyreklik atık su, kesintinin üretim kaybı, belgeyi veren kuruluş türü.
+- İşlevler `iqx*`, çeviri TR174, blok iqpark/tavsiye-v174/. Bağ `#saha.f~olcum~iqs`. Test: devlet ve özel bölgede onay, döküm, belge ve ilan formları, üç dil, 86 hesapta menü farkı yok, sayfa hatası 0. Ekran: 183, 184.
+- Taban v173 1798103996-e11e. Önizleme https://claude.ai/artifact/AyVnaNrXEVG7hroQqP9HFf. Canlıya henüz alınmadı.
