@@ -20933,6 +20933,8 @@ try { const pg = ((window.location && window.location.hash || '').split('~')[1] 
 // Kayıt: z.iqs = { core, prod (üretime başlama günü), prom (firmanın sözleri), conn (bağlantı günleri), decl[dönem][firma], rep[dönem], ann[yıl], box (gönderim listesi), snap }.
 // İki çalışma biçimi: sunucu yoksa kayıt tarayıcıda durur ve hiçbir yere gitmez; IQPark sunucusuna bağlanınca aynı iş sunucuda yapılır, IQState'e yalnız sunucu gönderir.
 const IQS_FEW = 3;
+// v175 · 26.12.2026 · fabriq: "çeyrek raporu alma işini kapat". Kapalıyken firma beyanı ve IQState raporları görünmez, kayıtlar durur; true yapılırsa geri gelir.
+const IQS_Q = false;
 const IQS_REG = { qq: 'Karakalpakistan', xo: 'Harezm', na: 'Navoi', bu: 'Buhara', sa: 'Semerkant', qa: 'Kaşkaderya', su: 'Surhanderya', ji: 'Cizzah', si: 'Sirderya', tv: 'Taşkent bölgesi', ts: 'Taşkent şehri', nm: 'Namangan', an: 'Andican', fa: 'Fergana' };
 const IQS_WHY = { demand: 'Sipariş az', labour: 'İşçi bulunamıyor', input: 'Hammadde ya da ekipman eksik', finance: 'Finansman yetersiz', energy: 'Enerji yetersiz', permit: 'İzin bekleniyor', other: 'Diğer' };
 const IQS_PROM = { invest: ['Yatırım (USD)', 'invest'], jobs: ['Çalışan sayısı', 'jobs'], export: ['Yıllık ihracat (USD)', 'exportUsd'], start: ['Üretime başlama', ''] };
@@ -21065,13 +21067,15 @@ function iqsStamp() { try { const z = S.db && S.zone && S.db.zones[S.zone]; if (
 // ----- Sözler: durum ve gecikme. Yatırım, çalışan ve ihracat firmanın beyanından bilinir; sürenin dolduğu çeyrek beyan edilmeden "gecikti" denmez.
 function iqsPromSt(z, c, k) { const I = z.iqs, p = (I.prom[c.id] || {})[k]; if (!p) return null;
   if (k === 'start') { const on = I.prod[c.id]; return { got: on || null, st: on ? 'tam' : p.due < todayS ? 'gec' : 'sur' }; }
+  if (!IQS_Q) { const X = iqsOpen().map(q => iqsExp(z, c.id, q)), g = k === 'invest' ? (c.incentive && c.incentive.actualInvest) || c.investment : k === 'jobs' ? c.employees : X.every(x => x != null) ? iqsSum(X) : null;
+    return { got: g == null ? null : g, st: g != null && g >= p.target ? 'tam' : p.due >= todayS ? 'sur' : g != null ? 'gec' : 'bek' }; }
   const Q = Object.keys(I.decl).filter(q => I.decl[q][c.id]).sort().reverse(), y = []; for (let q = Q[0]; q && y.length < 4; q = iqsPrev(q)) y.push(q);
   const L = k === 'export' ? Q.filter(q => y.indexOf(q) >= 0) : Q.slice(0, 1), got = L.length ? iqsSum(L.map(q => I.decl[q][c.id][IQS_PROM[k][1]])) : null;
   const known = Q.length && iqsEnd(Q[0]) >= p.due && (k !== 'export' || L.length === 4);
   return { got, st: got != null && got >= p.target ? 'tam' : p.due >= todayS ? 'sur' : known ? 'gec' : 'bek' }; }
 function iqsLate(z) { const I = z.iqs; iqsCos(z).forEach(c => Object.keys(I.prom[c.id] || {}).forEach(k => { const p = I.prom[c.id][k]; if (p.due >= todayS || p.told || p.met) return; const s = iqsPromSt(z, c, k).st; if (s === 'tam') p.met = todayS; if (s === 'gec') { p.told = todayS; iqsPush(z, 'obligation.overdue', { kind: k }, { c }); } })); }
 // ----- Firma kartı
-const IQS_PS = { tam: ['Tutuldu', 'st-vacant'], sur: ['Süresi var', ''], gec: ['Gecikti', 'as-fault'], bek: ['Beyan bekleniyor', 'ps-talep'] };
+const IQS_PS = { tam: ['Tutuldu', 'st-vacant'], sur: ['Süresi var', ''], gec: ['Gecikti', 'as-fault'], bek: IQS_Q ? ['Beyan bekleniyor', 'ps-talep'] : ['veri yok', ''] };
 const iqsW = () => can('olcum', 'a');
 const iqsN = (v, u) => v == null ? h('span', { class: 'olno' }, 'veri yok') : h('span', { class: 'notr' }, olF(v), u ? ' ' + t(u) : '');
 async function iqsStart(z, c) {
@@ -21098,9 +21102,9 @@ function iqsCard(z, c) {
   const I = iqsS(z), st = iqsStage(z, c), P = I.prom[c.id] || {}, C = I.conn[c.id] || {}, w = iqsW(), Q = Object.keys(I.decl).filter(q => I.decl[q][c.id]).sort().reverse();
   const kinds = NETK.filter(k => C[k] || z.subs.concat(z.conns).some(x => x.companyId === c.id && x.kind === k));
   return h('div', { class: 'iqsc' }, h('button', { class: 'olback', onclick: () => { S.iqCo = null; render(); } }, 'Listeye dön'), h('h2', { class: 'notr' }, c.name),
-    h('div', { class: 'grid2' }, h('div', { class: 'panel lsoff' }, h('h4', null, 'Üretim'), kv([['Aşama', st === 'uretim_bekliyor' ? 'Üretime başlaması bekleniyor' : st === 'tamam' ? 'Üretimde' : stageOf(c).label], ['Parsel', iqsPar(z, c)], ['Üretime başladığı gün', I.prod[c.id]]]),
+    h('div', { class: IQS_Q ? 'grid2' : '' }, h('div', { class: 'panel lsoff' }, h('h4', null, 'Üretim'), kv([['Aşama', st === 'uretim_bekliyor' ? 'Üretime başlaması bekleniyor' : st === 'tamam' ? 'Üretimde' : stageOf(c).label], ['Parsel', iqsPar(z, c)], ['Üretime başladığı gün', I.prod[c.id]]]),
         st === 'uretim_bekliyor' ? w ? h('div', { class: 'toolbar' }, h('button', { class: 'primary', onclick: () => iqsStart(z, c) }, 'Üretime başladı')) : null : st !== 'tamam' ? h('p', { class: 'small muted' }, 'Altyapı bağlantısı bitince buradan "Üretime başladı" denir.') : null),
-      h('div', { class: 'panel lsoff' }, h('h4', null, 'Son beyan'), Q.length ? kv([['Dönem', iqsPN(Q[0])], ['Bugüne kadar yapılan yatırım', iqsN(I.decl[Q[0]][c.id].invest, 'USD')], ['Çalışan', iqsN(I.decl[Q[0]][c.id].jobs)], ['Çeyreğin ihracatı', iqsN(I.decl[Q[0]][c.id].exportUsd, 'USD')]]) : h('p', { class: 'olno' }, 'Firma henüz çeyrek beyanı vermedi'))),
+      !IQS_Q ? null : h('div', { class: 'panel lsoff' }, h('h4', null, 'Son beyan'), Q.length ? kv([['Dönem', iqsPN(Q[0])], ['Bugüne kadar yapılan yatırım', iqsN(I.decl[Q[0]][c.id].invest, 'USD')], ['Çalışan', iqsN(I.decl[Q[0]][c.id].jobs)], ['Çeyreğin ihracatı', iqsN(I.decl[Q[0]][c.id].exportUsd, 'USD')]]) : h('p', { class: 'olno' }, 'Firma henüz çeyrek beyanı vermedi'))),
     h('div', { class: 'panel sp lsoff' }, h('h4', null, 'Firmanın sözleri'), table([{ label: 'Söz', render: k => h('b', null, IQS_PROM[k][0]) }, { label: 'Hedef', num: true, render: k => k === 'start' ? '—' : iqsN(P[k].target) }, { label: 'Son gün', render: k => h('span', { class: 'notr' }, P[k].due) }, { label: 'Gerçekleşen', num: true, render: k => { const g = iqsPromSt(z, c, k).got; return k === 'start' ? (g ? h('span', { class: 'notr' }, g) : '—') : iqsN(g); } },
       { label: 'Durum', render: k => { const s = IQS_PS[iqsPromSt(z, c, k).st]; return badge(s[0], s[1]); } }], Object.keys(IQS_PROM).filter(k => P[k]), 'Kayıtlı söz yok'), w ? h('div', { class: 'toolbar' }, h('button', { onclick: () => iqsPromEdit(z, c) }, 'Düzenle')) : null),
     h('div', { class: 'panel sp lsoff' }, h('h4', null, 'Altyapı bağlantıları'),
@@ -21128,7 +21132,7 @@ async function iqsDeclare(z, c, per) {
   D[c.id] = Object.assign(d, { at: nowStr() }); if (per === iqsOpen()[0]) { c.employees = d.jobs; if (c.incentive) { c.incentive.actualInvest = d.invest; c.incentive.actualJobs = d.jobs; } }
   audit(old ? 'update' : 'create', 'çeyrek beyanı ' + per, c.name); toast(t('Beyanınız bölge yönetimine gitti'), 'ok'); render();
 }
-{ const _mc = PAGES.mycompany; PAGES.mycompany = function () { const v = _mc.apply(this, arguments); try { const z = Z(), c = uyMe(); if (!c || !v || !iqsFirm(c) || S.role !== 'company' || !c.parcelId) return v; iqsProbe();
+{ const _mc = PAGES.mycompany; PAGES.mycompany = function () { const v = _mc.apply(this, arguments); try { const z = Z(), c = uyMe(); if (!IQS_Q || !c || !v || !iqsFirm(c) || S.role !== 'company' || !c.parcelId) return v; iqsProbe();
   const I = iqsS(z), per = iqsOpen()[0], d = (I.decl[per] || {})[c.id], r = I.rep[per], lock = r && r.st === 'approved';
   const el = h('div', { class: 'iqsbar' }, h('span', { class: 'olic', style: '--oc:#2f6fb0' }, icon('file', 20)), h('div', null, h('b', null, 'Çeyrek beyanı'), h('span', { class: 'notr muted' }, ' · ' + iqsPN(per)), ' ', d ? badge('Gönderildi', 'st-vacant') : lock ? badge('Dönem kapandı', '') : badge('Beyan bekleniyor', 'ps-talep'),
       h('div', { class: 'small muted' }, lock ? 'Bölge bu çeyreği onayladı. Düzeltme için bölge yönetimine başvurun.' : 'Yatırım, çalışan ve üretim bilginizi yılda dört kez yazarsınız. Üç sayı zorunlu, ötekiler isteğe bağlıdır.')),
@@ -21177,7 +21181,7 @@ function iqsPage() {
     table([{ label: 'Firma', render: r => h('b', { class: 'notr' }, r.name) }, { label: 'Yatırım (USD)', num: true, render: r => iqsN(r.d.invest) }, { label: 'Çalışan', num: true, render: r => iqsN(r.d.jobs) }, { label: 'İhracat (USD)', num: true, render: r => iqsN(r.d.exportUsd) }, { label: 'Üretim (USD)', num: true, render: r => iqsN(r.d.outputUsd) }, { label: 'Kapasite', render: r => r.d.below == null ? iqsN(null) : r.d.below ? h('span', null, IQS_WHY[r.d.reason]) : 'Planında' }, { label: 'Beyan günü', render: r => h('span', { class: 'notr' }, String(r.declaredAt).slice(0, 10)) }], V.declarations, 'Bu çeyrek için beyan yok'),
     iqsBox(z), h('p', { class: 'small muted olnote' }, 'IQState’e yalnız toplamlar ve aşamalar gider. Firma adı, kişi bilgisi ve serbest yazı gitmez; özel bölgede parsel ve kayıt numarası da gitmez.'));
 }
-{ const _ol = PAGES.olcum; PAGES.olcum = function () { if (S.olRep) return _ol.apply(this, arguments); const [tab, seg] = v8seg('olTab', [['ay', 'Aylık ölçümler'], ['iqs', 'IQState raporları']]); if (tab === 'ay') { const v = _ol.apply(this, arguments), b = v.querySelector('.olbar'); if (b) b.before(seg); return v; }
+{ const _ol = PAGES.olcum; PAGES.olcum = function () { if (S.olRep || !IQS_Q) return _ol.apply(this, arguments); const [tab, seg] = v8seg('olTab', [['ay', 'Aylık ölçümler'], ['iqs', 'IQState raporları']]); if (tab === 'ay') { const v = _ol.apply(this, arguments), b = v.querySelector('.olbar'); if (b) b.before(seg); return v; }
   return h('div', { class: 'olpg' }, opHead('Ölçüm raporları', 'Firmaların çeyrek beyanı burada toplanır. Bölge müdürü onaylayınca yalnız toplamlar IQState için gönderim listesine girer.'), seg, iqsPage()); }; }
 // ----- Ayarlar: ortak bölge kodu, vilayet, mülkiyet ve sunucu
 async function iqsCoreEdit(z) { const k = iqsS(z).core, v = await formDialog('IQState bağlantısı', [{ key: 'code', label: 'Ortak bölge kodu (IQState verir)', required: true, value: k.code }, { key: 'region', label: 'Vilayet', type: 'select', value: k.region, options: Object.keys(IQS_REG).map(x => ({ value: x, label: t(IQS_REG[x]) })) },

@@ -848,3 +848,11 @@ fabriq: "tavsiyeleri gönder yoksa yapsınlar". Önce var olanlar tarandı, yaln
 - Eklenmedi, onay bekliyor: Akıllı Sanayi Hazırlık Endeksi, teknoloji ihtiyacı, yıllık memnuniyetin "kaç firmaya soruldu, kaçı memnun" biçimi. Ayrıca yok: çeyreklik atık su, kesintinin üretim kaybı, belgeyi veren kuruluş türü.
 - İşlevler `iqx*`, çeviri TR174, blok iqpark/tavsiye-v174/. Bağ `#saha.f~olcum~iqs`. Test: devlet ve özel bölgede onay, döküm, belge ve ilan formları, üç dil, 86 hesapta menü farkı yok, sayfa hatası 0. Ekran: 183, 184.
 - Taban v173 1798103996-e11e. Önizleme https://claude.ai/artifact/AyVnaNrXEVG7hroQqP9HFf. Canlıya henüz alınmadı.
+
+## v175 · 26.12.2026 · Çeyrek raporu alma kapatıldı
+fabriq: "rapor almayı kapat", "çeyrek raporu alma işini". v174 (yeni bilgiler) canlıya alınmadı, bu iş onun yerine geçti.
+- Görünmeyenler: firma hesabındaki "Çeyrek beyanı" şeridi; Ölçüm raporları'ndaki "IQState raporları" sekmesi (çeyrek onayı, yıllık rapor, beyan hatırlatması, gönderim listesi); firma kartındaki "Son beyan".
+- Duranlar: Aylık ölçümler, "Üretime başladı" düğmesi, firmanın sözleri, bağlantı günleri, Ayarlar'daki bağlantı bilgisi. Sözlerin gerçekleşeni artık beyandan değil firma kaydından ve aylık ihracattan gelir.
+- Hiçbir kayıt silinmedi. Geri açmak için iqstate bloğunda `IQS_Q = true` yapılır. Blok iqpark/ceyrek-kapali-v175/.
+- Test: 86 hesapta bütün sayfalarda çeyrek raporu izi yok, menü farkı yok, sayfa hatası 0. Ekran: 185.
+- Ana artifact 1798283730-ee7e (taban v173 1798103996-e11e). Önizleme https://claude.ai/artifact/Fo6sBodoAoMaAttsY3PVpa.
