@@ -856,3 +856,21 @@ fabriq: "rapor almayı kapat", "çeyrek raporu alma işini". v174 (yeni bilgiler
 - Hiçbir kayıt silinmedi. Geri açmak için iqstate bloğunda `IQS_Q = true` yapılır. Blok iqpark/ceyrek-kapali-v175/.
 - Test: 86 hesapta bütün sayfalarda çeyrek raporu izi yok, menü farkı yok, sayfa hatası 0. Ekran: 185.
 - Ana artifact 1798283730-ee7e (taban v173 1798103996-e11e). Önizleme https://claude.ai/artifact/Fo6sBodoAoMaAttsY3PVpa.
+
+## v177 · 27.12.2026 · Bölge müdürü ana sayfası: "Çalışan bölgenin nabzı" (önizleme, onay bekliyor)
+fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesinin tanıtım filmi için çizdiği temsili IQPark ekranı (https://claude.ai/artifact/VKxMh4fAkcLbJjdLJ2d62J, iqpark-ekran-4k.jpg).
+- Pano'nun üstünde koyu ekran: Üretici merkezde; Enerji, Tedarikçi, Lojistik, Teknopark, Üniversite, İhracat çevrede. Sağda Doluluk, İhracat, Üretim, Kümelenme. Bütün sayılar platform kayıtlarından; uydu noktaları gerçek kayıt sayısı (en çok 8).
+- Düğüme basınca sağda o konunun sayıları, ilk 5 kaydı ve ekranına giden düğme. Kartlar kendi ekranını açar. Sağ üstteki iki düğme alttaki onay ve dikkat listelerini açar.
+- Kaynaklar: Üretim = z.iqs.prod (üretime başlama günü) ile son 12 ayın ay sonu firma sayısı; Kümelenme = küme üyelerinin aylık ihracatı; İhracat = yıl içi / yıllık hedef; Doluluk hedefi z.ops.goals.
+- Alttaki "Bölge sayıları"ndan yalnız Doluluk kartı kalktı (yukarıda var). Eski "Pano · bölge adı" başlığı kalktı. Başka hiçbir şey silinmedi.
+- Yalnız Bölge müdürü hesaplarında (saha.e, saha.f). Test: 86 hesapta v175 ile karşılaştırma, menü farkı yok, sayfa hatası 0; dört dil; koyu tema; klavye. Telefon yapılmadı.
+- Blok iqpark/nabiz-v177/ (build.py <taban> <çıktı> [onizleme|dbg]). Taban v175 1798283730-ee7e. Önizleme https://claude.ai/artifact/W3UgSWiBGK1PHVBR41Btce. Ekran: 187. Ana platforma ve canlıya alınmadı. v176 sunucu dalı ayrı; hangisi sonra çıkarsa öbürünün üstüne kurulmalı.
+
+## v178 · 27.12.2026 · Dijital görünüm, birkaç sayfa (YALNIZ ÖNİZLEME, onay bekliyor)
+İstek (fabriq): "bütün sayfalar adımlar modüller böyle dijitalize oluyor mu", "her buton ve diğerleri", "bir kaç sayfa yap göster bakalım".
+- Ortak görünüm bütün sayfalarda: menü, iş adımları, düğmeler, tablolar, formlar, pencereler (html.nbskin). Koyu temada iş adımları çubuğunun beyaz kalması da burada düzeldi. "Açık" tema seçilirse eski görünüm gelir.
+- Firmalar: sektör şeması (activity, employees, investment). Arıza ve talepler: gerçek hat ve parsel konumları, analyze() ile etkilenen firmalar, faultActions düğmeleri. Parseller: durum renkli yerleşim, doluluk, durum süzgeci, parcelActions; listedeki aynı durum çubuğu gizlendi.
+- Kod: dijital-v178/ (taban v175 + v177 + v178). Önizlemeler: A8MgW2VYiB3RZ5pCnpN4F5 (Firmalar), EwCruKLS9yp9HdKPMrdkgc (Arıza), W8XarHfwiDAfzc5rHtT5Vd (Parseller).
+- Kontrol: 86 hesap açıldı, menü farkı 0, hata 0; üç sayfanın düğmeleri ve dört dil denendi; 1180 ve 1920 genişlikte taşma yok; ayrıca ~18 sayfa yeni görünümde gözle bakıldı (Bölge müdürü). Resimler ekranlar/188-190.
+- 28.12.2026 fabriq: "canlıya al" → v177 + v178 birlikte ana platformda (artifact 1798399355-6535, taban v175 1798283730-ee7e) ve Vercel main'de.
+- Canlı öncesi okunurluk taraması (her görevden bir hesap, bütün sayfalar): giriş ekranındaki beyaz kartlar, parola kapısı başlığı, evrak etiketleri, kural etiketleri, zincir işaretleri düzeltildi. Yeni sayfada koyu sabit renk (#c0392b, #3567b7, #4a3cc0…) yazı rengi olarak kullanılmaz.
