@@ -56,7 +56,7 @@ function logoWord(k) { return s('svg', { viewBox: '49.3 13.3 56.2 15.5', width: 
     css = '''<style id="logo-v182">
 :root { %s } html:root[data-theme="dark"] { %s }
 .shell .sidebar .sbrand, .lg160l, .lpane, .nb { %s } .hokreport, #iqGate, .site { %s }
-.sbrand .logo, .iqlogo { flex: none; } .sbrand b .iqlogo, .nbbrand .iqlogo { display: block; } .sbrand b { margin-bottom: .2rem; } .rbrand .iqlogo { display: inline-block; }
+svg.logo, svg.iqlogo { filter: none !important; } .sbrand .logo, .iqlogo { flex: none; } .sbrand b .iqlogo, .nbbrand .iqlogo { display: block; } .sbrand b { margin-bottom: .2rem; } .rbrand .iqlogo { display: inline-block; }
 </style>
 ''' % (LIGHT, DARK, DARK, LIGHT)
     i = H.index('</head>'); H = H[:i] + css + H[i:]
