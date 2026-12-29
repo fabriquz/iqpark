@@ -902,3 +902,11 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Test: sunucu 42/42; ekranda uçtan uca arıza, iş emri, mühendis onayı, kapanış; giriş yapılabilen 43 hesap, yetki farkı 0, hata 0, taşma 0 (1180, 1440, 1920); dört dil; açık tema. Ekran: 197, 198.
 - Eski "Canlı saha izleme" ekranı bu ekranın "Tesisler" sekmesi oldu; içeriği, alarmı ve iş emri düğmesi aynı. Eski ekrana giden bağlar bu sekmeyi açar, menüde tek giriş var. Kayıt alanı z.sbk (z.olc Ölçüm raporlarının).
 - Canlı öncesi: 43 hesap, 682 ekran, hata 0. Yeni taban iqpark/sebeke-v181/index.html.
+
+## v182 · 29.12.2026 · Yeni logo her yerde (CANLIDA)
+İstek (fabriq): "yeni logoları ilgili projelere ver her yerde güncelleme yapsınlar". Yalnız logo; renk, yazı tipi ve düzen değişmedi.
+- Değişen yerler: sol menü, giriş ekranı, eski giriş düzenleri, parola kapısı, Pano başlığı, bölgenin web sitesi, aylık rapor başlığı, tanıtım sitesi (üst menü ve alt bilgi), sekme ve telefon simgesi.
+- Koyu zeminde koyu zemin sürümü, açık zeminde normal sürüm (--iql1 / --iql2). Bölgenin web sitesi, parola kapısı ve rapor koyu temada da açık zeminli olduğu için normal logo kalır.
+- Değişmeyenler: Pano şemasındaki düğüm halkaları (şema çizimi), IQSite (yeni logosu yok).
+- Kaynak: IQ ailesi logo sayfaları (artifact 4kcomoQUqSK1uDomUyTVkp). Dosyalar iqpark/logo/, eski işaret logo/eski/. Kod iqpark/logo-v182/build.py (taban v181).
+- Test: 43 hesap, 682 ekran, hata 0, taşma 0; açık ve koyu tema. Ekran: 200-203. Yeni taban iqpark/logo-v182/index.html.

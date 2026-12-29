@@ -2,6 +2,8 @@
   "rewrites": [
     { "source": "/", "destination": "/tanitim-sitesi/iqpark-tanitim.html" },
     { "source": "/platform", "destination": "/platform/iqpark.html" },
-    { "source": "/site", "destination": "/site-surumu/iqpark-site.html" }
+    { "source": "/site", "destination": "/site-surumu/iqpark-site.html" },
+    { "source": "/favicon.ico", "destination": "/logo/favicon.ico" },
+    { "source": "/apple-touch-icon.png", "destination": "/logo/iqpark-simge-180.png" }
   ]
 }

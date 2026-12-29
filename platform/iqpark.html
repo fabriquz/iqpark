@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+<!doctype html><html><head><meta charset=utf8><link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1NiA1NiI+PHJlY3Qgd2lkdGg9IjU2IiBoZWlnaHQ9IjU2IiByeD0iMTQiIGZpbGw9IiMwMDg1NzMiLz48ZyB0cmFuc2Zvcm09InRyYW5zbGF0ZSg4IDgpIj48Y2lyY2xlIGN4PSIyMCIgY3k9IjIwIiByPSIxNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmZmZmIiBzdHJva2Utd2lkdGg9IjUuNCIgc3Ryb2tlLWRhc2hhcnJheT0iNC41NSAxLjczMyIgdHJhbnNmb3JtPSJyb3RhdGUoLTggMjAgMjApIi8+PHBhdGggZD0iTTExLjggMjAuNkgxNS40TDE4IDEzLjRMMjIgMjdMMjQuNiAyMC42SDI4LjIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIyLjYiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L3N2Zz4="><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
 /* v160 Sade giriş (13.12.2026) · v161 Kredi başvurusu, v162 Teşvik takibi bölge yönetiminden çıktı (13.12.2026) */
 .lgwrap.lg160 { flex-direction: row; min-height: 100vh; min-height: 100dvh; background: var(--bg, #fff); }
 .lg160l { position: sticky; top: 0; height: 100vh; height: 100dvh; box-sizing: border-box; flex: 0 0 42%; max-width: 620px; background: linear-gradient(165deg, #1d5f8a 0%, #0f3557 45%, #0a2340 100%); color: #fff; display: flex; align-items: center; padding: 3rem 3.2rem; }
@@ -66,6 +66,11 @@ body.lg160on #yzfab, body.lg160on #yzpanel { display: none !important; }
 .lg160p.lgmn { background: var(--uc); color: #fff; padding: .42rem .9rem; font-size: .92rem; box-shadow: 0 6px 16px -10px var(--uc); }
 .lg160p.lgmn span { opacity: .85; }
 .lg160p.lgmn:hover, .lg160p.lgmn:focus-visible { background: color-mix(in srgb, var(--uc) 85%, #000); }
+</style>
+<style id="logo-v182">
+:root { --iql1: #008573; --iql2: #0c2a44; } html:root[data-theme="dark"] { --iql1: #5fdcc4; --iql2: #ffffff; }
+.shell .sidebar .sbrand, .lg160l, .lpane, .nb { --iql1: #5fdcc4; --iql2: #ffffff; } .hokreport, #iqGate, .site { --iql1: #008573; --iql2: #0c2a44; }
+.sbrand .logo, .iqlogo { flex: none; } .sbrand b .iqlogo, .nbbrand .iqlogo { display: block; } .sbrand b { margin-bottom: .2rem; } .rbrand .iqlogo { display: inline-block; }
 </style>
 </head><body>
 <title>IQPark</title>
@@ -2118,9 +2123,13 @@ const ICONS = {
 function icon(name, size) {
   return s('svg', { viewBox: '0 0 24 24', width: size || 18, height: size || 18, fill: 'none', stroke: 'currentColor', 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', 'aria-hidden': 'true', class: 'ico' }, s('path', { d: ICONS[name] || ICONS.grid }));
 }
-function logoMark(size) {
-  return s('svg', { viewBox: '0 0 24 24', width: size || 22, height: size || 22, 'aria-hidden': 'true', class: 'logo' }, s('rect', { x: 4.5, y: 4.5, width: 15, height: 15, rx: 2, fill: 'currentColor' }), s('rect', { x: 4.5, y: 4.5, width: 15, height: 15, rx: 2, fill: 'currentColor', opacity: '.6', transform: 'rotate(45 12 12)' }), s('circle', { cx: 12, cy: 12, r: 3, fill: 'var(--logo-eye, #0c1426)' }));
-}
+// v182 yeni IQPark logosu: işaret (logoMark) ve yazılı logo (logoFull). Renk zemine göre --iql1 / --iql2 ile gelir.
+const IQL_W = ['M49.37 26.4V14.05H52.05V26.4ZM62.63 28.74 60.62 26.58Q60.49 26.6 60.35 26.61Q60.2 26.62 60.08 26.62Q58.15 26.62 56.76 25.91Q55.36 25.19 54.62 23.77Q53.87 22.35 53.87 20.23Q53.87 18.05 54.62 16.64Q55.38 15.22 56.8 14.53Q58.22 13.84 60.19 13.84Q62.18 13.84 63.6 14.53Q65.01 15.22 65.77 16.64Q66.52 18.05 66.52 20.23Q66.52 22.48 65.69 23.92Q64.87 25.36 63.35 26.04L66.13 28.74ZM60.19 24.42Q61.07 24.42 61.73 24.17Q62.4 23.92 62.85 23.41Q63.3 22.91 63.53 22.18Q63.77 21.45 63.77 20.51V19.96Q63.77 19 63.53 18.26Q63.3 17.53 62.85 17.03Q62.4 16.54 61.73 16.28Q61.07 16.03 60.19 16.03Q59.32 16.03 58.66 16.28Q57.99 16.54 57.54 17.03Q57.09 17.53 56.87 18.26Q56.64 19 56.64 19.96V20.51Q56.64 21.45 56.87 22.18Q57.09 22.91 57.54 23.41Q57.99 23.92 58.66 24.17Q59.32 24.42 60.19 24.42Z', 'M68.34 26.4V14.05H74.77Q76.1 14.05 76.99 14.55Q77.88 15.04 78.34 15.93Q78.8 16.82 78.8 18.05Q78.8 19.27 78.32 20.18Q77.84 21.09 76.93 21.59Q76.01 22.1 74.68 22.1H71.02V26.4ZM71.02 19.9H74.32Q75.16 19.9 75.62 19.42Q76.08 18.93 76.08 18.07Q76.08 17.47 75.88 17.08Q75.68 16.68 75.3 16.46Q74.91 16.25 74.32 16.25H71.02ZM82.52 26.62Q82.06 26.62 81.52 26.51Q80.99 26.4 80.53 26.12Q80.06 25.84 79.76 25.31Q79.46 24.78 79.46 23.95Q79.46 22.96 79.9 22.31Q80.33 21.67 81.13 21.3Q81.93 20.93 83.05 20.78Q84.16 20.64 85.51 20.64V19.94Q85.51 19.52 85.38 19.22Q85.24 18.91 84.91 18.73Q84.58 18.55 83.98 18.55Q83.39 18.55 83.02 18.7Q82.65 18.84 82.5 19.06Q82.34 19.29 82.34 19.56V19.78H79.91Q79.9 19.69 79.9 19.61Q79.9 19.52 79.9 19.4Q79.9 18.57 80.4 17.97Q80.9 17.36 81.82 17.04Q82.74 16.72 83.96 16.72Q85.28 16.72 86.17 17.06Q87.06 17.4 87.54 18.07Q88.01 18.73 88.01 19.74V24.04Q88.01 24.37 88.2 24.52Q88.39 24.67 88.63 24.67H89.22V26.31Q89.04 26.4 88.66 26.5Q88.28 26.6 87.74 26.6Q87.22 26.6 86.82 26.45Q86.41 26.29 86.14 26.01Q85.87 25.73 85.76 25.34H85.64Q85.33 25.72 84.89 26Q84.45 26.29 83.86 26.45Q83.28 26.62 82.52 26.62ZM83.37 24.73Q83.87 24.73 84.27 24.57Q84.67 24.42 84.94 24.16Q85.21 23.9 85.36 23.52Q85.51 23.14 85.51 22.71V22.19Q84.5 22.19 83.71 22.32Q82.92 22.46 82.46 22.78Q82 23.11 82 23.68Q82 24.01 82.16 24.24Q82.33 24.47 82.63 24.6Q82.94 24.73 83.37 24.73ZM90.1 26.4V16.93H92.17L92.37 18.41H92.5Q92.68 17.94 92.96 17.55Q93.25 17.17 93.68 16.93Q94.12 16.7 94.69 16.7Q95 16.7 95.25 16.76Q95.5 16.82 95.63 16.88V19.15H94.85Q94.3 19.15 93.87 19.3Q93.45 19.45 93.16 19.78Q92.87 20.1 92.74 20.57Q92.6 21.04 92.6 21.67V26.4ZM96.58 26.4V13.37H99.08V20.87L102.4 16.93H105.33L102.09 20.64L105.49 26.4H102.63L100.45 22.4L99.08 23.74V26.4Z'];
+const iqlMark = () => [s('circle', { cx: 20, cy: 20, r: 16, fill: 'none', stroke: 'var(--iql1, #008573)', 'stroke-width': 5.4, 'stroke-dasharray': '4.55 1.733', transform: 'rotate(-8 20 20)' }), s('path', { d: 'M11.8 20.6H15.4L18 13.4L22 27L24.6 20.6H28.2', fill: 'none', stroke: 'var(--iql2, #0c2a44)', 'stroke-width': 2.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' })];
+const iqlWord = () => [s('path', { fill: 'var(--iql1, #008573)', d: IQL_W[0] }), s('path', { fill: 'var(--iql2, #0c2a44)', d: IQL_W[1] })];
+function logoMark(size) { return s('svg', { viewBox: '0 0 40 40', width: size || 22, height: size || 22, 'aria-hidden': 'true', class: 'logo' }, iqlMark()); }
+function logoFull(hh) { return s('svg', { viewBox: '0 0 106.3 40', width: Math.round(hh * 26.575) / 10, height: hh, role: 'img', 'aria-label': 'IQPark', class: 'logo iqlogo' }, iqlMark(), iqlWord()); }
+function logoWord(k) { return s('svg', { viewBox: '49.3 13.3 56.2 15.5', width: 56.2 * k, height: 15.5 * k, role: 'img', 'aria-label': 'IQPark', class: 'iqlogo' }, iqlWord()); }
 const initials = n => String(n || '?').replace(/[()]/g, '').split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('');
 const ROLE_ICON = { super_admin: 'crown', zone_admin: 'shield', investment: 'coins', legal: 'scale', parcel: 'layers', gis: 'map', engineer: 'bolt', field: 'phone', dispatcher: 'headset', meter: 'gauge', finance: 'receipt', sustain: 'leaf', crm: 'headset', trade: 'globe', press: 'bell', employment: 'users', procure: 'coins', it: 'sliders', auditor: 'eye', platform: 'sliders', company: 'building', contractor: 'tool' };
 const NAV_ICON = { reports: 'file', home: 'home', dashboard: 'grid', onboarding: 'flow', map: 'map', assets: 'box', faults: 'alert', orders: 'clip', permits: 'tool', field: 'phone', billing: 'receipt', carbon: 'leaf', ext: 'layers', requests: 'inbox', announce: 'bell', trade: 'globe', site: 'globe', jobs: 'users', procure: 'coins', parcels: 'layers', companies: 'building', contracts: 'file', applications: 'inbox', incentives: 'award', consolidated: 'globe', settings: 'sliders', users: 'users', tenants: 'building', roles: 'shield', audit: 'history', mycompany: 'user' };
@@ -3414,7 +3423,7 @@ function shell() {
   const nav = h('nav', { class: 'snav', 'aria-label': 'Ana menü' }, groups.map(g => h('div', { class: 'ngroup' + navGrpCls(g, groups), style: '--gc:' + (NAV_COLOR[g.name] || '#9aa7bd') }, navGrpHead(g, groups),
     g.items.map(n => h('button', { class: 'nitem' + (n[1] === S.page ? ' on' : ''), 'aria-current': n[1] === S.page ? 'page' : null, onclick: () => { S.page = n[1]; S.sel = null; render(); } }, icon(NAV_ICON[n[1]] || 'grid', 18), h('span', null, n[3]), navPill(n[1]))))));
   const side = h('aside', { class: 'sidebar' },
-    h('div', { class: 'sbrand' }, logoMark(22), h('div', null, h('b', null, 'IQPark'), h('span', null, 'Yönetim sistemi'))), nav,
+    h('div', { class: 'sbrand' }, logoMark(38), h('div', null, h('b', null, logoWord(1.15)), h('span', null, 'Yönetim sistemi'))), nav,
     h('div', { class: 'suser' }, h('span', { class: 'avatar' }, initials(S.person)), h('div', { class: 'sname' }, h('b', null, S.person), h('span', null, roleLabel(S.roleKey || S.role))),
       h('button', { class: 'iconbtn', title: 'Parolamı değiştir', 'aria-label': 'Parolamı değiştir', onclick: () => changePassword() }, icon('key', 18)),
       h('button', { class: 'iconbtn', title: 'Çıkış yap', 'aria-label': 'Çıkış yap', onclick: () => logout() }, icon('logout', 18))));
@@ -9613,7 +9622,7 @@ function switchEdition() { if (S.role) logout(); setEdition('op'); S.view = 'log
 const devBillChip = () => { const z = S.db && S.db.zones[S.zone]; if (!z || S.role === 'platform') return null; const on = !!(z.settings && z.settings.billing); return h('button', { type: 'button', class: 'edchip devbill' + (on ? ' on' : ''), role: 'switch', 'aria-checked': on ? 'true' : 'false', title: 'Geliştirme anahtarı: bu sahada faturalama modülünü aç ya da kapat. Lisans verilirken kaldırılacak.', onclick: () => setBilling(z, !on) }, h('i'), 'Faturalama', ' ', on ? 'açık' : 'kapalı'); };
 const edChip = () => null && EDITION ? h('button', { type: 'button', class: 'edchip', title: 'Sürümü değiştir', onclick: switchEdition }, icon('layers', 14), EDITIONS[EDITION][1]) : null;
 function editionPicker() {
-  return h('div', { class: 'lgwrap' }, h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoMark(22), h('b', null, 'IQPark')), h('div', { class: 'lgtr' }, langPicker('small-btn'))), h('div', { class: 'edpick' }, h('h1', null, 'Hangi sürümü açalım?'), h('p', { class: 'q' }, 'İki sürüm aynı platformdan çıkar; bölgeyi kimin yönettiğine göre seçin.'),
+  return h('div', { class: 'lgwrap' }, h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoFull(40)), h('div', { class: 'lgtr' }, langPicker('small-btn'))), h('div', { class: 'edpick' }, h('h1', null, 'Hangi sürümü açalım?'), h('p', { class: 'q' }, 'İki sürüm aynı platformdan çıkar; bölgeyi kimin yönettiğine göre seçin.'),
     h('div', { class: 'edgrid' }, ['gov', 'op'].map(k => { const e = EDITIONS[k]; return h('section', { class: 'edcard' }, h('span', { class: 'eb' }, e[0]), h('h2', null, e[1]), h('p', null, e[2]),
       h('ul', null, e[3].map(x => h('li', null, x))), h('button', { type: 'button', class: 'primary', onclick: () => { setEdition(k); render(); } }, 'Bu sürümü aç')); })),
     h('p', { class: 'ednote' }, 'Prototip: iki sürüm aynı kod tabanından çıkar. Sürümü sonra üst çubuktaki etiketten değiştirebilirsiniz.')));
@@ -9640,7 +9649,7 @@ function editionPicker() {
     const demo = !DEMO_OPEN ? null : h('section', { class: 'lgdemo', 'aria-label': 'Demo hesapları' }, h('div', { class: 'lgdh' }, h('b', null, 'Demo olarak dene'), h('span', null, 'Parola gerekmez')),
       h('div', { class: 'lgdrow' }, pick, h('button', { type: 'button', class: 'lgdgo', onclick: () => go(pick.value, DEMO_PASS) }, 'Gir')));
     return h('div', { class: 'lgwrap' },
-      h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoMark(22), h('b', null, 'IQPark')), h('div', { class: 'lgtr' }, edChip(), langPicker('small-btn'))),
+      h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoFull(40)), h('div', { class: 'lgtr' }, edChip(), langPicker('small-btn'))),
       h('main', { class: 'lgmain' }, form, demo));
   };
   { const _db = demoBar; demoBar = function () { return S.view === 'login' || S.view === 'app' ? null : _db(); }; }
@@ -11445,7 +11454,7 @@ loginView = function () {
   const secs = []; DEMO_DEPT.map(d => d[0]).concat(['Diğer']).forEach(dn => { const l = list.filter(a => usDept(a) === dn); if (l.length) secs.push([dn, l]); });
   const search = h('input', { class: 'ussearch', type: 'search', placeholder: t('İsim ya da görev ara…'), 'aria-label': t('Kullanıcı ara'), value: S.usQ || '', oninput: ev => { S.usQ = ev.target.value; const p = ev.target.selectionStart; render(); const n = document.querySelector('.ussearch'); if (n) { n.focus(); try { n.setSelectionRange(p, p); } catch (e) {} } } });
   return h('div', { class: 'lgwrap' },
-    h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoMark(22), h('b', null, 'IQPark')), h('div', { class: 'lgtr' }, edChip(), langPicker('small-btn'))),
+    h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoFull(40)), h('div', { class: 'lgtr' }, edChip(), langPicker('small-btn'))),
     h('main', { class: 'lgmain', style: 'justify-content:flex-start' }, h('div', { class: 'usboard solo' },
       h('section', { class: 'usright', 'aria-label': t('Demo kullanıcıları') },
         h('div', { class: 'usrh' }, h('b', null, icon('users', 17), 'Kullanıcı seçin', h('small', null, ' · ' + t('kişiye basınca görevine göre ekranı açılır'))), search),
@@ -11617,7 +11626,7 @@ function hokReportView() {
   const cnt = k => O.filter(x => x.st === k).length, late = O.filter(x => x.st === 'acik' && x.due < todayS).length;
   const rep = h('article', { class: 'hokreport', id: 'hokreport' },
     h('header', null, h('div', null, h('div', { class: 'rk' }, h('span', null, 'Sanayi bölgeleri aylık raporu')), h('h1', null, h('span', null, t(HOK_REGION)), ' ', h('span', null, 'hokimligi')), h('div', { class: 'rm' }, h('span', { class: 'notr' }, mon), ' · ', h('span', null, 'Hazırlayan'), ': ', h('span', { class: 'notr' }, S.person || ''), ', ', h('span', null, t(ROLE_LABEL.hokim)))),
-      h('div', { class: 'rbrand' }, h('b', null, 'IQPark'), h('span', { class: 'notr' }, todayS))),
+      h('div', { class: 'rbrand' }, h('b', null, logoFull(36)), h('span', { class: 'notr' }, todayS))),
     h('div', { class: 'rkpi' }, [[String(R.length), 'Bölge'], [fmt(T.co), 'Faal firma'], [fmt(T.emp), 'İstihdam'], [hokMoney(T.inv), 'Yatırım'], ['%' + occ, 'Ortalama doluluk'], [fmt(T.flt), 'Açık arıza'], [fmt(T.rsk), 'Teşvik riski']].map(x => h('div', null, h('b', { class: 'notr' }, x[0]), h('span', null, t(x[1]))))),
     hokPlanReport(R),
     (typeof exHokReport === 'function') ? exHokReport(R) : null,
@@ -12340,7 +12349,7 @@ function loginView() {
     h('button', { class: 'primary wide-btn', type: 'submit' }, 'Giriş yap'), h('p', { class: 'small muted' }, 'Parolanızı unuttuysanız OSB yöneticiniz yenisini tanımlar.'), h('p', { class: 'small muted' }, 'Yatırımcıysanız başvuru formunda oluşturduğunuz hesapla girin.'));
   form.addEventListener('submit', ev => { ev.preventDefault(); go(user.value, pass.value); });
   return h('div', { class: 'login' },
-    h('aside', { class: 'lpane' }, h('div', { class: 'lbrand' }, logoMark(26), h('span', null, 'IQPark')),
+    h('aside', { class: 'lpane' }, h('div', { class: 'lbrand' }, logoFull(44)),
       h('div', { class: 'lhero' }, h('p', { class: 'eyebrow' }, 'Sanayi bölgesi yönetim sistemi'), h('h1', null, 'Bölgenizin tüm işleri, tek düzenli akışta.'),
         h('p', { class: 'lead' }, 'Başvurudan faaliyete yerleşim, altyapı ve arıza yönetimi, sözleşmeler. Her çalışan kendi hesabıyla girer, yetkisi kadar görür.'),
         h('ul', { class: 'lfeat' }, [['users', 'Kullanıcı ve rolleri OSB yönetimi tanımlar'], ['flow', 'Birimler arası yerleşim akışı'], ['map', 'Harita üzerinde şebeke ve etki analizi']].map(f => h('li', null, icon(f[0], 18), f[1])))),
@@ -16631,7 +16640,7 @@ loginView = function () {
   const fav = quick.length ? h('div', { class: 'lgfav' }, h('span', { class: 'lt' }, icon('star', 13), h('span', null, 'Sık kullanılanlar')),
     h('div', { class: 'fl' }, quick.map(a => h('button', { type: 'button', class: 'lgchip', style: '--uc:' + colOf(a), title: a[1] + ' · ' + lab(a), onclick: () => go(a[0]) }, h('span', { class: 'av notr' }, initials(a[1])), h('span', null, lab(a)))))) : null;
   return h('div', { class: 'lgwrap lg150' },
-    h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoMark(22), h('b', null, 'IQPark')),
+    h('header', { class: 'lgtop' }, h('div', { class: 'lgbrand' }, logoFull(40)),
       h('div', { class: 'lgtr' }, typeof turStart === 'function' ? h('button', { type: 'button', class: 'small-btn turbtn', onclick: turStart }, icon('star', 13), h('span', null, 'Tanıtım turu')) : null, langPicker('small-btn'))),
     h('main', { class: 'lgmain' }, h('div', { class: 'lgbox' },
       h('div', { class: 'lghd' }, h('h1', null, 'Kullanıcı seçin'), search), fav, cards, panel)));
@@ -19111,7 +19120,7 @@ const LG160_FIRMA = ['company', 'co_staff'];
     return h('div', { class: 'lgwrap lg160' },
       h('aside', { class: 'lg160l' },
         h('div', { class: 'in' },
-          h('div', { class: 'br' }, logoMark(34), h('b', null, 'IQPark')),
+          h('div', { class: 'br' }, logoFull(92)),
           h('p', { class: 'sl' }, 'Sanayi bölgesi yönetim sistemi'),
           h('ul', null, [['flow', 'Bölge yönetimi ve firmalar tek platformda'], ['wrench', 'Arıza, bakım ve saha ekipleri tek ekranda'], ['receipt', 'Fatura, sözleşme ve raporlar her an hazır']].map(f => h('li', null, icon(f[0], 18), h('span', null, f[1])))),
           h('div', { class: 'org' }, icon('building', 18), h('div', null, h('b', { class: 'notr' }, ((S.db && S.db.zones && S.db.zones.E) || {}).name || 'Sanayi bölgesi'), h('span', null, 'Kapalı devre bölge yönetim platformu'))))),
@@ -21392,7 +21401,7 @@ try { if (typeof AK_PREVIEW === 'string' && AK_PREVIEW.split('~')[2] === 'iqs' &
     fill();
     root = h('section', { class: 'nb' + (S.nbSeen ? '' : ' nbin') + (S.nbSel ? ' nbhas' : ''), 'aria-label': t('Çalışan bölgenin nabzı') },
       ['a', 'b', 'c', 'd'].map(c => h('i', { class: 'nbk nbk-' + c, 'aria-hidden': 'true' })),
-      h('div', { class: 'nbtop' }, h('div', null, h('h2', { class: 'nbbrand notr' }, h('span', null, 'IQ'), 'Park'), h('p', { class: 'nbsub' }, 'Çalışan bölgenin nabzı')),
+      h('div', { class: 'nbtop' }, h('div', null, h('h2', { class: 'nbbrand notr' }, logoFull(60)), h('p', { class: 'nbsub' }, 'Çalışan bölgenin nabzı')),
         jobs.length ? h('div', { class: 'nbjobs' }, jobs.map(j => h('button', { type: 'button', class: 'nbjob', onclick: open(j.sec) }, h('b', { class: 'notr' }, String(j.bad || j.n)), h('span', { class: 'notr' }, j.l)))) : null),
       h('div', { class: 'nbbody' }, nbNet(D, pick), side));
     if (S.nbSel) root.querySelectorAll('.nbflow').forEach(e => e.classList.toggle('on', e.getAttribute('data-n') === S.nbSel || S.nbSel === 'uretici'));
@@ -22313,7 +22322,7 @@ render();
   try { if (sessionStorage.getItem('iqpGate') === '1') return; } catch (e) { /* sessiz */ }
   var d = document.createElement('div');
   d.id = 'iqGate';
-  d.innerHTML = '<form class="k" autocomplete="off"><div class="lg"><svg viewBox="0 0 48 48" width="34" height="34" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#0d6b8c"/><line x1="24" y1="24" x2="24.0" y2="10.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="10.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="35.7" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="17.2" r="3.6" fill="#9fe0f2"/><line x1="24" y1="24" x2="35.7" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="35.7" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="24.0" y2="37.5" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="24.0" cy="37.5" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="30.8" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="30.8" r="3.6" fill="#fff"/><line x1="24" y1="24" x2="12.3" y2="17.2" stroke="#fff" stroke-width="1.6" opacity=".55"/><circle cx="12.3" cy="17.2" r="3.6" fill="#fff"/><circle cx="24" cy="24" r="6.5" fill="#fff"/></svg><span><span style="color:#0d6b8c">IQ</span>Park</span></div>' +
+  d.innerHTML = '<form class="k" autocomplete="off"><div class="lg"><svg class="iqlogo" viewBox="0 0 106.3 40" width="148.8" height="56" role="img" aria-label="IQPark"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--iql1, #008573)" stroke-width="5.4" stroke-dasharray="4.55 1.733" transform="rotate(-8 20 20)"/><path d="M11.8 20.6H15.4L18 13.4L22 27L24.6 20.6H28.2" fill="none" stroke="var(--iql2, #0c2a44)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path fill="var(--iql1, #008573)" d="M49.37 26.4V14.05H52.05V26.4ZM62.63 28.74 60.62 26.58Q60.49 26.6 60.35 26.61Q60.2 26.62 60.08 26.62Q58.15 26.62 56.76 25.91Q55.36 25.19 54.62 23.77Q53.87 22.35 53.87 20.23Q53.87 18.05 54.62 16.64Q55.38 15.22 56.8 14.53Q58.22 13.84 60.19 13.84Q62.18 13.84 63.6 14.53Q65.01 15.22 65.77 16.64Q66.52 18.05 66.52 20.23Q66.52 22.48 65.69 23.92Q64.87 25.36 63.35 26.04L66.13 28.74ZM60.19 24.42Q61.07 24.42 61.73 24.17Q62.4 23.92 62.85 23.41Q63.3 22.91 63.53 22.18Q63.77 21.45 63.77 20.51V19.96Q63.77 19 63.53 18.26Q63.3 17.53 62.85 17.03Q62.4 16.54 61.73 16.28Q61.07 16.03 60.19 16.03Q59.32 16.03 58.66 16.28Q57.99 16.54 57.54 17.03Q57.09 17.53 56.87 18.26Q56.64 19 56.64 19.96V20.51Q56.64 21.45 56.87 22.18Q57.09 22.91 57.54 23.41Q57.99 23.92 58.66 24.17Q59.32 24.42 60.19 24.42Z"/><path fill="var(--iql2, #0c2a44)" d="M68.34 26.4V14.05H74.77Q76.1 14.05 76.99 14.55Q77.88 15.04 78.34 15.93Q78.8 16.82 78.8 18.05Q78.8 19.27 78.32 20.18Q77.84 21.09 76.93 21.59Q76.01 22.1 74.68 22.1H71.02V26.4ZM71.02 19.9H74.32Q75.16 19.9 75.62 19.42Q76.08 18.93 76.08 18.07Q76.08 17.47 75.88 17.08Q75.68 16.68 75.3 16.46Q74.91 16.25 74.32 16.25H71.02ZM82.52 26.62Q82.06 26.62 81.52 26.51Q80.99 26.4 80.53 26.12Q80.06 25.84 79.76 25.31Q79.46 24.78 79.46 23.95Q79.46 22.96 79.9 22.31Q80.33 21.67 81.13 21.3Q81.93 20.93 83.05 20.78Q84.16 20.64 85.51 20.64V19.94Q85.51 19.52 85.38 19.22Q85.24 18.91 84.91 18.73Q84.58 18.55 83.98 18.55Q83.39 18.55 83.02 18.7Q82.65 18.84 82.5 19.06Q82.34 19.29 82.34 19.56V19.78H79.91Q79.9 19.69 79.9 19.61Q79.9 19.52 79.9 19.4Q79.9 18.57 80.4 17.97Q80.9 17.36 81.82 17.04Q82.74 16.72 83.96 16.72Q85.28 16.72 86.17 17.06Q87.06 17.4 87.54 18.07Q88.01 18.73 88.01 19.74V24.04Q88.01 24.37 88.2 24.52Q88.39 24.67 88.63 24.67H89.22V26.31Q89.04 26.4 88.66 26.5Q88.28 26.6 87.74 26.6Q87.22 26.6 86.82 26.45Q86.41 26.29 86.14 26.01Q85.87 25.73 85.76 25.34H85.64Q85.33 25.72 84.89 26Q84.45 26.29 83.86 26.45Q83.28 26.62 82.52 26.62ZM83.37 24.73Q83.87 24.73 84.27 24.57Q84.67 24.42 84.94 24.16Q85.21 23.9 85.36 23.52Q85.51 23.14 85.51 22.71V22.19Q84.5 22.19 83.71 22.32Q82.92 22.46 82.46 22.78Q82 23.11 82 23.68Q82 24.01 82.16 24.24Q82.33 24.47 82.63 24.6Q82.94 24.73 83.37 24.73ZM90.1 26.4V16.93H92.17L92.37 18.41H92.5Q92.68 17.94 92.96 17.55Q93.25 17.17 93.68 16.93Q94.12 16.7 94.69 16.7Q95 16.7 95.25 16.76Q95.5 16.82 95.63 16.88V19.15H94.85Q94.3 19.15 93.87 19.3Q93.45 19.45 93.16 19.78Q92.87 20.1 92.74 20.57Q92.6 21.04 92.6 21.67V26.4ZM96.58 26.4V13.37H99.08V20.87L102.4 16.93H105.33L102.09 20.64L105.49 26.4H102.63L100.45 22.4L99.08 23.74V26.4Z"/></svg></div>' +
     '<h1>Platforma giriş</h1><p>Devam etmek için giriş parolasını yazın.</p>' +
     '<input type="password" inputmode="numeric" aria-label="Giriş parolası" placeholder="Parola" required>' +
     '<button type="submit">Gir</button><div class="er" role="alert"></div></form>';
