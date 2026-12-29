@@ -892,3 +892,13 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Kod: iqpark/menu-ayrim/ (ayrim-blok.js, build.py <taban> <çıktı> [onizleme|dbg]); taban v178, blok en sonda, sayfa şemalarına dokunmaz. Önizleme https://claude.ai/artifact/Jiyobnf8yftJUhu6D1SDU3
 - Test: 86 hesap, menüdeki bütün sayfalar, hata 0, taşma 0 (1440); 1180 ve 1920; dört dil; açık tema. Ekran: 192, 193.
 - 29.12.2026 v180: menü ayrımı v179 üstüne konup birlikte denetlendi (43 hesap, 1.271 ekran, hata 0, menü farkı 0); gösterge panelinin köşeleri de sayfanın kendi renginde. Yeni taban iqpark/menu-ayrim/index.html, ana artifact 1798535177-7469.
+
+## v181 · 29.12.2026 · Şebeke ölçümleri: her türlü cihazdan veri alma (CANLIDA, fabriq "Koy, eskisiyle birleştir" 29.12.2026; ana artifact 1798555006-8eca)
+İstek (fabriq): "şebeke ölçümleri arızalara bize nasıl gelecek", "hazırla", "her türlü veri alacak cihazlara uygun hale getir platformu".
+- Ekran (İşletme adımı, Canlı saha izleme ile aynı yetki): "Canlı ölçüm" (harita, sınır çubukları, son bir dakika, beş adımlı yol) ve "Cihazlar" (cihaz → bölge sunucusu → şebeke; cihaz ekle, bağlanmamış ölçümü varlığa bağla, sınır koy). Bütün değerler örnek, ekranda yazıyor.
+- Kural: ölçüm sınır dışında N saniye kalırsa arıza "Platform kuralı" adıyla açılır, dayanağı "Şebeke ölçümü" (yeni dayanak türü), alt sınırın altındaysa hattaki firmalara kesinti bildirimi gider. Aynı hatta açık arıza varsa yenisi açılmaz, ona eklenir. Normale dönünce kapanış onayı bekler; ölçüm hâlâ sınır dışındaysa kapatma gerekçe ister. Kapanınca firmalara hizmetin geri geldiği bildirilir.
+- Eksik: ekran sunucuya henüz bağlı değil (kural tarayıcıda örnek değerle çalışıyor); arıza kayıtları veritabanına taşınmadan gerçek cihaz bağlanamaz; gerçek cihazla denenmedi.
+- Kod: iqpark/sebeke-v181/ (sebeke-blok.js, sebeke-ceviri.js, build.py; taban v180). Önizleme https://claude.ai/artifact/DeegrAM9fNcdfcrA3MoxF4
+- Test: sunucu 42/42; ekranda uçtan uca arıza, iş emri, mühendis onayı, kapanış; giriş yapılabilen 43 hesap, yetki farkı 0, hata 0, taşma 0 (1180, 1440, 1920); dört dil; açık tema. Ekran: 197, 198.
+- Eski "Canlı saha izleme" ekranı bu ekranın "Tesisler" sekmesi oldu; içeriği, alarmı ve iş emri düğmesi aynı. Eski ekrana giden bağlar bu sekmeyi açar, menüde tek giriş var. Kayıt alanı z.sbk (z.olc Ölçüm raporlarının).
+- Canlı öncesi: 43 hesap, 682 ekran, hata 0. Yeni taban iqpark/sebeke-v181/index.html.
