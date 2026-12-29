@@ -883,3 +883,12 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Bilerek değişmeyenler: açılan kartlar (firma kartı vb.), içine yazı yazılan tablolar, tek satırlık tablolar, yetki tablosu, harita, 3B görünüm, telefon görünümü. "Açık" tema eski görünümde kalır. Bir tablo dönüştürülmesin istenirse kabına `lsoff` sınıfı verilir.
 - Kod: iqpark/gosterge-v179/ (gosterge-blok.js, build.py <taban> <çıktı> [onizleme [kullanıcı~sayfa]|dbg]); taban v178. Önizleme https://claude.ai/artifact/8PdBvCAabLERe9UFSLqPBt
 - Test: giriş yapılabilen 43 hesap, 1.271 ekran, hata 0, taşma 0; menü farkı 0; dört dil örnek sayfalarda; 1180, 1440, 1920. Ekran: 194.
+
+## Menü ayrımı · 29.12.2026 · Sol menü ile üst menü belirgin ayrıldı (v180, CANLIDA, fabriq "koy" 29.12.2026)
+İstek (fabriq): "bunu platformda nasıl belirgin şekilde ifade ederiz", "ayırtedici görünüm için bir önizleme göster".
+- Sol menünün başında altın "Bölge içi yönetim" (işletmecide "Şirket içi yönetim"), üst menünün başında turkuaz "Firma ve saha işleri" etiketi. Üst dört adım tek renk (eskiden dört ayrı renkti). Lacivert koyu zeminde görünmediği için sol taraf altın.
+- Açılan sayfanın üst çizgisi, sayfa adı, sekmesi ve şema köşeleri kendi tarafının renginde. 1560 px'ten geniş ekranda başlıkta yol da yazar.
+- Menüde yer değiştiren giriş yok. Firma, yatırımcı, müteahhit, ortak kurum ve platform hesapları değişmez.
+- Kod: iqpark/menu-ayrim/ (ayrim-blok.js, build.py <taban> <çıktı> [onizleme|dbg]); taban v178, blok en sonda, sayfa şemalarına dokunmaz. Önizleme https://claude.ai/artifact/Jiyobnf8yftJUhu6D1SDU3
+- Test: 86 hesap, menüdeki bütün sayfalar, hata 0, taşma 0 (1440); 1180 ve 1920; dört dil; açık tema. Ekran: 192, 193.
+- 29.12.2026 v180: menü ayrımı v179 üstüne konup birlikte denetlendi (43 hesap, 1.271 ekran, hata 0, menü farkı 0); gösterge panelinin köşeleri de sayfanın kendi renginde. Yeni taban iqpark/menu-ayrim/index.html, ana artifact 1798535177-7469.
