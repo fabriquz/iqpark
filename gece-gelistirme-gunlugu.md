@@ -875,3 +875,11 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - 28.12.2026 fabriq: "canlıya al" → v177 + v178 birlikte ana platformda (artifact 1798399355-6535, taban v175 1798283730-ee7e) ve Vercel main'de.
 - Canlı öncesi okunurluk taraması (her görevden bir hesap, bütün sayfalar): giriş ekranındaki beyaz kartlar, parola kapısı başlığı, evrak etiketleri, kural etiketleri, zincir işaretleri düzeltildi. Yeni sayfada koyu sabit renk (#c0392b, #3567b7, #4a3cc0…) yazı rengi olarak kullanılmaz.
 - Vercel: main f466af3. İlk canlı yayın Vercel tarafında beklemede kaldı (aynı anda dal ve main gönderilmişti); main ve dal birlikte gönderilmemeli, canlı kontrolü dosyanın kendisi okunarak yapılmalı (commit durumu dal önizlemesinin "success"ini gösterebilir).
+
+## v179 · 29.12.2026 · Bütün sayfalarda dijital göstergeler (CANLIDA, fabriq "evet al" 29.12.2026)
+İstek (fabriq): "bütün sayfalardaki göstergeleri bu sayfadaki (Pano) gibi dijital grafikli bir yapıya dönüştür. madde madde listeleme mümkün olduğunca az olsun".
+- Her sayfa çizildikten sonra çalışan ortak dönüştürücü: sayı kutuları düğüm, kadran ve parlak ekrana; aylık sütunlar parlak eğriye; tabloların önüne durum ağı, halka ya da çubuk grafik gelir. Sayılar yalnız sayfadaki kayıttan okunur.
+- Listeler kapalı başlar: "Listeyi aç N". Grafikteki parçaya tıklanınca liste o parçaya süzülmüş açılır. Arama yapılınca, simülasyonda ve yazdırmada liste açıktır.
+- Bilerek değişmeyenler: açılan kartlar (firma kartı vb.), içine yazı yazılan tablolar, tek satırlık tablolar, yetki tablosu, harita, 3B görünüm, telefon görünümü. "Açık" tema eski görünümde kalır. Bir tablo dönüştürülmesin istenirse kabına `lsoff` sınıfı verilir.
+- Kod: iqpark/gosterge-v179/ (gosterge-blok.js, build.py <taban> <çıktı> [onizleme [kullanıcı~sayfa]|dbg]); taban v178. Önizleme https://claude.ai/artifact/8PdBvCAabLERe9UFSLqPBt
+- Test: giriş yapılabilen 43 hesap, 1.271 ekran, hata 0, taşma 0; menü farkı 0; dört dil örnek sayfalarda; 1180, 1440, 1920. Ekran: 194.
