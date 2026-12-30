@@ -836,7 +836,7 @@ fabriq: "hepsini yap" (plan ve ek plan, https://claude.ai/artifact/PTSzSoFUzpnXL
 - Düzeltme: ihracat kaydı yıl dönümünde siliniyordu (Ocakta 4. çeyrek "veri yok" çıkıyordu); artık eski yıllar saklanır.
 - Veri `z.iqs`, işlevler `iqs*`, bağ `#saha.e~olcum~iqs`. Çeviri TR173. Blok iqpark/iqstate-v173/. Test: devlet ve özel bölge akışı, çıkan her olay iq-core 0.6.0 ile denetlendi; ekrandan yerel sunucuya 143 olay gitti; saat Ocak 2027'ye alınarak denendi; 86 hesapta kayıp sayfa yok, 44 hesapta tıklama taraması, sayfa hatası 0; üç dil. Ekran: 180, 181, 182.
 - Taban v172 1798051777-4d91. Önizleme https://claude.ai/artifact/7b6eaxEPsfFTD8i4LqX1uu.
-- iq-core sürümü ana dalla birleşince 0.9.0 oldu (PR 2); alanlar değişmedi. 24.12.2026: fabriq "Canlıya al" dedi; ana artifact 1798103996-e11e, Vercel main 5bcaf93 (Deployment has completed). v173 canlıda.
+- iq-core sürümü ana dalla birleşince 0.9.0 oldu (PR 2); alanlar değişmedi. Canlıya henüz alınmadı.
 
 ## v174 · 25.12.2026 · Çeyrek raporuna yeni bilgiler (IQIndustry'nin istedikleri)
 fabriq: "tavsiyeleri gönder yoksa yapsınlar". Önce var olanlar tarandı, yalnız eksikler eklendi. Yalnız ölçüm; yorum ve tavsiye yok.
@@ -857,16 +857,6 @@ fabriq: "rapor almayı kapat", "çeyrek raporu alma işini". v174 (yeni bilgiler
 - Test: 86 hesapta bütün sayfalarda çeyrek raporu izi yok, menü farkı yok, sayfa hatası 0. Ekran: 185.
 - Ana artifact 1798283730-ee7e (taban v173 1798103996-e11e). Önizleme https://claude.ai/artifact/Fo6sBodoAoMaAttsY3PVpa.
 
-## v176 · 26.12.2026 · Sunucu Vercel'de, çeyrek raporu olmadan
-fabriq kartlarda: "Vercel'de, sitenin yanında" (24.12) ve "Raporsuz devam et" (26.12).
-- Sunucu `sunucu/` klasöründe, Vercel işlevi `api/index.mjs`. Vercel artık yalnız vercel.json'daki sayfaları yayınlar. Çeyrek, yıllık rapor, beyan ve firma hesabı adresleri kapalı (`sunucu/src/vercel.ts` içinde `REPORTS = false`; platformdaki `IQS_Q` ile birlikte açılır).
-- IQState'e giden: firmanın adımı, üretime başlama, parsel sayısı, geciken söz. Devlet bölgesinde biten altyapı bağlantısı kuyrukta bekler; IQState iq-core 0.9.0'a geçince `CONTRACT` yükseltilirken önce fabriq'e sorulur.
-- Geciken söz artık firma kaydındaki yatırım, çalışan ve ihracattan anlaşılır; kayıt değişince sunucuya kendiliğinden gider. Bilinmeyen sayı "gecikti" sayılmaz.
-- Ayarlar › Modül ayarları: canlı adreste "Sunucuya gir", bağlıyken "Gönderim listesi". claude.ai kopyasında değişiklik görünmez.
-- Test: 35 sunucu testi; ekrandan yayın dosyasına uçtan uca iki bölge (65 ve 68 olay, hata 0; özel bölgeden parsel ve kayıt numarası çıkmadı); 86 hesapta menü farkı yok. Gerçek Vercel, Neon ve IQState ile henüz denenmedi. Ekran: 186.
-- Taban v175 1798283730-ee7e. Blok iqpark/sunucu-v176/. Depo kapanmadan gönderilmez.
-
-
 ## v177 · 27.12.2026 · Bölge müdürü ana sayfası: "Çalışan bölgenin nabzı" (önizleme, onay bekliyor)
 fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesinin tanıtım filmi için çizdiği temsili IQPark ekranı (https://claude.ai/artifact/VKxMh4fAkcLbJjdLJ2d62J, iqpark-ekran-4k.jpg).
 - Pano'nun üstünde koyu ekran: Üretici merkezde; Enerji, Tedarikçi, Lojistik, Teknopark, Üniversite, İhracat çevrede. Sağda Doluluk, İhracat, Üretim, Kümelenme. Bütün sayılar platform kayıtlarından; uydu noktaları gerçek kayıt sayısı (en çok 8).
@@ -886,6 +876,14 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Canlı öncesi okunurluk taraması (her görevden bir hesap, bütün sayfalar): giriş ekranındaki beyaz kartlar, parola kapısı başlığı, evrak etiketleri, kural etiketleri, zincir işaretleri düzeltildi. Yeni sayfada koyu sabit renk (#c0392b, #3567b7, #4a3cc0…) yazı rengi olarak kullanılmaz.
 - Vercel: main f466af3. İlk canlı yayın Vercel tarafında beklemede kaldı (aynı anda dal ve main gönderilmişti); main ve dal birlikte gönderilmemeli, canlı kontrolü dosyanın kendisi okunarak yapılmalı (commit durumu dal önizlemesinin "success"ini gösterebilir).
 
+## v179 · 29.12.2026 · Bütün sayfalarda dijital göstergeler (CANLIDA, fabriq "evet al" 29.12.2026)
+İstek (fabriq): "bütün sayfalardaki göstergeleri bu sayfadaki (Pano) gibi dijital grafikli bir yapıya dönüştür. madde madde listeleme mümkün olduğunca az olsun".
+- Her sayfa çizildikten sonra çalışan ortak dönüştürücü: sayı kutuları düğüm, kadran ve parlak ekrana; aylık sütunlar parlak eğriye; tabloların önüne durum ağı, halka ya da çubuk grafik gelir. Sayılar yalnız sayfadaki kayıttan okunur.
+- Listeler kapalı başlar: "Listeyi aç N". Grafikteki parçaya tıklanınca liste o parçaya süzülmüş açılır. Arama yapılınca, simülasyonda ve yazdırmada liste açıktır.
+- Bilerek değişmeyenler: açılan kartlar (firma kartı vb.), içine yazı yazılan tablolar, tek satırlık tablolar, yetki tablosu, harita, 3B görünüm, telefon görünümü. "Açık" tema eski görünümde kalır. Bir tablo dönüştürülmesin istenirse kabına `lsoff` sınıfı verilir.
+- Kod: iqpark/gosterge-v179/ (gosterge-blok.js, build.py <taban> <çıktı> [onizleme [kullanıcı~sayfa]|dbg]); taban v178. Önizleme https://claude.ai/artifact/8PdBvCAabLERe9UFSLqPBt
+- Test: giriş yapılabilen 43 hesap, 1.271 ekran, hata 0, taşma 0; menü farkı 0; dört dil örnek sayfalarda; 1180, 1440, 1920. Ekran: 194.
+
 ## Menü ayrımı · 29.12.2026 · Sol menü ile üst menü belirgin ayrıldı (v180, CANLIDA, fabriq "koy" 29.12.2026)
 İstek (fabriq): "bunu platformda nasıl belirgin şekilde ifade ederiz", "ayırtedici görünüm için bir önizleme göster".
 - Sol menünün başında altın "Bölge içi yönetim" (işletmecide "Şirket içi yönetim"), üst menünün başında turkuaz "Firma ve saha işleri" etiketi. Üst dört adım tek renk (eskiden dört ayrı renkti). Lacivert koyu zeminde görünmediği için sol taraf altın.
@@ -893,22 +891,12 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Menüde yer değiştiren giriş yok. Firma, yatırımcı, müteahhit, ortak kurum ve platform hesapları değişmez.
 - Kod: iqpark/menu-ayrim/ (ayrim-blok.js, build.py <taban> <çıktı> [onizleme|dbg]); taban v178, blok en sonda, sayfa şemalarına dokunmaz. Önizleme https://claude.ai/artifact/Jiyobnf8yftJUhu6D1SDU3
 - Test: 86 hesap, menüdeki bütün sayfalar, hata 0, taşma 0 (1440); 1180 ve 1920; dört dil; açık tema. Ekran: 192, 193.
-
-## v179 · 29.12.2026 · Bütün sayfalarda dijital göstergeler (CANLIDA, fabriq "evet al" 29.12.2026; ana artifact 1798534763-27ad, Vercel main dfec7ac)
-İstek (fabriq): "bütün sayfalardaki göstergeleri bu sayfadaki (Pano) gibi dijital grafikli bir yapıya dönüştür. madde madde listeleme mümkün olduğunca az olsun".
-- Her sayfa çizildikten sonra çalışan ortak dönüştürücü: sayı kutuları düğüm, kadran ve parlak ekrana; aylık sütunlar parlak eğriye; tabloların önüne durum ağı, halka ya da çubuk grafik gelir. Sayılar yalnız sayfadaki kayıttan okunur.
-- Listeler kapalı başlar: "Listeyi aç N". Grafikteki parçaya tıklanınca liste o parçaya süzülmüş açılır. Arama yapılınca, simülasyonda ve yazdırmada liste açıktır.
-- Bilerek değişmeyenler: açılan kartlar (firma kartı vb.), içine yazı yazılan tablolar, tek satırlık tablolar, yetki tablosu, harita, 3B görünüm, telefon görünümü. "Açık" tema eski görünümde kalır. Bir tablo dönüştürülmesin istenirse kabına `lsoff` sınıfı verilir.
-- Kod: iqpark/gosterge-v179/ (gosterge-blok.js, build.py <taban> <çıktı> [onizleme [kullanıcı~sayfa]|dbg]); taban v178. Önizleme https://claude.ai/artifact/8PdBvCAabLERe9UFSLqPBt
-- Test: giriş yapılabilen 43 hesap, 1.271 ekran, hata 0, taşma 0; menü farkı 0; dört dil örnek sayfalarda; 1180, 1440, 1920. Ekran: 194.
-- Menü ayrımı önizlemesi ayrı blok ve aynı taban; ikisi de onaylanırsa birlikte derlenip yeniden denetlenmeli (birlikte denenmedi).
 - 29.12.2026 v180: menü ayrımı v179 üstüne konup birlikte denetlendi (43 hesap, 1.271 ekran, hata 0, menü farkı 0); gösterge panelinin köşeleri de sayfanın kendi renginde. Yeni taban iqpark/menu-ayrim/index.html, ana artifact 1798535177-7469.
 
-## v181 · 29.12.2026 · Şebeke ölçümleri: her türlü cihazdan veri alma (CANLIDA, fabriq "Koy, eskisiyle birleştir" 29.12.2026; ana artifact 1798555006-8eca, Vercel main 942608e)
+## v181 · 29.12.2026 · Şebeke ölçümleri: her türlü cihazdan veri alma (CANLIDA, fabriq "Koy, eskisiyle birleştir" 29.12.2026; ana artifact 1798555006-8eca)
 İstek (fabriq): "şebeke ölçümleri arızalara bize nasıl gelecek", "hazırla", "her türlü veri alacak cihazlara uygun hale getir platformu".
 - Ekran (İşletme adımı, Canlı saha izleme ile aynı yetki): "Canlı ölçüm" (harita, sınır çubukları, son bir dakika, beş adımlı yol) ve "Cihazlar" (cihaz → bölge sunucusu → şebeke; cihaz ekle, bağlanmamış ölçümü varlığa bağla, sınır koy). Bütün değerler örnek, ekranda yazıyor.
 - Kural: ölçüm sınır dışında N saniye kalırsa arıza "Platform kuralı" adıyla açılır, dayanağı "Şebeke ölçümü" (yeni dayanak türü), alt sınırın altındaysa hattaki firmalara kesinti bildirimi gider. Aynı hatta açık arıza varsa yenisi açılmaz, ona eklenir. Normale dönünce kapanış onayı bekler; ölçüm hâlâ sınır dışındaysa kapatma gerekçe ister. Kapanınca firmalara hizmetin geri geldiği bildirilir.
-- Sunucu (depoya GÖNDERİLMEDİ, depo herkese açık): iqpark-server/olcum-surumu.bundle (dal 3c2a38a, v176 + main d7c208c üstüne). MQTT, HTTP, Modbus TCP doğrudan; IEC 61850, DLMS, IEC 104, BACnet vb. toplayıcı kutusuyla. Bölge içinde çalışan yerel sunucu dahil.
 - Eksik: ekran sunucuya henüz bağlı değil (kural tarayıcıda örnek değerle çalışıyor); arıza kayıtları veritabanına taşınmadan gerçek cihaz bağlanamaz; gerçek cihazla denenmedi.
 - Kod: iqpark/sebeke-v181/ (sebeke-blok.js, sebeke-ceviri.js, build.py; taban v180). Önizleme https://claude.ai/artifact/DeegrAM9fNcdfcrA3MoxF4
 - Test: sunucu 42/42; ekranda uçtan uca arıza, iş emri, mühendis onayı, kapanış; giriş yapılabilen 43 hesap, yetki farkı 0, hata 0, taşma 0 (1180, 1440, 1920); dört dil; açık tema. Ekran: 197, 198.
