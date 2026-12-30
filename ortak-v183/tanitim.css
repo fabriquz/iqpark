@@ -1,0 +1,17 @@
+h1,h2,h3,h4{font-family:"Archivo","Inter",system-ui,sans-serif;font-weight:700}
+.btn{height:44px;border-radius:8px}
+nav.main a,.plink{display:inline-flex;align-items:center;min-height:44px;white-space:nowrap}
+.dil{position:relative}
+.dilb{display:inline-flex;align-items:center;gap:6px;height:44px;padding:0 10px;border:1px solid #ffffff55;border-radius:8px;background:transparent;color:inherit;font:700 14.5px/1 var(--f);cursor:pointer}
+.dilb:hover{border-color:currentColor}
+.dilb svg{width:18px;height:18px}
+.dilb .ok{width:16px;height:16px;margin-left:-2px}
+header.solid .dilb{border-color:var(--line)}
+header.solid .dilb:hover{border-color:var(--brand);color:var(--brand)}
+.dilm{position:absolute;right:0;top:50px;min-width:168px;padding:6px;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;box-shadow:0 14px 34px -14px #0b1f3366}
+.dilm button{display:flex;align-items:center;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:inherit;font:600 15px/1 var(--f);text-align:left;cursor:pointer}
+.dilm button:hover{background:var(--soft)}
+.dilm button[aria-current=true]{background:#e3f3f0;color:#006a5c}
+@media (max-width:1200px){.plink svg{display:none}header .in{gap:16px}nav.main a{padding-inline:8px}.hright{gap:12px}}
+html:not([lang=tr]) .hero h1{max-width:14ch}
+@media (max-width:700px){.dil{display:none}.btn{height:42px}}

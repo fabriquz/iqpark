@@ -1,0 +1,13 @@
+/* Düğme kuralı: köşe 8 px, yükseklik en az 44 px. Telefon görünümü (≤700 px) sona bırakıldı, dokunulmaz.
+   Kart, grafik parçası, satır içi yazı bağlantısı ve telefon maketi düğme sayılmaz. */
+@media (min-width: 701px) {
+  button:not(.evlink, .linkbtn, .card, .djt, .djn, .nbcard, .nbrow, .olcard, .dgt, .ritem, .phone *, .tabs > *, svg *, [style*="border-radius"]) { border-radius: 8px !important; }
+  button:not(.evlink, .linkbtn, .djn, .phone *, svg *, .map-ctrl *, .iconbtn), select:not(.phone *), input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file], .phone *) { min-height: 44px !important; }
+  .iconbtn, .map-ctrl button { min-width: 44px !important; min-height: 44px !important; border-radius: 8px !important; }
+}
+/* Başlıklar Archivo; harf arası eski yazı tipine göre sıkıydı */
+h1, h2, h3, h4, .lg160c .tx > b { font-family: var(--display) !important; letter-spacing: -.005em !important; word-spacing: .03em; }
+/* Parola kapısı tanıtım sitesinin devamı: aynı yazı tipi ve ana renk */
+#iqGate { font-family: var(--sans) !important; } #iqGate h1 { font-family: var(--display) !important; }
+#iqGate button { background: #008573 !important; border-radius: 8px !important; min-height: 44px; } #iqGate button:hover { background: #006a5c !important; }
+#iqGate input { border-radius: 8px !important; } #iqGate input:focus { border-color: #008573 !important; box-shadow: 0 0 0 3px #d5efea !important; }

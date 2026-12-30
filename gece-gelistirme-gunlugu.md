@@ -910,3 +910,12 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Değişmeyenler: Pano şemasındaki düğüm halkaları (şema çizimi), IQSite (yeni logosu yok).
 - Kaynak: IQ ailesi logo sayfaları (artifact 4kcomoQUqSK1uDomUyTVkp). Dosyalar iqpark/logo/, eski işaret logo/eski/. Kod iqpark/logo-v182/build.py (taban v181).
 - Test: 43 hesap, 682 ekran, hata 0, taşma 0; açık ve koyu tema. Ekran: 200-203. Yeni taban iqpark/logo-v182/index.html.
+
+## v183 · 30.12.2026 · Ortak görünüm (IQ ailesi kuralı) (CANLIDA, fabriq "İkisini de canlıya al" 30.12.2026)
+İstek (fabriq): IQOSTİM'deki ortak görünüm denetiminin (artifact Kww585bFsBfGBVm7U3FSXm) IQPark düzeltmeleri; "gönder" 30.12.2026.
+- Tanıtım sitesi: başlık Archivo, metin Inter, düğme köşesi 8 px ve yüksekliği 44 px, ana renk #008573; sağda dil seçimi (tr, en, ru, uz). Seçilen dil platformla ortak (osb.lang), /platform ve parola kapısı aynı dilde açılır.
+- Platform: başlık Archivo, bütün düğme ve kutular 8 px köşe, en az 44 px. Altın sol menü ve koyu dijital tema değişmedi. Sekmeler, grafik parçaları, kartlar ve satır içi bağlantılar düğme sayılmaz. Parola kapısı siteyle aynı renkte.
+- Yazı tipleri sayfaya gömülü (Archivo ve Inter artık Google'dan yüklenmez). Archivo'da Kiril harfi yok; Rusça başlıklar Inter.
+- Telefon görünümü (≤700 px) düğme boyuna dokunulmadı, sitede dil seçimi telefonda görünmez.
+- Kod: iqpark/ortak-v183/ (build.py, platform.css, tanitim.css, tanitim-dil.js, diller.json, f/, denetim.js; taban logo-v182). Canlıya: index.html → platform/iqpark.html, tanitim.html → tanitim-sitesi/iqpark-tanitim.html.
+- Test: 43 hesap, 682 ekran, js hatası 0, taşma 0; 1180, 1440, 1920; dört dil; açık tema. Ekran: 205, 206.
