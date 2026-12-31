@@ -941,3 +941,10 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Kod: basvuru-v186/build.py (taban saha-v185/index.html). Önizleme https://claude.ai/artifact/TwpUMQYf3KXMLhWQ6e7cFp
 - Test: sayfayı gören 6 hesap, 1180, 1440, 1920; dört dil; açık tema; uzun firma adı ve notla; kaydırma yok, js hatası 0. Ekran: 214.
 - Aynı sorun 1440'ta bölge müdüründe 9 sayfada daha var: zincir, cproj, permits, requests, ruhsat, procure, uyeler, emerg, kvkk (dokunulmadı).
+
+## v187 · 31.12.2026 · Bütün tablolar sayfaya sığar (ÖNİZLEME, canlı için onay bekliyor)
+İstek (fabriq, v186 kartında): "Al, kalan 9 tabloyu da hazırla".
+- Ortak kural: tablo sığmıyorsa hücre alt satıra iner; no, tarih, rakam ve durum bölünmez; yine sığmazsa sıkı düzen (tfit2, tfit3). Sığan tablonun ölçüsü değişmez. Sütun ve bilgi silinmedi. Firma simgesi adın solunda, ortada durur. Telefon görünümüne (≤700 px) dokunulmadı.
+- 9 tablo (kazı izinleri, inşaat projeleri, talepler, ruhsat, satınalma, üyeler ve tesisler, acil durum, kişisel veriler, yatırım zinciri) dışında öbür hesaplardaki arıza, saha takip, pano, konsolide ve kiracı tabloları da aynı kuralla sığdı.
+- Kod: tablolar-v187/build.py (taban basvuru-v186/index.html). Önizleme https://claude.ai/artifact/AxPyJoFzsmFrkmTk6p81u3
+- Test: 1440'ta bütün hesaplar, 687 ekran, kaydırma 0, js hatası 0; bölge müdürü ve işletmeci 1180 ru, 1280 en, 1440 uz, 1920 tr. Ekran: 215.

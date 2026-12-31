@@ -1,0 +1,9 @@
+// node wide.js html k n genişlik [dil]: listeler açıkken yatay kaydırma isteyen tablolar
+setTimeout(()=>{console.log('zaman');process.exit(1)},115000).unref();const{chromium}=require('playwright');(async()=>{const f=process.argv[2],[k,n,w]=process.argv.slice(3,6).map(Number),l=process.argv[6]||'tr';const b=await chromium.launch();const p=await b.newPage({viewport:{width:w,height:900}});const er=[];p.on('pageerror',e=>er.push(e.message));
+await p.addInitScript(l=>localStorage.setItem('osb.lang',l),l);await p.goto('file://'+f);await p.waitForTimeout(500);
+const U=(process.env.U||'').split(',').filter(Boolean);const us=U.length?U:await p.evaluate(()=>__E('S.db.users').map(u=>u.username));const R={};let c=0;
+for(const u of us.filter((x,i)=>i%n===k)){const r=await p.evaluate(async u=>{const E=__E,S=E('S');S.view='login';S.userId=null;try{E('doLogin')(u,E('DEMO_PASS'))}catch(e){}if(S.view!=='app')return null;const o=[];let c=0;
+for(const q of [...new Set(E('NAV').map(x=>x[1]))].filter(q=>q!=='sim'&&E('pageOK')(q)&&E('menuOK')(q))){S.page=q;S.sel=null;try{E('render')()}catch(e){o.push([q,'HATA '+e]);continue}c++;
+document.querySelectorAll('main button').forEach(x=>{if(/^\s*Listeyi aç/.test(x.textContent))x.click()});
+await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));document.querySelectorAll('main table').forEach(t=>{let e=t.parentElement;while(e&&e.tagName!=='MAIN'){const s=getComputedStyle(e);if(e.scrollWidth>e.clientWidth+1&&/auto|scroll|hidden/.test(s.overflowX)){o.push([q,e.className+' '+e.clientWidth+'/'+e.scrollWidth+' '+[...t.querySelectorAll('th')].map(x=>x.textContent).join('|').slice(0,150)]);break}e=e.parentElement}})}return{o,c}},u);if(r){c+=r.c;r.o.forEach(([q,x])=>{(R[q+' · '+x]=R[q+' · '+x]||[]).push(u)})}}
+console.log('ekran',c,'hata',er.slice(0,3));for(const x in R)console.log(x,'  <',R[x].length,R[x][0]);await b.close()})()
