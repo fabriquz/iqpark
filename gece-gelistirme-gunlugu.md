@@ -934,3 +934,10 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - Düzeldi: arıza ekranında her işin Ekip-1'e gitmesi; ekip listelerinin 3 ekiple sabit olması; dayanak satırının tablo sütunlarını kaydırması.
 - "Arızadan kapanışa" simülasyonunun 2. adımı, tur ve yardım metni yeni akışa uyarlandı.
 - Kayıt: z.fld.area, z.fld.tm. Kod: iqpark/saha-v185/ (build.py, saha-blok.js, saha-ceviri.js, e2e.js, sim.js; taban rapor-v184). Test: 43 hesap, 687 ekran, js hatası 0, taşma 0 (1440 tr, 1180 ru, 1440 en açık tema); uçtan uca akışlar ve simülasyon senaryosu geçti. Ekran: 211, 212.
+
+## v186 · 31.12.2026 · Başvurular tablosu sayfaya sığar (ÖNİZLEME, canlı için onay bekliyor)
+İstek (fabriq): "yatırımcıların müracaatı bölümü sayfaya sığacak şekilde tasarla, sayfayı sağ tarafa götürmeye gerek kalmasın".
+- Yatırım başvuruları listesi 13 sütundan 6 sütuna indi, bilgi eksilmedi: faaliyet firmanın, iletişim başvuranın, alan ve kanal tahsis türünün, istihdam yatırımın, tarih ve not durumun altında. Onayla ve Reddet yan yana; dar ekranda alt alta.
+- Kod: basvuru-v186/build.py (taban saha-v185/index.html). Önizleme https://claude.ai/artifact/TwpUMQYf3KXMLhWQ6e7cFp
+- Test: sayfayı gören 6 hesap, 1180, 1440, 1920; dört dil; açık tema; uzun firma adı ve notla; kaydırma yok, js hatası 0. Ekran: 214.
+- Aynı sorun 1440'ta bölge müdüründe 9 sayfada daha var: zincir, cproj, permits, requests, ruhsat, procure, uyeler, emerg, kvkk (dokunulmadı).
