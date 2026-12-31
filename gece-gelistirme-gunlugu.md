@@ -948,3 +948,12 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - 9 tablo (kazı izinleri, inşaat projeleri, talepler, ruhsat, satınalma, üyeler ve tesisler, acil durum, kişisel veriler, yatırım zinciri) dışında öbür hesaplardaki arıza, saha takip, pano, konsolide ve kiracı tabloları da aynı kuralla sığdı.
 - Kod: tablolar-v187/build.py (taban basvuru-v186/index.html). Önizleme https://claude.ai/artifact/AxPyJoFzsmFrkmTk6p81u3
 - Test: 1440'ta bütün hesaplar, 687 ekran, kaydırma 0, js hatası 0; bölge müdürü ve işletmeci 1180 ru, 1280 en, 1440 uz, 1920 tr. Ekran: 215.
+
+## v188 · 31.12.2026 · Üst çubuk sade, menüler orantılı (CANLIDA, fabriq kart: "Al"; ana artifact 1798747568-049c)
+İstek (fabriq): "profil çubuğundaki butonlar çok kalabalık, daha uygun yerlere kompakt şekilde koy"; "sol menü genişliği ile üst menü genişliği orantısız, her yer orantılı olsun".
+- Üst çubukta yalnız bildirim zili ve profil var. Dil, tema, Faturalama anahtarı ve "Demoyu sıfırla" profil menüsünde. Bütün roller için geçerli.
+- Marka alanı ile üst çubuk 60 px, "Bölge içi yönetim" ile "Firma ve saha işleri" 52 px; içerik ve ilk menü girişi aynı hizada. Sol menü 276 → 248 px. Üst menünün dört adımı eşit genişlikte; geniş ekranda çubuk, akış ve içerik aynı kenarlarda (en çok 1360 px).
+- Düzeldi: profil menüsünde "Çıkış yap" Rusça "Выдать", Özbekçe "Chiqim qilish" görünüyordu (depo çıkışının çevirisi).
+- 960 px ve altı görünüm değişmedi (390 ve 900'de ölçülerek karşılaştırıldı).
+- Kod: ustcubuk-v188/ (build.py, all.js; taban tablolar-v187/index.html). Önizleme https://claude.ai/artifact/1N641XuHY17Z8vzwogGw8Z
+- Test: 1440 tr bütün hesaplar 687 ekran, js hatası 0, taşma 0, tablo kaydırması 0; 1180 ru, 980 uz, 1280 tr (bölge müdürü, işletmeci); açık tema 1180. Ekran: 216, 217.
