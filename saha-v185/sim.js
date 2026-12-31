@@ -1,0 +1,13 @@
+// node sim.js <html>: "Arızadan kapanışa" senaryosu baştan sona
+const{chromium}=require('playwright');setTimeout(()=>{console.log('zaman');process.exit(1)},80000).unref();(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1440,height:900}});p.setDefaultTimeout(5000);const er=[];p.on('pageerror',e=>er.push(e.message));
+await p.goto('file://'+process.argv[2]);await p.waitForTimeout(600);const E=x=>p.evaluate(x=>__E(x),x);
+await E(`(()=>{doLogin('saha.e',DEMO_PASS);simEnter('demo',true)})()`);const st=()=>E(`(()=>{simTick();const s=simStep();return JSON.stringify({ti:s&&s.ti,ok:!!SIM.ok,fin:!!SIM.fin,pg:S.page,u:simMe()})})()`);
+const w=ms=>p.waitForTimeout(ms),D=()=>p.locator('dialog[open]').last(),click=(tx,row)=>p.evaluate(([tx,row])=>{const L=[...document.querySelectorAll('main button')].filter(b=>b.textContent.trim().replace(/\s+/g,' ')===tx&&(!row||(b.closest('tr,.wo,.nbcard,div')||b).textContent.includes(row)||(b.closest('.wo')||{textContent:''}).textContent.includes(row)));if(!L[0])throw new Error('düğme yok '+tx);L[0].click()},[tx,row]);
+await E("simStart('ariza')");await w(400);console.log(1,await st());
+await click('Arıza bildir');await D().locator('select').first().selectOption('electric');await D().locator('textarea').first().fill('Elektrik panosunda kıvılcım');await D().locator('button.primary').click();await w(500);console.log('  bitti',await st());
+await E('simNext()');await w(500);console.log(2,await st());const f=await E('SIM.v.f');const hl=await p.evaluate(()=>[...document.querySelectorAll('.simhl,[class*=simhl]')].map(e=>e.textContent.trim()));console.log('  vurgu',hl);await p.screenshot({path:'/tmp/w/s2.png'});
+await click('İş emrini gör',f);await w(500);console.log('  bitti',await st());await p.screenshot({path:'/tmp/w/s2b.png'});await p.evaluate(()=>document.querySelectorAll('dialog[open]').forEach(d=>d.close()));
+await E('simNext()');await w(500);console.log(3,await st());const o=await E('SIM.v.o');for(const x of ['Kabul et','Yola çıktım','Başladım']){await click(x,o);await w(150)}await w(300);console.log('  bitti',await st());
+await E('simNext()');await w(400);await click('Bitti',o);await D().locator('textarea').first().fill('Sigorta değişti');await D().locator('button.primary').click();await w(400);console.log(4,await st());
+await E('simNext()');await w(400);await click('Onayla ve kapat',o);await w(400);if(await p.locator('dialog[open]').count()){await D().locator('button.primary').click();await w(400)}console.log(5,await st());await w(1500);console.log('son',await E(`(()=>{simTick();const z=S.db.zones.E,o=z.orders.find(x=>x.id===SIM.v.o),f=z.faults.find(x=>x.id===SIM.v.f);return [SIM.ok,o.team,o.status,f.status]})()`));console.log('js',er);
+await b.close()})()

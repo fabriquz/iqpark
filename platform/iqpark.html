@@ -3016,10 +3016,10 @@ function assetActions(z, a) {
   if (can('orders', 'w')) out.push(h('button', { class: 'primary', onclick: async () => {
     const v = await formDialog('Bakım iş emri · ' + a.id, [
       { key: 'title', label: 'Başlık', required: true, value: a.type + ' bakımı (' + a.id + ')' },
-      { key: 'team', label: 'Ekip', type: 'select', options: ['Ekip-1', 'Ekip-2', 'Ekip-3'].map(x => ({ value: x, label: x })) },
+      { key: 'team', label: 'Ekip', type: 'select', value: SA.pickFor(z, { kind: a.kind, ref: a.id }), options: SA.opts() },
       { key: 'priority', label: 'Öncelik', type: 'select', options: Object.keys(PRIO_TR).map(k => ({ value: k, label: PRIO_TR[k] })), value: 'orta' },
       { key: 'due', label: 'Son tarih', type: 'date', required: true, value: addDays(7) }]);
-    if (!v) return; const w = createOrder(z, { title: v.title, type: 'periyodik', kind: a.kind, ref: a.id, team: v.team, priority: v.priority, due: v.due }); toast('İş emri ' + w.id + ' oluşturuldu', 'ok'); render();
+    if (!v) return; const w = createOrder(z, { title: v.title, type: 'periyodik', kind: a.kind, ref: a.id, team: v.team, pick: 1, priority: v.priority, due: v.due }); toast('İş emri ' + w.id + ' oluşturuldu', 'ok'); render();
   } }, 'Bakım iş emri aç'));
   return out;
 }
@@ -3031,10 +3031,7 @@ function faultActions(z, f) {
     const a = analyze(z, f.segId); a.comps.forEach(c => { notify(z, 'SMS', c.id, KINDS[f.kind].label + ' hizmetinde planlı olmayan kesinti (' + f.id + '). Ekip yönlendirildi.'); notify(z, 'Telegram', c.id, f.id + ': ' + KINDS[f.kind].label + ' kesintisi, tahmini süre belirlenecek.'); });
     f.notified = true; ksFaultSent(z, f); audit('notify', 'arıza ' + f.id, a.comps.length + ' firmaya bildirim (simülasyon)'); toast(a.comps.length + ' firmaya bildirim günlüğe yazıldı (simülasyon)', 'ok'); render();
   } }, f.notified ? 'Tekrar bilgilendir' : 'Etkilenenleri bilgilendir'));
-  if (!f.orderId && can('orders', 'w')) out.push(h('button', { class: 'primary', onclick: () => {
-    const w = createOrder(z, { title: KINDS[f.kind].label + ' arıza onarımı (' + f.id + ')', type: 'ariza', kind: f.kind, ref: f.segId, team: 'Ekip-1', priority: 'yuksek', due: addDays(1), faultId: f.id });
-    f.orderId = w.id; f.status = 'atandi'; toast('İş emri ' + w.id + ' Ekip-1\'e atandı', 'ok'); render();
-  } }, 'İş emri oluştur ve ekibe ata'));
+  if (!f.orderId && can('orders', 'w')) out.push(SA.faultBtn(z, f));
   out.push(faultCloseBtn(z, f));
   return out;
 }
@@ -3076,9 +3073,9 @@ function ordersPage() {
     (() => { if (w.type === 'ariza' || w.status === 'tamam' || !can('orders', 'w')) return null; const pi = plannedInfo(z, w, 'order'); if (!pi || !pi.a.comps.length) return null; return h('div', { class: 'toolbar nomargin' }, h('span', { class: 'small muted' }, pi.a.comps.length + ' firma etkilenebilir' + (w.notified ? ' · bildirildi' : '')), w.notified ? null : h('button', { class: 'small-btn', onclick: () => { notifyPlanned(z, w, 'order'); render(); } }, 'Önceden bilgilendir')); })());
   const add = can('orders', 'w') ? h('button', { class: 'primary', onclick: async () => {
     const v = await formDialog('Yeni iş emri', [{ key: 'title', label: 'Başlık', required: true }, { key: 'kind', label: 'Şebeke', type: 'select', options: NETK.map(k => ({ value: k, label: KINDS[k].label })) },
-      { key: 'team', label: 'Ekip', type: 'select', options: ['Ekip-1', 'Ekip-2', 'Ekip-3'].map(x => ({ value: x, label: x })) }, { key: 'priority', label: 'Öncelik', type: 'select', options: Object.keys(PRIO_TR).map(k => ({ value: k, label: PRIO_TR[k] })), value: 'orta' },
+      { key: 'team', label: 'Ekip', type: 'select', value: SA.first(z, NETK[0]), options: SA.opts() }, { key: 'priority', label: 'Öncelik', type: 'select', options: Object.keys(PRIO_TR).map(k => ({ value: k, label: PRIO_TR[k] })), value: 'orta' },
       { key: 'due', label: 'Son tarih', type: 'date', required: true, value: addDays(5) }]);
-    if (!v) return; createOrder(z, { title: v.title, type: 'kontrol', kind: v.kind || 'gas', ref: null, team: v.team, priority: v.priority, due: v.due }); toast('İş emri oluşturuldu', 'ok'); render();
+    if (!v) return; createOrder(z, { title: v.title, type: 'kontrol', kind: v.kind || 'gas', ref: null, team: v.team, pick: 1, priority: v.priority, due: v.due }); toast('İş emri oluşturuldu', 'ok'); render();
   } }, '+ Yeni iş emri') : null;
   const due = z.assets.filter(a => a.next < todayS && !z.orders.some(o => o.ref === a.id && o.status !== 'tamam')).slice(0, 8);
   return h('div', null, h('h2', null, 'İş emirleri ve bakım'), h('div', { class: 'toolbar' }, add),
@@ -11088,18 +11085,18 @@ function flMap(z, team) {
   z.orders.filter(w => ['acik', 'atandi', 'devam'].indexOf(w.status) >= 0 && (!team || w.team === team)).forEach(w => { const q = flXY(z, w), i = route ? route.ids.indexOf(w.id) : -1;
     const g = el('g', { class: 'job', style: 'cursor:pointer' }, el('title', null, w.id + ' · ' + w.title), el('circle', { cx: q.x, cy: q.y, r: 11, fill: COL[w.priority] || '#888' }), el('text', { x: q.x, y: q.y }, i >= 0 ? String(i + 1) : '•')); g.addEventListener('click', () => flTrailDlg(z, w)); svg.appendChild(g); });
   FL_TEAMS.forEach((tm, i) => { const v = F.veh.find(x => x.team === tm); if (!v) return; const last = z.orders.filter(w => w.team === tm).map(w => flLast(z, w)).filter(Boolean).sort((a, b) => b.at.localeCompare(a.at))[0], q = last ? { x: last.x, y: last.y - 16 } : { x: dp.x + 40 + i * 34, y: dp.y + 22 };
-    svg.appendChild(el('g', { class: 'veh' }, el('title', null, tm + ' · ' + v.plate), el('rect', { x: q.x - 15, y: q.y - 9, width: 30, height: 18, rx: 5, opacity: !team || team === tm ? 1 : .35 }), el('text', { x: q.x, y: q.y }, 'E' + (i + 1)))); });
+    svg.appendChild(el('g', { class: 'veh' }, el('title', null, tm + ' · ' + v.plate), el('rect', { x: q.x - 15, y: q.y - 9, width: 30, height: 18, rx: 5, opacity: !team || team === tm ? 1 : .35 }), el('text', { x: q.x, y: q.y }, SA.tag(tm)))); });
   return svg;
 }
 // ----- Gelen arıza ve talepler → iş emri (ekip, araç, öncelik, son tarih)
 async function flDispatch(z, src) {
-  const F = flS(z), def = src.teamHint || (src.kind === 'electric' ? 'Ekip-1' : ['water', 'sewer', 'storm'].indexOf(src.kind) >= 0 ? 'Ekip-2' : 'Ekip-3');
+  const F = flS(z), def = SA.def(src.teamHint || SA.first(z, src.kind));
   const v = await formDialog('İş emrine çevir ve ata · ' + src.id, [{ key: 'team', label: 'Ekip', type: 'select', value: def, options: FL_TEAMS.map(x => ({ value: x, label: x + ' · ' + t(F.crew[x].skill) })) },
     { key: 'veh', label: 'Araç', type: 'select', optionsFn: v => F.veh.filter(x => x.st === 'aktif').map(x => ({ value: x.plate, label: x.plate + ' · ' + t(x.type) + (x.team === (v.team || def) ? ' ★' : '') })), value: (F.veh.find(x => x.team === def) || F.veh[0]).plate },
     { key: 'priority', label: 'Öncelik', type: 'select', value: src.prio || 'yuksek', options: Object.keys(PRIO_TR).map(k => ({ value: k, label: t(PRIO_TR[k]) })) }, { key: 'due', label: 'Son tarih', type: 'date', value: addDays(src.prio === 'dusuk' ? 3 : 1), required: true }],
     { submit: 'İş emri aç ve ata', live: v => h('p', { class: 'small muted' }, h('b', null, (v.team || def)), ' · ', h('span', null, t('Ekip şefi')), ': ', h('span', { class: 'notr' }, F.crew[v.team || def].chief), ' · ', h('span', null, t('Açık iş')), ': ', h('b', { class: 'notr' }, String(flOpenJobs(z, v.team || def).length))) });
   if (!v) return;
-  const w = createOrder(z, { title: src.title, type: src.type || 'ariza', kind: src.kind || 'electric', ref: src.ref || null, team: v.team, priority: v.priority, due: v.due, faultId: src.faultId || null }); w.veh = v.veh;
+  const w = createOrder(z, { title: src.title, type: src.type || 'ariza', kind: src.kind || 'electric', ref: src.ref || null, team: v.team, pick: 1, priority: v.priority, due: v.due, faultId: src.faultId || null }); w.veh = v.veh;
   if (src.fault) { src.fault.orderId = w.id; src.fault.status = 'atandi'; } if (src.req) { src.req.orderId = w.id; src.req.status = src.req.status === 'yeni' ? 'islemde' : src.req.status; }
   const T = F.trail[w.id] = []; T.push({ st: 'atama', at: nowStr(), who: S.person, veh: v.veh, dev: '', x: flDepot(z).x, y: flDepot(z).y, note: v.team }); audit('create', 'iş emri ' + w.id, t('Atandı') + ' · ' + v.team + ' · ' + v.veh, z.code);
   if (flRouteOn(z) && F.plans[v.team]) flPlan(z, v.team, true);
@@ -11111,17 +11108,17 @@ function flIntake(z) { const out = [];
   return out; }
 // ----- Saha takip sayfası (dispeçer)
 function dispatchPage() {
-  const z = Z(), F = flS(z), w = can('dispatch', 'w'), a = can('dispatch', 'a'), on = flRouteOn(z), team = S.flTeam || 'Ekip-1', IN = flIntake(z);
+  const z = Z(), F = flS(z), w = can('dispatch', 'w'), a = can('dispatch', 'a'), on = flRouteOn(z), team = SA.def(S.flTeam), IN = flIntake(z);
   const open = z.orders.filter(o => ['acik', 'atandi', 'devam'].indexOf(o.status) >= 0), late = open.filter(o => o.due < todayS), onField = FL_TEAMS.filter(tm => open.some(o => o.team === tm && o.status === 'devam'));
   const kp = (ic, v, l, cls) => h('div', { class: 'evk ' + (cls || '') }, h('span', { class: 'ei' }, icon(ic, 20)), h('span', null, h('b', { class: 'notr' }, String(v)), h('span', { class: 'l' }, l)));
   const evs = []; z.orders.forEach(o => flTrail(z, o).forEach(e => evs.push({ o, e }))); evs.sort((x, y) => y.e.at.localeCompare(x.e.at));
   const plan = F.plans[team], act = on && plan ? flActual(z, team) : null;
-  return h('div', null, h('h2', null, 'Saha takip'), h('p', { class: 'muted small' }, 'Arıza ve talep iş emrine çevrilir, ekibe ve araca atanır. Saha ekibi kayıtlı cihazından kabul, yola çıkış, başlangıç ve kapanışı basar; her adım kişi, araç, cihaz, saat ve konumla kaydolur.'),
+  return h('div', null, h('h2', null, 'Saha takip'), h('p', { class: 'muted small' }, 'Arıza kaydedilince iş emri açılır ve alanın ekibine kendiliğinden gider. Ekibi olmayan alandaki arızalar ve firma talepleri aşağıda atanmayı bekler.'),
     h('div', { class: 'evkpis' }, kp('inbox', IN.length, 'İş emri bekleyen arıza ve talep', IN.length ? 'warn' : 'ok'), kp('clip', open.length, 'Açık iş emri'), kp('truck', onField.length + ' / ' + FL_TEAMS.length, 'Sahada çalışan ekip'), kp('clock', late.length, 'Son tarihi geçen', late.length ? 'bad' : 'ok')),
     h('h3', { class: 'sp' }, 'Gelen arıza ve talepler'), table([{ label: 'No', render: r => h('span', { class: 'mono' }, r.id) }, { label: 'Kaynak', render: r => h('div', null, h('span', null, r.src), h('div', { class: 'small muted notr' }, r.who)) }, { label: 'Konu', render: r => h('div', null, h('b', null, r.title), h('div', { class: 'small muted' }, r.text)) }, { label: 'Zaman', render: r => h('span', { class: 'mono small' }, r.at) }, { label: 'Kural önerisi', render: r => typeof yzTriCell === 'function' ? yzTriCell(z, r) : null },
-      { label: '', render: r => w ? h('button', { class: 'primary', onclick: () => flDispatch(z, r) }, 'İş emrine çevir') : null }], IN, 'İş emri bekleyen arıza ya da talep yok'),
+      { label: '', render: r => w ? h('button', { class: 'primary', onclick: () => flDispatch(z, r) }, 'İş emrine çevir') : null }], IN, 'İş emri bekleyen arıza ya da talep yok'), SA.sent(z),
     h('div', { class: 'toolbar sp' }, h('h3', { class: 'nomargin' }, 'Harita ve rota'), h('div', { class: 'minseg', style: 'margin:0' }, FL_TEAMS.map(tm => h('button', { class: tm === team ? 'on' : '', onclick: () => { S.flTeam = tm; render(); } }, h('span', null, tm), ' ', h('b', { class: 'notr' }, String(flOpenJobs(z, tm).length)))))),
-    flMap(z, team), h('div', { class: 'fllegend' }, on ? [h('span', null, h('i', { style: 'border-color:var(--accent);border-top-style:dashed' }), t('Planlanan rota')), h('span', null, h('i', { style: 'border-color:#c0563f' }), t('Gerçekleşen iz'))] : null, h('span', null, t('Yüksek / orta / düşük öncelik; numara rota sırası')), h('span', null, t('E1–E5: ekip araçları'))),
+    flMap(z, team), h('div', { class: 'fllegend' }, on ? [h('span', null, h('i', { style: 'border-color:var(--accent);border-top-style:dashed' }), t('Planlanan rota')), h('span', null, h('i', { style: 'border-color:#c0563f' }), t('Gerçekleşen iz'))] : null, h('span', null, t('Yüksek / orta / düşük öncelik; numara rota sırası')), h('span', null, t('E ve numara: ekip araçları'))),
     h('div', { class: 'btpanel' }, h('div', { class: 'bthead' }, h('div', null, h('h3', { class: 'nomargin' }, h('span', null, 'Rota optimizasyonu'), ' ', badge(on ? 'Açık' : 'Kapalı', on ? 'st-vacant' : '')), h('div', { class: 'small muted' }, 'Bölge bazında ayar. Önerilen eşik: 300 hektar üstü, parçalı bölge ya da 3’ten fazla saha aracı.', ' ', h('span', null, t('Bu bölgede')), ' ', h('b', { class: 'notr' }, String(F.veh.length)), ' ', h('span', null, t('araç')), '.')),
       a ? h('button', { class: on ? '' : 'primary', 'aria-pressed': on ? 'true' : 'false', onclick: () => flRouteSet(z, !on) }, on ? 'Kapat' : 'Aç') : null),
       !on ? h('p', { class: 'small muted', style: 'margin:.6rem 0 0' }, 'Kapalıyken iş emirleri haritadan elle atanır; devriye ve kontrol noktaları yeterlidir.') : [
@@ -11165,7 +11162,7 @@ function fleetPage() {
 }
 // ----- Saha uygulaması (telefon görünümü): kayıtlı cihaz, araç, adım adım iz
 PAGES.field = function () {
-  const z = Z(), F = flS(z), me = S.db.users.find(u => u.id === S.userId) || {}, team = S.role === 'field' ? (me.team || 'Ekip-1') : (S.team || S.orderTeam || 'Ekip-1'), crew = F.crew[team];
+  const z = Z(), F = flS(z), me = S.db.users.find(u => u.id === S.userId) || {}, team = SA.def(S.role === 'field' ? me.team : (S.team || S.orderTeam)), crew = F.crew[team];
   const myDevs = F.dev.filter(d => d.user === me.username || crew.members.some(m => m.name === d.person));
   const devId = S.flDev && (S.flDev === 'X' || F.dev.some(d => d.id === S.flDev)) ? S.flDev : ((myDevs.find(d => d.user === me.username) || myDevs.find(d => d.st === 'aktif') || {}).id || 'X'), dev = F.dev.find(d => d.id === devId), ok = !!dev && dev.st === 'aktif';
   const veh = F.veh.find(v => v.plate === S.flVeh) || F.veh.find(v => v.team === team) || F.veh[0], who = dev ? dev.person : (me.name || S.person);
@@ -11174,7 +11171,7 @@ PAGES.field = function () {
   const step = (w, st, extra) => { const ev = flStep(z, w, st, Object.assign({ who, veh: veh ? veh.plate : '', dev: devId === 'X' ? '' : devId }, extra || {})); if (st === 'basla') { w.status = 'devam'; const f = w.faultId && z.faults.find(x => x.id === w.faultId); if (f) f.status = 'onarimda'; } if (st === 'bitti') w.status = 'onay'; if (S.offline) toast('Çevrimdışı kaydedildi, bağlanınca eşitlenecek'); render(); return ev; };
   const finish = async w => { if (!ok) { toast('Kayıtlı ve aktif cihaz olmadan iş kapatılamaz.', 'err'); return; } const v = await formDialog('İşi bitir · ' + w.id, [{ key: 'close', label: 'Kapanış tipi', type: 'select', options: FL_CLOSE.map(x => ({ value: x, label: t(x) })) }, { key: 'note', label: 'Not', type: 'textarea' }, { key: 'code', label: 'Firma onay kodu (varsa)' }], { submit: 'Bitir ve onaya gönder' }); if (!v) return;
     if (v.note) w.notes.push(nowStr().slice(11) + ' · ' + v.note); step(w, 'bitti', { note: t(v.close) + (v.code ? ' · ' + t('firma kodu') + ' ' + v.code : '') }); };
-  const card = w => { const T = flTrail(z, w).filter(e => e.st !== 'atama'), n = T.length, ri = route ? route.indexOf(w.id) : -1, next = ['kabul', 'yola', 'basla', 'bitti'][n];
+  const card = w => { const T = SA.steps(z, w), n = T.length, ri = route ? route.indexOf(w.id) : -1, next = ['kabul', 'yola', 'basla', 'bitti'][n];
     return h('div', { class: 'wo pr-' + w.priority }, h('div', { class: 'wo-top' }, h('b', { class: 'mono' }, (ri >= 0 ? (ri + 1) + '. ' : '') + w.id), badge(PRIO_TR[w.priority], 'pr-' + w.priority)), h('div', null, w.title), h('div', { class: 'small muted' }, h('span', null, 'Son tarih'), ' ', h('span', { class: 'mono' }, w.due)),
       h('div', { class: 'flsteps', 'aria-label': n + '/4' }, [0, 1, 2, 3].map(i => h('span', { class: i < n ? 'on' : '' }))), n ? h('div', { class: 'small muted' }, h('span', null, flSt(T[n - 1].st)[1]), ' · ', h('span', { class: 'mono' }, T[n - 1].at.slice(11)), ' · ', h('span', { class: 'mono' }, flGeo(z, T[n - 1].x, T[n - 1].y))) : null,
       (w.notes || []).map(x => h('div', { class: 'small note' }, x)), (w.photos || []).map(src => h('img', { class: 'thumb', src, alt: 'Saha fotoğrafı' })),
@@ -11296,7 +11293,7 @@ function yzScreen() {
 const yzRole = () => S.view !== 'app' ? t('Ziyaretçi') : t(ROLE_LABEL[S.role] || S.role);
 // ----- Yerel yardım: ekranı anlatır, sık sorulara cevap verir, veri sorularını yerel kurallarla yanıtlar
 const YZ_FAQ = [[/şifre|parola|giriş|login|password|sign in/i, 'Giriş için kullanıcı adınızı ve şifrenizi girin. Şifrenizi unuttuysanız bölgenizin BT birimine başvurun; aşağıdaki "Destek ekibine ilet" düğmesi talebinizi doğrudan iletir.'],
-  [/iş emri|work order|наряд/i, 'İş emri açmak için Operasyon menüsünde "İş emirleri" ya da "Saha takip" ekranına gidin. Arızadan iş emri açmak için "İş emrine çevir" düğmesine basın; ekip, araç, öncelik ve son tarihi seçin.'],
+  [/iş emri|work order|наряд/i, 'İş emri açmak için Operasyon menüsünde "İş emirleri" ya da "Saha takip" ekranına gidin. Arızanın iş emri kendiliğinden açılır ve alanın ekibine gider; alanları ve ekipleri "Alanlar ve ekipler" ekranında düzenlersiniz.'],
   [/imza|e-imzo|onay|sign|approv/i, 'Onay bekleyen işler "Masam" ekranında toplanır. "Onayla ve imzala" düğmesi E-IMZO penceresini açar; imza sonrası karar Evraklara kaydolur.'],
   [/rapor|report|отчёт/i, 'Raporlar "Dönem raporları" ekranındadır. Rapor hazırlayan birim imzalar, bölge müdürü onaylar; onaylı rapor Bakanlıkta "Gelen raporlar"a düşer.'],
   [/fatura|ödeme|borç|invoice|payment|debt/i, 'Faturalar "Fatura ve tahsilat" ekranında. Firma kullanıcıları kendi faturalarını "Firmam" ekranından görüp öder.'],
@@ -11709,14 +11706,14 @@ const TUR_STEPS = {
     { u: 'merkez', pg: 'minhome', ic: 'shield', c: '#3567b7', ti: 'Bakanlık: bölge kaydı, raporlar, yükümlülükler', tx: 'Bakanlık yeni bölgeyi açar, bölgelerden gelen dönem raporlarını inceler ve yatırım yükümlülüklerini ülke genelinde izler.' },
     { u: 'mudur.a', pg: 'home', ic: 'building', c: '#2c8a7a', ti: 'Bölge müdürü: günlük işler tek masada', tx: 'Onay bekleyen başvurular, sözleşmeler, arızalar ve ödemeler müdürün masasına düşer. Her iş kimde, ne zamandan beri bekliyor görünür.' },
     { u: 'yatirimci', pg: null, ic: 'coins', c: '#b7791f', ti: 'Yatırımcı: başvurudan sözleşmeye çevrimiçi', tx: 'Yatırımcı parseli seçer, başvurur, belgelerini yükler ve sözleşmeyi E-IMZO ile imzalar. Kâğıt ve kapı kapı dolaşma biter.' },
-    { u: 'operasyon', pg: 'dispatch', ic: 'wrench', c: '#d0582a', ti: 'Operasyon merkezi: arıza ve talepler iş emrine döner', tx: 'Gelen arızayı platformun kuralları sınıflandırır ve doğru birime önerir. Operasyon merkezi tek tıkla iş emri açar, ekip ve etkilenen firmalar Telegram\'dan haber alır.' },
+    { u: 'operasyon', pg: 'dispatch', ic: 'wrench', c: '#d0582a', ti: 'Operasyon merkezi: arıza ve talepler iş emrine döner', tx: 'Arıza kaydedilince iş emri açılır ve o alanın ekibine düşer. Operasyon merkezi izler, gerekirse gerekçe yazarak başka ekibe aktarır.' },
     { u: 'saha1', pg: null, ic: 'map', c: '#c0392b', ti: 'Saha ekibi: telefondan iş emri, konum ve fotoğraf', tx: 'Ekip işi kayıtlı cihazıyla alır, yola çıkar, fotoğrafla kapatır. Kim, hangi araçla, nerede, ne zaman: hepsi kayda geçer.' },
     { u: 'firma', pg: null, ic: 'building', c: '#8a63d2', ti: 'Firma portalı: hizmetler ve ödemeler', tx: 'Bölgedeki firma faturalarını öder, arıza bildirir, izin ve belge ister. Bölge yönetimi firmayla tek kanaldan konuşur.' }],
   op: [
     { u: 'isletmeci', pg: null, ic: 'building', c: '#1f4f8f', ti: 'İşletmeci şirket: bütün sahalar tek panoda', tx: 'Yönetim şirketi kendi sahalarının doluluğunu, gelirini ve açık işlerini tek ekranda karşılaştırır.' },
     { u: 'kiralama', pg: null, ic: 'coins', c: '#b7791f', ti: 'Kiralama ve satış: teklif ve kira sözleşmeleri', tx: 'Boş alanlar, verilen teklifler ve biten sözleşmeler tek listede. Kiracı adayına teklif buradan gider.' },
     { u: 'saha.e', pg: 'home', ic: 'shield', c: '#2c8a7a', ti: 'Bölge müdürü: günlük işler tek masada', tx: 'Onaylar, arızalar, ödemeler ve sözleşmeler saha müdürünün masasına düşer.' },
-    { u: 'operasyon.e', pg: 'dispatch', ic: 'wrench', c: '#d0582a', ti: 'Operasyon merkezi: arıza ve talepler iş emrine döner', tx: 'Gelen arızayı platformun kuralları sınıflandırır, operasyon merkezi iş emri açar ve doğru ekibe atar.' },
+    { u: 'operasyon.e', pg: 'dispatch', ic: 'wrench', c: '#d0582a', ti: 'Operasyon merkezi: arıza alanın ekibine kendiliğinden gider', tx: 'Arıza kaydedilince iş emri açılır ve o alanın ekibine düşer. Operasyon merkezi izler, gerekirse gerekçe yazarak başka ekibe aktarır.' },
     { u: 'saha1.e', pg: null, ic: 'map', c: '#c0392b', ti: 'Saha ekibi: telefondan iş emri, konum ve fotoğraf', tx: 'Ekip işi kayıtlı cihazıyla alır ve fotoğrafla kapatır; iz kaydı tutulur.' },
     { u: 'firma.e', pg: null, ic: 'building', c: '#8a63d2', ti: 'Kiracı firma: hizmetler ve ödemeler', tx: 'Kiracı faturasını öder, arıza bildirir, izin ister.' }]
 };
@@ -12399,9 +12396,9 @@ function usersPage() {
   const fields = (u) => [{ key: 'name', label: 'Ad soyad', required: true, value: u ? u.name : '' },
     { key: 'username', label: 'Kullanıcı adı', required: true, value: u ? u.username : '' },
     { key: 'role', label: 'Rol', type: 'select', options: roleOpts, value: u ? u.role : 'investment' },
-    { key: 'team', label: 'Ekip (yalnızca saha rolü)', type: 'select', options: [['', '—'], ['Ekip-1', 'Ekip-1'], ['Ekip-2', 'Ekip-2'], ['Ekip-3', 'Ekip-3']].map(x => ({ value: x[0], label: x[1] })), value: u && u.team || '' },
+    { key: 'team', label: 'Ekip (yalnızca saha rolü)', type: 'select', options: [{ value: '', label: '—' }].concat((flS(z), SA.opts())), value: u && u.team || '' },
     { key: 'companyId', label: 'Firma (yalnızca firma portalı rolü)', type: 'select', numeric: true, options: [{ value: '', label: '—' }].concat(z.companies.map(c => ({ value: c.id, label: c.name }))), value: u && u.companyId || '' }];
-  const apply = (u, v) => { u.name = v.name; u.username = v.username; u.role = v.role; const b = z.roleDefs[v.role].base; u.team = b === 'field' ? (v.team || 'Ekip-1') : null; u.companyId = b === 'company' ? (v.companyId || null) : null; };
+  const apply = (u, v) => { u.name = v.name; u.username = v.username; u.role = v.role; const b = z.roleDefs[v.role].base; u.team = b === 'field' ? SA.def(v.team) : null; u.companyId = b === 'company' ? (v.companyId || null) : null; };
   const uniq = (name, id) => !S.db.users.some(x => x.id !== id && x.username.toLowerCase() === name.toLowerCase());
   const add = canW ? h('button', { class: 'primary', onclick: async () => {
     const pw = genPass(); const v = await formDialog('Kullanıcı ekle', fields(null).concat([{ key: 'password', label: 'Geçici parola', required: true, value: pw }]), { submit: 'Hesabı aç' }); if (!v) return;
@@ -16819,11 +16816,11 @@ const SIM_SC = [
         ok: c => { const f = simNew(c.z.faults, c.seen.faults); if (f && f.kind === 'electric') { c.v.f = f.id; return true; } },
         bad: c => { const f = simNew(c.z.faults, c.seen.faults); if (f && f.kind !== 'electric') return t('Arıza kaydı açıldı ama hizmet olarak') + ' ' + t(KINDS[f.kind].label) + ' ' + t('seçildi. Bu senaryodaki saha ekibi elektrik ekibi; yanlış hizmet seçilince iş emri başka ekibe gider. “Adımı yeniden dene” ile tekrar aç ve Elektrik seç.'); },
         done: 'Arıza kaydı açıldı ve operasyon merkezinin listesine düştü. Firma kayıt numarasını gördü.' },
-      { u: 'operasyon.e', pg: 'faults', ti: 'İş emrine çevir', do: 'Arıza ve talepler listesinde az önce açılan arızanın satırında “İş emri oluştur ve ekibe ata” düğmesine bas.',
-        why: 'Arıza iş emrine dönmeden saha ekibine iş gitmez. Platform elektrik arızasını elektrik ekibine (Ekip-1) atar.', hint: 'Satır en üstte, durumu “Yeni”. Vurgulanan düğmeye bas; “Çözüldü olarak kapat”a basma.', hl: ['İş emri oluştur ve ekibe ata'], row: c => c.v.f,
-        ok: c => { const f = c.z.faults.find(x => x.id === c.v.f); if (f && f.orderId) { c.v.o = f.orderId; return true; } },
-        bad: c => { const f = c.z.faults.find(x => x.id === c.v.f); if (f && f.status === 'cozuldu' && !f.orderId) return 'Arızayı iş emri açmadan “Çözüldü” diye kapattın. Saha ekibine iş gitmedi, firma da sorununu çözülmüş sanacak. “Adımı yeniden dene” ile geri al.'; },
-        done: 'İş emri açıldı ve Ekip-1’e atandı. Arızanın durumu “Atandı” oldu.' },
+      { u: 'operasyon.e', pg: 'faults', ti: 'İşin ekibe gittiğini gör', do: 'Arıza ve talepler listesinde az önce açılan arızanın satırında “İş emrini gör” düğmesine bas. Açılan pencerede ekibin Ekip-1 olduğuna bak ve pencereyi kapat.',
+        why: 'Arıza kaydedilince iş emri kendiliğinden açılır ve arızanın olduğu alanın ekibine gider. Operasyon merkezi yalnız gerektiğinde, gerekçe yazarak başka ekibe aktarır.', hint: 'Satır en üstte, durumu “Ekip atandı”. “Başka ekibe aktar”a basma.', hl: ['İş emrini gör'], row: c => c.v.f,
+        ok: c => { const f = c.z.faults.find(x => x.id === c.v.f), o = f && f.orderId && c.z.orders.find(x => x.id === f.orderId); if (o && o.team === 'Ekip-1' && S.flSeen === o.id) { c.v.o = o.id; return true; } },
+        bad: c => { const f = c.z.faults.find(x => x.id === c.v.f), o = f && f.orderId && c.z.orders.find(x => x.id === f.orderId); if (o && o.team !== 'Ekip-1') return 'İş Ekip-1’de değil. Bu senaryodaki saha ekibi Ekip-1; “Adımı yeniden dene” ile geri al.'; },
+        done: 'İş emri Ekip-1’de. Kimse elle atamadı; alanın elektrik ekibi olduğu için kendiliğinden gitti.' },
       { u: 'saha1.e', pg: 'field', ti: 'İşi kabul et ve başla', do: 'Saha uygulamasında iş emri kartında sırayla “Kabul et”, “Yola çıktım” ve “Başladım” düğmelerine bas.',
         why: 'Her adım kişi, cihaz, saat ve konumla kaydolur; operasyon merkezi ekibin nerede olduğunu canlı görür.', hint: 'Kart, arıza numarasını taşıyan yüksek öncelikli iş emridir. Düğmenin adı her basışta değişir.', hl: ['Kabul et', 'Yola çıktım', 'Başladım'], row: c => c.v.o,
         ok: c => { const o = c.z.orders.find(x => x.id === c.v.o); return o && (o.status === 'devam' || o.status === 'onay' || o.status === 'tamam'); },
@@ -18236,7 +18233,7 @@ const YP_GROUPS = [
   ['Yatırım ve yerleşim', ['leads', 'applications', 'onboarding', 'parcels', 'pdz', 'contracts', 'cproj', 'ruhsat', 'incentives', 'lease']],
   ['Firmalar ve hizmetler', ['tdo', 'companies', 'zmod', 'uyeler', 'tpark', 'requests', 'musteri', 'alter', 'svc', 'announce', 'share', 'ext', 'ortak', 'kongre']],
   ['Gelişim ofisleri', ['trade', 'miu', 'cluster', 'jobs', 'aday', 'egitim', 'dijdon', 'yesil', 'zw', 'carbon']],
-  ['Operasyon', ['faults', 'orders', 'maint', 'dispatch', 'fleet', 'field', 'permits', 'ohs', 'gate', 'sebeke', 'scada', 'emerg', 'digital', 'inspsite']],
+  ['Operasyon', ['faults', 'orders', 'maint', 'dispatch', 'alanlar', 'fleet', 'field', 'permits', 'ohs', 'gate', 'sebeke', 'scada', 'emerg', 'digital', 'inspsite']],
   ['Harita ve varlıklar', ['map', 'assets', 'twin']],
   ['Enerji ve abonelik', ['billing', 'energy', 'enmud', 'guc', 'enbench']],
   ['Gelir ve tedarik', ['dues', 'gelirnok', 'ticari', 'atm', 'sarj', 'procure', 'supply', 'guar']],
@@ -18255,7 +18252,7 @@ const YP_MERGE = [
   ['trade', 'miu', 'cluster'],
   ['jobs', 'aday'],
   ['yesil', 'zw', 'carbon'],
-  ['dispatch', 'fleet', 'field'],
+  ['dispatch', 'alanlar', 'fleet', 'field'],
   ['energy', 'enmud', 'guc', 'enbench'],
   ['gelirnok', 'ticari', 'atm', 'sarj'],
   ['procure', 'supply', 'guar'],
@@ -18669,7 +18666,7 @@ html { scroll-behavior: smooth; }
     ['Şirket', ['co_home', 'co_gl', 'co_bud', 'co_tax', 'co_hr', 'co_corp']],
     ['Yatırım ve yerleşim', ['leads', 'applications', 'onboarding', 'parcels', 'pdz', 'contracts', 'cproj', 'ruhsat', 'incentives', 'lease']],
     ['Firmalar ve hizmetler', ['tdo', 'companies', 'zmod', 'uyeler', 'tpark', 'requests', 'musteri', 'alter', 'svc', 'announce', 'share', 'ext', 'ortak', 'kongre']],
-    ['Operasyon ve altyapı', ['faults', 'orders', 'maint', 'dispatch', 'fleet', 'field', 'permits', 'ohs', 'gate', 'sebeke', 'scada', 'emerg', 'digital', 'inspsite', 'map', 'assets', 'twin', 'billing', 'energy', 'enmud', 'guc', 'enbench']],
+    ['Operasyon ve altyapı', ['faults', 'orders', 'maint', 'dispatch', 'alanlar', 'fleet', 'field', 'permits', 'ohs', 'gate', 'sebeke', 'scada', 'emerg', 'digital', 'inspsite', 'map', 'assets', 'twin', 'billing', 'energy', 'enmud', 'guc', 'enbench']],
     ['Gelişim ofisleri', ['trade', 'miu', 'cluster', 'jobs', 'aday', 'egitim', 'dijdon', 'yesil', 'zw', 'carbon']],
     ['Finans ve yönetim', ['dues', 'gelirnok', 'ticari', 'atm', 'sarj', 'procure', 'supply', 'guar', 'board', 'strategy', 'comply', 'kalite', 'consolidated', 'halkla', 'site', 'hr']],
     ['Firmam', ['mytdo', 'myizin', 'mystaffhome', 'mycompany', 'mydocs', 'myruhsat', 'myusers']],
@@ -19639,7 +19636,7 @@ ${W} .shell .sidebar .sname span, ${W} .shell .sidebar .suser .iconbtn { color: 
       const b = dyOf(z, m[1]), go = b && dyGo(b); if (!b && /^AR-/.test(m[1])) return;
       const line = h('div', { class: 'dyline small ' + (b ? '' : 'muted') }, h('span', null, t('Dayanak') + ': '), b ? (go ? h('a', { href: '#', onclick: ev => { ev.preventDefault(); go(); } }, dyLabel(z, b)) : h('span', null, dyLabel(z, b))) : h('span', null, t('kayıtlı değil (v167 öncesi)')));
       if (el.tagName === 'TD' || el.tagName === 'SPAN' && el.parentElement && el.parentElement.tagName === 'DIV' && el.parentElement.parentElement && el.parentElement.parentElement.tagName === 'TD') (el.tagName === 'TD' ? el : el.parentElement).appendChild(line);
-      else host.insertAdjacentElement('afterend', line); });
+      else if (host.tagName === 'TD') host.appendChild(line); else host.insertAdjacentElement('afterend', line); });
   }
   { const _r = render; render = function () { const x = _r.apply(this, arguments); try { if (S.view === 'app') dyDecorate(document.querySelector('main')); } catch (e) { /* sessiz */ } return x; }; }
   { const st = document.createElement('style'); st.textContent = '.dyline { margin-top: .15rem; color: var(--muted); font-size: .78rem; line-height: 1.25; } .dyline a { color: var(--accent, #1f6fb2); text-decoration: none; } .dyline a:hover { text-decoration: underline; } .wo .dyline { margin: .1rem 0 .2rem; }'; document.head.appendChild(st); }
@@ -22315,6 +22312,319 @@ ${A} main .nbk { border-color: color-mix(in srgb, var(--yan) 65%, transparent); 
   Object.keys(TR181).forEach(k => { if (!I18N[k]) I18N[k] = TR181[k]; }); if (typeof TC !== 'undefined' && TC.clear) TC.clear();
 }
 try { if (typeof AK_PREVIEW === 'string' && S.userId && !(((window.location && window.location.hash) || '').replace(/^#/, ''))) { const pg = AK_PREVIEW.split('~')[1]; if (pg && S.page !== pg && pageOK(pg)) S.page = pg; } } catch (e) { /* sessiz */ }
+
+// ===== v185: Saha takip S1. Alanlar, ekipler ve arızanın alanın ekibine kendiliğinden gitmesi =====
+// Alan = parsel kümesi + elektrik, su ve yol ekibi (z.fld.area). Ekipler z.fld.tm'de; FL_TEAMS ve FL_UNITS bulunulan bölgeye göre yerinde güncellenir.
+// Arıza kaydedilince iş emri açılır ve arızanın olduğu alanın ekibine gider. O alanın o işe bakan ekibi yoksa iş operasyon merkezinde bekler.
+const SA = (() => {
+  const { hero, facts, xBtn, zoneMap } = NBX, WHO = 'IQPark', RED = '#ff7d72', PAL = ['#4fb4ff', '#4fe0b0', '#ffc861', '#a897ff', '#ff9fc0', '#5ff0ff', '#d9a77a', '#b8e35c'];
+  const DEF = [['Ekip-1', 'elk'], ['Ekip-4', 'elk'], ['Ekip-2', 'su'], ['Ekip-5', 'su'], ['Ekip-3', 'yol']];
+  const UN = [['elk', 'Elektrik', 'bolt', 'Elektrik ve aydınlatma'], ['su', 'Su', 'drop', 'Su, kanalizasyon ve yağmur suyu'], ['yol', 'Yol', 'route', 'Yol, gaz, fiber ve genel bakım']];
+  const SKILL = { elk: 'Elektrik ve aydınlatma', su: 'Su ve kanalizasyon', yol: 'Yol, peyzaj ve genel bakım' };
+  const unitOf = k => k === 'electric' ? 'elk' : ['water', 'sewer', 'storm'].indexOf(k) >= 0 ? 'su' : 'yol', unName = k => UN.find(u => u[0] === k)[1];
+  const OPEN = ['acik', 'atandi', 'devam'], isOpen = w => OPEN.indexOf(w.status) >= 0, mayEdit = () => can('dispatch', 'a'), mayMove = () => can('dispatch', 'w');
+
+  // ----- Ekip listesi: bölgenin kaydından
+  let mark = '';
+  function put(tm) { const k = tm.map(x => x.n + '|' + x.u).join(';'); if (k === mark) return; mark = k;
+    FL_UNITS.forEach(u => { u.teams = tm.filter(x => x.u === u.key).map(x => x.n); }); FL_TEAMS.length = 0; FL_UNITS.forEach(u => FL_TEAMS.push(...u.teams));
+    const C = { elk: ['bolt', '#d39b18'], su: ['drop', '#2f7fd1'], yol: ['leaf', '#3d9a5f'] }; if (typeof VIS_TYPE !== 'undefined') { tm.forEach(x => { VIS_TYPE[x.n] = C[x.u]; }); VIS_TMAP = null; } }
+  function init(z, F) {
+    if (!F.tm) F.tm = Object.keys(F.crew).map(n => ({ n, u: F.crew[n].unit })).sort((a, b) => DEF.findIndex(d => d[0] === a.n) - DEF.findIndex(d => d[0] === b.n));
+    if (!F.area) { const P = z.parcels || [], n = P.length ? Math.max(...P.map(p => p.col)) + 1 : 0, step = Math.max(1, Math.ceil(n / 3)), ok = x => F.crew[x] ? x : null;
+      F.area = [['Alan A', 'Ekip-1', 'Ekip-2', 'Ekip-3'], ['Alan B', 'Ekip-4', 'Ekip-5', 'Ekip-3'], ['Alan C', 'Ekip-1', 'Ekip-2', null]].map((a, i) => ({ id: 'AL-' + (i + 1), name: a[0], c: PAL[i], pc: P.filter(p => Math.min(2, Math.floor(p.col / step)) === i).map(p => p.id), t: { elk: ok(a[1]), su: ok(a[2]), yol: ok(a[3]) } })).filter(a => a.pc.length); F.an = 4; }
+  }
+  { const _f = flS; flS = function (z) { if (!(z.fld && z.fld.v === 2)) put(DEF.map(d => ({ n: d[0], u: d[1] }))); const F = _f(z); if (!F.tm || !F.area) init(z, F); put(F.tm); return F; }; }
+  const areas = z => flS(z).area, teamsOf = (z, u) => flS(z).tm.filter(x => x.u === u).map(x => x.n);
+  const def = x => FL_TEAMS.indexOf(x) >= 0 ? x : FL_TEAMS[0];
+  const tag = tm => { const m = String(tm).match(/\d+/); return m ? 'E' + m[0] : String(tm).slice(0, 2).toUpperCase(); };
+  const opts = () => FL_TEAMS.map(x => ({ value: x, label: x }));
+
+  // ----- Yer: arızanın, varlığın ya da firmanın bulunduğu parsel ve alan
+  function parcelAt(z, o) {
+    const P = z.parcels || []; if (!P.length) return null; const near = (x, y) => { let b = null, bd = 1e9; P.forEach(p => { const dx = Math.max(p.x - x, 0, x - p.x - p.w), dy = Math.max(p.y - y, 0, y - p.y - p.h), d = Math.hypot(dx, dy); if (d < bd) { bd = d; b = p; } }); return b; };
+    const f = o.faultId ? z.faults.find(x => x.id === o.faultId) : o.segId ? o : null, sg = segOf(z, f ? f.segId : o.ref);
+    if (f && sg && sg.col != null) { const c = z.companies.find(x => f.reporterId ? x.id === f.reporterId : x.name === f.reporter), p = c && P.find(x => x.companyId === c.id); if (p && p.col === sg.col && (!sg.side || p.side === sg.side)) return p; }
+    if (sg) return near((sg.x1 + sg.x2) / 2, (sg.y1 + sg.y2) / 2);
+    const a = o.ref && z.assets.find(x => x.id === o.ref); if (a) { const g = a.x != null ? a : segOf(z, a.segId); if (g) return a.x != null ? near(a.x, a.y) : near((g.x1 + g.x2) / 2, (g.y1 + g.y2) / 2); }
+    if (o.pc != null && P[o.pc]) return P[o.pc]; if (o.companyId) return P.find(x => x.companyId === o.companyId) || null; return null;
+  }
+  const areaOf = (z, o) => { const p = parcelAt(z, o); return p ? areas(z).find(a => a.pc.indexOf(p.id) >= 0) || null : null; };
+  function teamAt(z, o, unit) { const F = flS(z), a = areaOf(z, o), tm = a && a.t[unit || unitOf(o.kind)]; return { a, tm: tm && F.crew[tm] ? tm : null }; }
+  const gaps = z => { const L = []; areas(z).forEach(a => UN.forEach(u => { if (!a.t[u[0]]) L.push({ a, u: u[0] }); })); return L; };
+  const loose = z => { const s0 = new Set([].concat(...areas(z).map(a => a.pc))); return z.parcels.filter(p => !s0.has(p.id)); };
+  const waiting = z => z.faults.filter(f => !f.orderId && isOpenFault(f));
+
+  // ----- Arıza → iş emri: kayıt bir kişi adına değil platform adına açılır
+  function asRule(fn) { const w = S.person, n = S.db.seq; S.person = WHO; try { return fn(); } finally { S.person = w; for (const a of S.db.audit) { if (a.id < n) break; a.role = WHO; } } }
+  const vehOf = (F, tm) => (F.veh.find(v => v.team === tm && v.st === 'aktif') || {}).plate || '';
+  function give(z, f, auto) {
+    const F = flS(z), { a, tm } = teamAt(z, f); if (!tm || f.orderId) return null;
+    const run = () => { const w = createOrder(z, { title: KINDS[f.kind].label + ' arıza onarımı (' + f.id + ')', type: 'ariza', kind: f.kind, ref: f.segId, team: tm, priority: 'yuksek', due: addDays(1), faultId: f.id, pick: 1 }), dp = flDepot(z);
+      f.orderId = w.id; f.status = 'atandi'; w.veh = vehOf(F, tm); F.trail[w.id] = [{ st: 'alan', at: nowStr(), who: S.person, veh: w.veh, dev: '', x: dp.x, y: dp.y, note: a.name + ' · ' + tm }];
+      if (flRouteOn(z) && F.plans[tm]) flPlan(z, tm, true); return w; };
+    return auto ? asRule(run) : run();
+  }
+  let tmr = null;
+  { const _cf = createFault; createFault = function (z, o) { const f = _cf.apply(this, arguments); let w = null; try { w = give(z, f, true); } catch (e) { if (window.console) console.warn('alan', e); }
+    if (o && o.call && S.view === 'app') { clearTimeout(tmr); tmr = setTimeout(() => { if (w) toast(w.id + ' ' + t('açıldı ve') + ' ' + w.team + ' ' + t('ekibine gitti'), 'ok'); else toast(f.id + ': ' + t('bu alanda bu işe bakan ekip yok, iş operasyon merkezinde bekliyor'), 'warn'); }, 900); }
+    return f; }; }
+  // Ekip elle seçilmediyse iş emri de alanın ekibine gider (alan bilinmiyorsa birimin ilk ekibine)
+  const first = (z, k) => { flS(z); const u = FL_UNITS.find(x => x.key === unitOf(k)); return (u && u.teams[0]) || FL_TEAMS[0]; };
+  const pickFor = (z, o) => teamAt(z, o).tm || first(z, o.kind);
+  { const _co = createOrder; createOrder = function (z, o) { if (!o || o.pick || !z.parcels) return _co.apply(this, arguments); const tm = pickFor(z, o), w = _co.call(this, z, Object.assign({}, o, o.team ? { team: tm } : {})); w.team = tm; return w; }; }
+  { const _y = yzTriage; yzTriage = function (z, r) { const y = _y(z, r), u = r.fault ? unitOf(r.kind) : (FL_UNITS.find(x => x.name === y.unit) || {}).key || unitOf(r.kind), x = teamAt(z, r.fault || { companyId: (r.req || {}).companyId, kind: r.kind }, u);
+    y.unit = (FL_UNITS.find(q => q.key === u) || {}).name || y.unit; y.area = x.a; y.gap = !x.tm; y.team = x.tm || (FL_UNITS.find(q => q.key === u) || { teams: [] }).teams[0] || FL_TEAMS[0]; return y; }; }
+  { const _c = yzTriCell; yzTriCell = function (z, r) { const c = _c(z, r); if (c && r.yz && r.yz.gap) c.appendChild(h('div', { class: 'sagap' }, r.yz.area ? [h('span', { class: 'notr' }, r.yz.area.name), ': '] : null, h('span', null, r.yz.area ? 'bu işe bakan ekip seçilmemiş' : 'Bu yer hiçbir alana girmiyor'))); return c; }; }
+
+  // Arıza ekranındaki düğmeler
+  function faultBtn(z, f) { return h('button', { class: 'primary', onclick: () => { const w = give(z, f, false); if (w) { toast(w.id + ' · ' + w.team, 'ok'); render(); return; } const r = flIntake(z).find(x => x.fault === f); if (r) flDispatch(z, r); } }, 'İş emri oluştur ve ekibe ata'); }
+  { const _fa = faultActions; faultActions = function (z, f) { const A = _fa.apply(this, arguments), w = f.orderId && z.orders.find(x => x.id === f.orderId); if (w && isOpenFault(f) && can('orders', 'r')) A.splice(Math.min(1, A.length), 0, h('button', { onclick: () => flTrailDlg(z, w) }, 'İş emrini gör')); return A; }; }
+
+  // ----- Başka ekibe aktarma: gerekçe zorunlu
+  async function move(z, w) {
+    const F = flS(z), old = w.team, un = unitOf(w.kind), L = FL_TEAMS.filter(x => x !== old).sort((a, b) => (F.crew[b].unit === un) - (F.crew[a].unit === un)); if (!L.length) { toast('Başka ekip yok', 'err'); return; }
+    const v = await formDialog(t('Başka ekibe aktar') + ' · ' + w.id, [{ key: 'team', label: 'Yeni ekip', type: 'select', value: L[0], options: L.map(x => ({ value: x, label: x + ' · ' + t(F.crew[x].skill) + ' · ' + flOpenJobs(z, x).length + ' ' + t('açık iş') })) }, { key: 'why', label: 'Gerekçe', type: 'textarea', required: true }],
+      { submit: 'Aktar', live: () => h('p', { class: 'small muted' }, h('span', null, 'Şimdiki ekip'), ': ', h('b', { class: 'notr' }, old), w.status === 'devam' ? [' · ', h('span', null, 'işe başlamış; yeni ekip baştan kabul eder')] : null), check: x => String(x.why || '').trim().length < 5 ? t('Gerekçeyi yazın.') : null });
+    if (!v) return; const T = F.trail[w.id] = F.trail[w.id] || [], dp = flDepot(z); w.team = v.team; w.veh = vehOf(F, v.team); w.status = 'atandi'; const f = w.faultId && z.faults.find(x => x.id === w.faultId); if (f && isOpenFault(f)) f.status = 'atandi';
+    T.push({ st: 'aktar', at: nowStr(), who: S.person, veh: w.veh, dev: '', x: dp.x, y: dp.y, note: old + ' → ' + v.team + ' · ' + v.why.trim() }); audit('update', 'iş emri ' + w.id, 'ekip değişti: ' + old + ' → ' + v.team + ' · ' + v.why.trim(), z.code);
+    if (flRouteOn(z)) [old, v.team].forEach(x => { if (F.plans[x]) { if (flOpenJobs(z, x).length) flPlan(z, x, true); else delete F.plans[x]; } });
+    document.querySelectorAll('dialog.fldlg').forEach(d => d.close()); toast(w.id + ' ' + v.team + ' ' + t('ekibine aktarıldı'), 'ok'); render();
+  }
+  FL_STEP.push(['alan', 'Alanın ekibine kendiliğinden gitti', 'route'], ['aktar', 'Başka ekibe aktarıldı', 'users']);
+  // Yeni ekip adımlara baştan başlar
+  const steps = (z, w) => { const T = flTrail(z, w); let i = -1; T.forEach((e, j) => { if (['atama', 'alan', 'aktar'].indexOf(e.st) >= 0) i = j; }); return T.slice(i + 1); };
+  const how = (z, w) => { const e = flTrail(z, w).filter(x => ['atama', 'alan', 'aktar'].indexOf(x.st) >= 0).pop(); return !e ? 'Operasyon merkezi' : e.st === 'alan' ? 'Kendiliğinden' : e.st === 'aktar' ? 'Aktarıldı' : 'Operasyon merkezi'; };
+  { const _t = flTrailDlg; flTrailDlg = function (z, w) { _t(z, w); S.flSeen = w.id; const D = [...document.querySelectorAll('dialog.fldlg')].pop(); if (!D) return; const a = areaOf(z, w), f = w.faultId && z.faults.find(x => x.id === w.faultId), b = f && z.dy && z.dy[f.id];
+    const L = [a ? ['Sorumlu alan', h('b', { class: 'notr' }, a.name)] : null, ['Ekip', h('b', { class: 'notr' }, w.team)], ['Durum', h('b', null, (ORDER_ST.find(x => x[0] === w.status) || ['', ''])[1])], f ? ['Bildiren', h('b', null, h('span', null, f.channel), ' · ', h('span', { class: 'notr' }, f.caller || f.reporter))] : null, b && window.__dyLabel ? ['Dayanak', h('b', { class: 'notr' }, window.__dyLabel(b))] : null].filter(Boolean);
+    D.querySelector('.body').before(h('div', { class: 'sainfo' }, L.map(x => h('div', null, h('span', null, x[0]), x[1])))); if (mayMove() && isOpen(w)) D.querySelector('.row').prepend(h('button', { onclick: () => move(z, w) }, 'Başka ekibe aktar')); }; }
+  // Saha takip ekranında ekiplere giden arıza işleri
+  function sent(z) { const L = z.orders.filter(w => w.faultId && isOpen(w));
+    return [h('h3', { class: 'sp' }, 'Ekiplere giden arıza işleri'), table([{ label: 'İş emri', render: w => h('span', { class: 'mono' }, w.id) }, { label: 'Konu', render: w => h('div', null, h('b', null, KINDS[w.kind] ? KINDS[w.kind].label : w.title), h('div', { class: 'small muted' }, (z.faults.find(f => f.id === w.faultId) || {}).desc || '')) }, { label: 'Sorumlu alan', render: w => { const a = areaOf(z, w); return a ? h('span', { class: 'notr' }, a.name) : '—'; } },
+      { label: 'Ekip', render: w => h('b', { class: 'notr' }, w.team) }, { label: 'Nasıl gitti', render: w => h('span', null, how(z, w)) }, { label: 'Durum', render: w => badge((ORDER_ST.find(x => x[0] === w.status) || ['', ''])[1], w.status === 'devam' ? 'ps-devam' : 'ps-talep') },
+      { label: '', render: w => h('button', { onclick: () => flTrailDlg(z, w) }, 'İş emrini gör') }], L, 'Ekiplerde açık arıza işi yok')]; }
+  { const _r = render; render = function () { try { if (S.view === 'app' && S.zone && S.db.zones[S.zone] && S.db.zones[S.zone].fld) flS(S.db.zones[S.zone]); } catch (e) { /* bölge yok */ } const out = _r.apply(this, arguments);
+    try { if (S.page === 'orders' && S.zone && mayMove()) { const z = Z(); document.querySelectorAll('.kanban .wo').forEach(c => { const id = (c.querySelector('b.mono') || {}).textContent, w = z.orders.find(o => o.id === id); if (w && isOpen(w) && !c.querySelector('.saiz')) c.appendChild(h('button', { class: 'ghost small-btn saiz', onclick: () => move(z, w) }, 'Başka ekibe aktar')); }); } } catch (e) { /* pano süslemesi */ } return out; }; }
+
+  // ===== Alanlar ve ekipler ekranı
+  let D = null; // çizilen alan taslağı {id, name, pc:{}, t:{}}
+  const nextName = z => { const N = areas(z).map(a => a.name.toLowerCase()); for (let i = 0; i < 26; i++) { const n = 'Alan ' + String.fromCharCode(65 + i); if (N.indexOf(n.toLowerCase()) < 0) return n; } return 'Alan ' + (N.length + 1); };
+  const nextCol = z => PAL.find(c => !areas(z).some(a => a.c === c)) || PAL[areas(z).length % PAL.length];
+  const teamSel = (z, unit, cur, on) => h('select', { 'aria-label': t(unName(unit)) + ' · ' + t('Ekip'), class: cur ? '' : 'sared', onchange: ev => on(ev.target.value || null) }, h('option', { value: '' }, t('Ekip yok')), teamsOf(z, unit).map(x => h('option', { value: x, selected: x === cur ? true : null }, x + ' · ' + flS(z).crew[x].chief)));
+  async function flush(z, a) { const L = waiting(z).filter(f => { const x = teamAt(z, f); return x.tm && x.a === a; }); if (!L.length) return; if (!await confirmDialog(a.name + ': ' + L.length + ' ' + t('arıza ekip bekliyor. Şimdi ekibine gönderilsin mi?'), t('Ekibe gönder'))) return; L.forEach(f => give(z, f, false)); toast(L.length + ' ' + t('arıza ekibine gitti'), 'ok'); render(); }
+  function setTeam(z, a, unit, tm) { audit('update', 'alan ' + a.name, unName(unit) + ': ' + (a.t[unit] || 'ekip yok') + ' → ' + (tm || 'ekip yok'), z.code); a.t[unit] = tm; render(); if (tm) flush(z, a); }
+  async function rename(z, a) { const v = await formDialog(t('Alanın adı'), [{ key: 'n', label: 'Alan adı', required: true, value: a.name }], { check: x => bad(z, x.n, a.id) }); if (!v) return; audit('update', 'alan ' + a.name, 'yeni adı: ' + v.n.trim(), z.code); a.name = v.n.trim(); render(); }
+  const bad = (z, n, id) => { n = String(n || '').trim(); return !n ? t('Alan adını yazın.') : areas(z).some(a => a.id !== id && a.name.toLowerCase() === n.toLowerCase()) ? t('Bu adda bir alan var.') : null; };
+  async function drop(z, a) { if (!await confirmDialog(a.name + ' ' + t('silinsin mi? Parselleri alansız kalır; oradaki yeni arızalar operasyon merkezine düşer.'), t('Sil'))) return; const L = areas(z); L.splice(L.indexOf(a), 1); S.saSel = null; audit('delete', 'alan ' + a.name, a.pc.length + ' parsel', z.code); render(); }
+  function save(z) {
+    const L = areas(z), ids = Object.keys(D.pc).map(Number), m = bad(z, D.name, D.id) || (!ids.length ? t('Haritada en az bir parsel seçin.') : null); if (m) { toast(m, 'err'); return; }
+    const gone = []; L.forEach(a => { if (a.id === D.id) return; a.pc = a.pc.filter(i => !D.pc[i]); if (!a.pc.length) gone.push(a); }); gone.forEach(a => { L.splice(L.indexOf(a), 1); audit('delete', 'alan ' + a.name, 'bütün parselleri ' + D.name.trim() + ' alanına geçti', z.code); });
+    let a = L.find(x => x.id === D.id); const F = flS(z); if (!a) { a = { id: 'AL-' + (F.an = (F.an || L.length + 1) + 1), c: nextCol(z) }; L.push(a); audit('create', 'alan ' + D.name.trim(), ids.length + ' parsel', z.code); } else audit('update', 'alan ' + D.name.trim(), ids.length + ' parsel', z.code);
+    a.name = D.name.trim(); a.pc = ids; a.t = Object.assign({ elk: null, su: null, yol: null }, D.t); D = null; S.saSel = a.id; toast(a.name + ' ' + t('kaydedildi'), 'ok'); render(); flush(z, a);
+  }
+  const draft = (z, a) => { D = { z: z.code, id: a ? a.id : null, name: a ? a.name : nextName(z), pc: {}, t: a ? Object.assign({}, a.t) : { elk: null, su: null, yol: null } }; if (a) a.pc.forEach(i => { D.pc[i] = 1; }); };
+
+  function mapHero(z) {
+    const ed = mayEdit(), L = areas(z), G = gaps(z), LO = loose(z), wrap = h('div', { class: 'nbmapw' }), side = h('div', { class: 'nbside' }); if (D && (D.z !== z.code || !ed)) D = null; if (!L.some(a => a.id === S.saSel)) S.saSel = null;
+    let skip = false; const own = {}; L.forEach(a => a.pc.forEach(i => { own[i] = a; }));
+    const unitRow = (u, body) => h('div', { class: 'saun' }, icon(u[2], 18), h('b', { title: t(u[3]) }, u[1]), body);
+    const pick = p => { if (skip) return; if (D) { if (D.pc[p.id]) delete D.pc[p.id]; else D.pc[p.id] = 1; } else { const a = own[p.id]; S.saSel = a && a.id !== S.saSel ? a.id : null; } fill(p.id); };
+    // Basılı tutup çevreleme: çizginin içinde kalan parseller alana girer
+    const lasso = svg => { const pt = ev => { const m = svg.getScreenCTM(), q = svg.createSVGPoint(); q.x = ev.clientX; q.y = ev.clientY; return q.matrixTransform(m.inverse()); };
+      svg.addEventListener('pointerdown', ev => { if (ev.button) return; const P = [pt(ev)], ln = s('path', { class: 'salas' }); svg.appendChild(ln);
+        const mv = e => { P.push(pt(e)); ln.setAttribute('d', 'M' + P.map(q => q.x.toFixed(1) + ' ' + q.y.toFixed(1)).join('L') + 'Z'); };
+        const up = () => { window.removeEventListener('pointermove', mv); window.removeEventListener('pointerup', up); window.removeEventListener('pointercancel', up); ln.remove();
+          const X = P.map(q => q.x), Y = P.map(q => q.y); if (Math.max(...X) - Math.min(...X) < 12 && Math.max(...Y) - Math.min(...Y) < 12) return; skip = true; setTimeout(() => { skip = false; }, 0);
+          const inn = (x, y) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i].y > y) !== (P[j].y > y) && x < (P[j].x - P[i].x) * (y - P[i].y) / (P[j].y - P[i].y) + P[i].x) c = !c; return c; };
+          const hit = z.parcels.filter(p => inn(p.x + p.w / 2, p.y + p.h / 2)); hit.forEach(p => { D.pc[p.id] = 1; }); if (hit.length) fill(); };
+        window.addEventListener('pointermove', mv); window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up); }); };
+    const draw = () => { const sel = L.find(a => a.id === S.saSel), pad = 7;
+      const under = s('g', null, L.map(a => s('g', { opacity: D || (sel && sel !== a) ? 0.25 : 1 }, z.parcels.filter(p => own[p.id] === a).map(p => s('rect', { x: p.x - pad - 5, y: p.y - pad, width: p.w + 24 - 0 , height: p.h + pad * 2, rx: 9, fill: a.c, 'fill-opacity': 0.13 })))));
+      const over = s('g', null, L.map(a => { const Q = z.parcels.filter(p => own[p.id] === a).sort((p, q) => p.y - q.y || p.x - q.x)[0]; if (!Q) return null; const miss = UN.some(u => !a.t[u[0]]); return s('text', { class: 'salab notr', x: Q.x, y: Q.y - 9, fill: miss ? RED : a.c, opacity: D || (sel && sel !== a) ? 0.35 : 1 }, a.name + (miss ? ' (!)' : '')); }));
+      const svg = zoneMap(z, { label: 'Alan haritası', pick, under, over, parcel: p => { const a = own[p.id], on = D ? D.pc[p.id] : sel && a === sel; return { c: D ? (on ? '#ffffff' : a ? a.c : '#93a9bf') : a ? a.c : RED, cls: (on ? 'on' : '') + (!D && sel && !on ? ' dim' : '') + (D && !on ? ' quiet' : '') + (!a ? ' saout' : ''), aria: t('Parsel') + ' ' + p.code + ', ' + (a ? a.name : t('alansız')) + (D && on ? ', ' + t('seçili') : '') }; } });
+      if (D) { svg.classList.add('sadraw'); lasso(svg); }
+      wrap.replaceChildren(...(D ? [h('p', { class: 'sahint' }, 'Basılı tutup çevreleyin; tek parsel eklemek ya da çıkarmak için parsele basın')] : []), svg, h('div', { class: 'nbleg' }, D ? null : [L.slice(0, 8).map(a => h('span', { style: '--rc:' + a.c }, h('i'), h('span', { class: 'notr' }, a.name))), LO.length || G.length ? h('span', { style: '--rc:' + RED }, h('i'), 'Ekibi ya da alanı eksik') : null])); };
+    const card = a => { const go = () => { S.saSel = a.id; fill(); }; return h('button', { type: 'button', class: 'nbcard saar', style: '--cc:' + a.c, 'data-a': a.id, onclick: go }, h('span', { class: 'nbhd' }, h('b', { class: 'nbt notr' }, a.name), h('span', { class: 'nbout notr' }, a.pc.length + ' ' + t('parsel'))),
+      h('span', { class: 'satri' }, UN.map(u => h('span', { class: a.t[u[0]] ? '' : 'no', title: t(u[1]) }, icon(u[2], 15), h('span', { class: 'notr' }, a.t[u[0]] || t('Ekip yok')))))); };
+    const detail = a => { const jobs = z.orders.filter(w => isOpen(w) && w.faultId && areaOf(z, w) === a).length; return h('div', { class: 'nbcard nbdet', style: '--cc:' + a.c }, h('div', { class: 'nbhd' }, h('b', { class: 'nbt notr' }, a.name), xBtn(() => { S.saSel = null; fill(); })), facts([['Parsel', fmt(a.pc.length)], ['Açık arıza işi', fmt(jobs)]]),
+      h('div', { class: 'saform' }, UN.map(u => unitRow(u, ed ? teamSel(z, u[0], a.t[u[0]], v => setTeam(z, a, u[0], v)) : h('b', { class: 'notr' + (a.t[u[0]] ? '' : ' sano') }, a.t[u[0]] || t('Ekip yok'))))), h('p', { class: 'sanote' }, 'Değişiklik yeni arızalar için geçerlidir; açık işler şimdiki ekibinde kalır.'),
+      ed ? h('div', { class: 'nbacts' }, h('button', { class: 'primary', onclick: () => { draft(z, a); fill(); } }, 'Parselleri değiştir'), h('button', { onclick: () => rename(z, a) }, 'Adını değiştir'), h('button', { class: 'danger', onclick: () => drop(z, a) }, 'Sil')) : null); };
+    const form = () => { const n = Object.keys(D.pc).length, from = L.filter(a => a.id !== D.id).map(a => [a, a.pc.filter(i => D.pc[i]).length]).filter(x => x[1]);
+      return h('div', { class: 'nbcard nbdet', style: '--cc:#5cc6ff' }, h('div', { class: 'nbhd' }, h('b', { class: 'nbt' }, D.id ? 'Alanı yeniden çiz' : 'Yeni alan'), h('span', { class: 'nbout notr sacnt' }, n + ' ' + t('parsel seçili'))),
+        from.map(x => h('p', { class: 'sanote' }, h('span', { class: 'notr' }, x[0].name + ': ' + x[1] + ' '), h('span', null, x[1] === x[0].pc.length ? 'parselin hepsi bu alana geçer ve o alan silinir' : 'parsel bu alana geçer'))),
+        h('div', { class: 'saform' }, h('label', null, h('span', null, 'Alan adı'), h('input', { value: D.name, maxlength: 24, autocomplete: 'off', oninput: ev => { D.name = ev.target.value; } })), UN.map(u => unitRow(u, teamSel(z, u[0], D.t[u[0]], v => { D.t[u[0]] = v; fill(); })))),
+        h('div', { class: 'nbacts' }, h('button', { class: 'primary', onclick: () => save(z) }, 'Alanı kaydet'), n ? h('button', { onclick: () => { D.pc = {}; fill(); } }, 'Seçimi temizle') : null, h('button', { onclick: () => { D = null; fill(); } }, 'Vazgeç'))); };
+    const warn = () => { const W = waiting(z).filter(f => !teamAt(z, f).tm).length; return h('div', { class: 'nbcard sawarn', style: '--cc:' + RED, role: 'status' }, h('b', { class: 'nbt' }, icon('alert', 18), h('span', null, 'Ekibi olmayan yer var')),
+      G.slice(0, 4).map(g => h('button', { type: 'button', class: 'sagb', onclick: () => { S.saSel = g.a.id; D = null; fill(); } }, h('span', null, h('span', { class: 'notr' }, g.a.name), ' · ', h('span', null, unName(g.u))), ed ? h('small', null, 'Ekip seç') : icon('arrow', 14))), G.length > 4 ? h('small', { class: 'notr' }, '+' + (G.length - 4)) : null,
+      LO.length ? h('p', null, h('span', { class: 'notr' }, LO.length + ' '), h('span', null, 'parsel hiçbir alanda değil')) : null, h('p', null, 'Buralardaki arıza operasyon merkezine düşer.', W ? [' ', h('b', { class: 'notr' }, W + ' ' + t('arıza bekliyor'))] : null)); };
+    const fill = foc => { draw(); const a = L.find(x => x.id === S.saSel); btn.style.display = D ? 'none' : ''; side.replaceChildren(...(D ? [form()] : a ? [detail(a)] : [G.length || LO.length ? warn() : null, ...L.slice(0, 6).map(card), L.length > 6 ? h('details', { class: 'samore' }, h('summary', null, h('span', { class: 'notr' }, '+' + (L.length - 6) + ' '), h('span', null, 'alan daha')), L.slice(6).map(card)) : null, L.length ? null : h('div', { class: 'nbcard', style: '--cc:#5cc6ff' }, h('b', { class: 'nbt' }, 'Henüz alan yok'), h('p', { class: 'nbdesc' }, 'Alan çizilene kadar bütün arızalar operasyon merkezine düşer.'))].filter(Boolean)));
+      if (foc != null) { const e = wrap.querySelector('[data-p="' + foc + '"]'); if (e && document.activeElement === document.body) e.focus({ preventScroll: true }); } };
+    const btn = h('div', { class: 'satop' }, ed ? h('button', { class: 'primary', onclick: () => { S.saSel = null; draft(z); fill(); } }, icon('plus', 16), h('span', null, 'Alan çiz')) : null); fill();
+    return hero('Alanlar ve ekipler', 'Arıza kaydedilince iş emri açılır ve o alanın ekibine kendiliğinden gider', btn, h('div', { class: 'nbbody' }, wrap, side));
+  }
+
+  // ----- Ekipler
+  function teamHero(z) {
+    const F = flS(z), ed = mayEdit(), card = tm => { const c = F.crew[tm], A = F.area.filter(a => a.t[c.unit] === tm), n = flOpenJobs(z, tm).length;
+      return h('div', { class: 'nbcard satm', style: '--cc:' + { elk: '#ffc861', su: '#4fb4ff', yol: '#4fe0b0' }[c.unit], 'data-t': tm }, h('div', { class: 'nbhd' }, h('b', { class: 'nbt notr' }, tm), h('span', { class: 'nbout notr' }, n + ' ' + t('açık iş'))),
+        h('ul', null, c.members.map(m => h('li', null, icon(m.name === c.chief ? 'crown' : 'user', 14), h('span', { class: 'notr' }, m.name), m.name === c.chief ? h('small', null, 'Ekip şefi') : null))),
+        h('div', { class: 'satg' }, A.length ? A.map(a => h('button', { type: 'button', style: '--rc:' + a.c, onclick: () => { D = null; S.saSel = a.id; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); } }, h('i'), h('span', { class: 'notr' }, a.name))) : h('small', null, 'Bir alana verilmemiş')), ed ? h('div', { class: 'nbacts' }, h('button', { onclick: () => teamDlg(z, tm) }, 'Ekibi düzenle')) : null); };
+    return hero('Ekipler', 'Her ekip bir birime bağlıdır; şefini ve üyelerini buradan seçersiniz', ed ? h('div', { class: 'satop' }, h('button', { class: 'primary', onclick: () => teamDlg(z, null) }, icon('plus', 16), h('span', null, 'Ekip ekle'))) : null,
+      h('div', { class: 'sacols' }, UN.map(u => { const L = teamsOf(z, u[0]); return h('div', null, h('div', { class: 'sauh' }, icon(u[2], 20), h('div', null, h('b', null, u[1]), h('small', null, u[3]))), L.slice(0, 3).map(card), L.length > 3 ? h('details', { class: 'samore' }, h('summary', null, h('span', { class: 'notr' }, '+' + (L.length - 3) + ' '), h('span', null, 'ekip daha')), L.slice(3).map(card)) : null, L.length ? null : h('div', { class: 'nbcard sawarn', style: '--cc:' + RED }, h('p', null, 'Bu birimde ekip yok'))); })));
+  }
+  function teamDlg(z, tm) {
+    const F = flS(z), c = tm && F.crew[tm]; let mem = c ? c.members.map(m => Object.assign({}, m)) : [], chief = c ? c.chief : '';
+    const ppl = []; FL_TEAMS.forEach(x => F.crew[x].members.forEach(m => ppl.push({ name: m.name, user: m.user, tm: x }))); S.db.users.filter(u => u.zone === z.code && u.role === 'field' && u.active !== false).forEach(u => { if (!ppl.some(p => p.user === u.username)) ppl.push({ name: u.name.replace(/ \(Ekip-\d\)$/, ''), user: u.username, tm: null }); });
+    const err = h('div', { class: 'live' }), list = h('div', { class: 'samem' }), sel = h('select', { id: 'sa_add', 'aria-label': t('Kişi ekle') }), nw = h('input', { id: 'sa_new', placeholder: t('ya da yeni kişinin adı'), 'aria-label': t('ya da yeni kişinin adı'), autocomplete: 'off' });
+    const name = h('input', { id: 'sa_name', required: true, maxlength: 24, autocomplete: 'off', value: tm || 'Ekip-' + (Math.max(0, ...FL_TEAMS.map(x => +(x.match(/\d+/) || [0])[0])) + 1) }), unit = h('select', { id: 'sa_unit' }, UN.map(u => h('option', { value: u[0], selected: c && c.unit === u[0] ? true : null }, t(u[1]) + ' · ' + t(u[3]))));
+    const say = m => { err.replaceChildren(h('p', { class: 'msg err' }, m)); };
+    const paint = () => { if (!mem.some(m => m.name === chief)) chief = mem[0] ? mem[0].name : ''; list.replaceChildren(...(mem.length ? mem.map(m => h('div', { class: 'samr' }, h('label', null, h('input', { type: 'radio', name: 'sa_chief', checked: m.name === chief ? true : null, onchange: () => { chief = m.name; paint(); } }), h('span', { class: 'notr' }, m.name), m.name === chief ? h('small', null, 'Ekip şefi') : null), h('button', { type: 'button', class: 'ghost', 'aria-label': t('Çıkar') + ' ' + m.name, onclick: () => { mem = mem.filter(x => x !== m); paint(); } }, 'Çıkar'))) : [h('p', { class: 'small muted' }, 'Henüz üye yok')]));
+      sel.replaceChildren(h('option', { value: '' }, t('Listeden seçin')), ...ppl.filter(p => !mem.some(m => m.name === p.name)).map(p => h('option', { value: p.name }, p.name + (p.tm ? ' · ' + p.tm : '')))); };
+    const add = () => { const n = (nw.value.trim() || sel.value).replace(/\s+/g, ' '); if (!n) { say(t('Listeden bir kişi seçin ya da adını yazın.')); return; } if (mem.some(m => m.name.toLowerCase() === n.toLowerCase())) { say(t('Bu kişi zaten ekipte.')); return; } const p = ppl.find(x => x.name.toLowerCase() === n.toLowerCase()); mem.push(p ? { name: p.name, user: p.user } : { name: n }); nw.value = ''; err.replaceChildren(); paint(); };
+    const close = () => dlg.close();
+    const ok = () => { const n = name.value.trim(), u = unit.value; if (!n) return say(t('Ekip adını yazın.')); if (FL_TEAMS.some(x => x !== tm && x.toLowerCase() === n.toLowerCase())) return say(t('Bu adda bir ekip var.')); if (!mem.length) return say(t('Ekibe en az bir kişi ekleyin.'));
+      const used = tm ? F.area.filter(a => a.t[c.unit] === tm) : []; if (tm && u !== c.unit && used.length) return say(tm + ': ' + used.map(a => a.name).join(', ') + '. ' + t('Birimi değiştirmeden önce bu alanlara başka ekip seçin.'));
+      const from = {}; mem.forEach(m => { const p = ppl.find(x => x.name === m.name); if (p && p.tm && p.tm !== tm) from[p.tm] = (from[p.tm] || 0) + 1; }); const empty = Object.keys(from).find(x => F.crew[x].members.length <= from[x]); if (empty) return say(empty + ' ' + t('ekibi boş kalır; önce oraya başka kişi ekleyin.'));
+      Object.keys(from).forEach(x => { const q = F.crew[x]; q.members = q.members.filter(m => !mem.some(y => y.name === m.name)); if (!q.members.some(m => m.name === q.chief)) q.chief = q.members[0].name; });
+      if (tm && n !== tm) { F.crew[n] = F.crew[tm]; delete F.crew[tm]; if (F.plans[tm]) { F.plans[n] = F.plans[tm]; F.plans[n].team = n; delete F.plans[tm]; } z.orders.forEach(w => { if (w.team === tm) w.team = n; }); F.veh.forEach(v => { if (v.team === tm) v.team = n; }); F.area.forEach(a => UN.forEach(q => { if (a.t[q[0]] === tm) a.t[q[0]] = n; })); S.db.users.forEach(x => { if (x.zone === z.code && x.team === tm) x.team = n; }); if (S.flTeam === tm) S.flTeam = n; if (S.team === tm) S.team = n; }
+      mem.sort((a, b) => (b.name === chief) - (a.name === chief)); F.crew[n] = { chief, members: mem, skill: SKILL[u], unit: u }; const r = F.tm.find(x => x.n === tm); if (r) { r.n = n; r.u = u; } else F.tm.push({ n, u });
+      mem.forEach(m => { const x = m.user && S.db.users.find(q => q.username === m.user); if (x) x.team = n; }); audit(tm ? 'update' : 'create', 'ekip ' + n, unName(u) + ' · şef ' + chief + ' · ' + mem.length + ' kişi' + (tm && tm !== n ? ' · eski adı ' + tm : ''), z.code); flS(z); close(); toast(n + ' ' + t('kaydedildi'), 'ok'); render(); };
+    const del = async () => { const used = F.area.filter(a => a.t[c.unit] === tm), n = flOpenJobs(z, tm).length; if (used.length) return say(tm + ': ' + used.map(a => a.name).join(', ') + '. ' + t('Silmeden önce bu alanlara başka ekip seçin.')); if (n) return say(tm + ': ' + n + ' ' + t('açık iş var; önce başka ekibe aktarın.')); if (F.tm.length < 2) return say(t('Son ekip silinemez.')); if (c.members.some(m => m.user)) return say(t('Bu ekipte saha uygulamasını kullanan kişi var; önce onu başka ekibe alın.'));
+      close(); if (!await confirmDialog(tm + ' ' + t('silinsin mi? Eski iş kayıtları durur.'), t('Sil'))) return; F.tm = F.tm.filter(x => x.n !== tm); delete F.crew[tm]; delete F.plans[tm]; F.veh.forEach(v => { if (v.team === tm) v.team = null; }); audit('delete', 'ekip ' + tm, 'silindi', z.code); flS(z); render(); };
+    const dlg = h('dialog', { class: 'sadlg' }, h('h3', null, tm ? [h('span', null, 'Ekibi düzenle'), ' · ', h('span', { class: 'notr' }, tm)] : 'Yeni ekip'), h('label', { for: 'sa_name' }, 'Ekip adı'), name, h('label', { for: 'sa_unit' }, 'Birim'), unit,
+      h('label', null, 'Üyeler (şefi işaretleyin)'), list, h('div', { class: 'saadd' }, sel, nw, h('button', { type: 'button', onclick: add }, 'Kişi ekle')), err, h('div', { class: 'row' }, tm ? h('button', { type: 'button', class: 'danger sadel', onclick: del }, 'Ekibi sil') : null, h('button', { type: 'button', onclick: close }, 'Vazgeç'), h('button', { type: 'button', class: 'primary', onclick: ok }, 'Kaydet')));
+    nw.addEventListener('keydown', ev => { if (ev.key === 'Enter') { ev.preventDefault(); add(); } }); dlg.addEventListener('close', () => dlg.remove()); paint(); document.body.appendChild(dlg); if (dlg.showModal) dlg.showModal();
+  }
+  PAGES.alanlar = () => { const z = Z(); flS(z); return h('div', { class: 'olcpage lsoff sapage' }, mapHero(z), teamHero(z)); };
+
+  // ----- Menü: Saha takip ile aynı yetki, aynı sekme grubu
+  ICONS.alanlar = 'M4 5l6-2 5 2 5-2v15l-5 2-5-2-6 2zM10 3v15M15 5v15'; NAV_ICON.alanlar = 'alanlar';
+  { const i = NAV.findIndex(n => n[1] === 'dispatch'); NAV.splice(i + 1, 0, ['Operasyon', 'alanlar', 'dispatch', 'Alanlar ve ekipler']); } if (typeof ypRegroup === 'function') ypRegroup();
+  { const _mo = menuOK; menuOK = function (page) { return _mo(page === 'alanlar' ? 'dispatch' : page); }; }
+  RB_RULES.push({ k: 'alanekip', label: 'Ekibi olmayan alan', cond: 'Elektrik, su ya da yol ekibi seçilmemiş alan', thr: null, unit: '', to: ['zone_admin', 'dispatcher'], page: 'alanlar', tg: false, ev: 'order', run: z => z.fld && z.fld.area ? gaps(z).map(g => ({ key: g.a.id + g.u, text: g.a.name + ' · ' + t(unName(g.u)) + ': ' + t('Ekip yok') })) : [] });
+
+  const st = document.createElement('style'); st.id = 'saha-css'; st.textContent = `
+.nb .satop { display: flex; gap: 10px; } .nb .satop button, .sapage .nb .nbacts button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 16px; border-radius: 8px; } .nb .satop button.primary { background: #5cc6ff; color: #06203a; border-color: transparent; font-weight: 650; }
+.nb .nbpar.saout rect { stroke-dasharray: 6 5; stroke-width: 2.4; } .nb .salab { font-size: 15px; font-weight: 700; paint-order: stroke; stroke: #08203a; stroke-width: 5px; stroke-linejoin: round; pointer-events: none; }
+.nb .sahint { margin: 0 0 12px; padding: 10px 14px; border-radius: 8px; background: rgba(92,198,255,.16); color: #fff; }
+.nb svg.sadraw { cursor: crosshair; touch-action: none; user-select: none; -webkit-user-select: none; } .nb .salas { fill: rgba(92,198,255,.18); stroke: #fff; stroke-width: 2.5; stroke-dasharray: 7 5; pointer-events: none; }
+.nb button.saar { gap: 10px; cursor: pointer; border-radius: 12px; } .nb button.saar:hover { border-color: var(--cc); } .nb .saar .nbhd, .nb .satm .nbhd { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .nb .satri { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; font-size: .88rem; font-weight: 500; } .nb .satri > span { display: flex; align-items: center; gap: 6px; min-width: 0; } .nb .satri > span > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .nb .satri .no, .nb .sano { color: #ffa79f; font-weight: 700; } .nb .satri svg { flex: none; }
+.nb .sawarn { gap: 8px; background: linear-gradient(165deg, rgba(120,38,40,.72), rgba(60,20,34,.86)); border-color: ${RED}; } .nb .sawarn .nbt { display: flex; align-items: center; gap: 8px; } .nb .sawarn p { margin: 0; color: #ffe1de; font-size: .92rem; } .nb button.sagb { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,.34); background: rgba(255,255,255,.1); color: #fff; font: inherit; font-weight: 600; box-shadow: none; cursor: pointer; } .nb button.sagb:hover { background: rgba(255,255,255,.2); } .nb .sagb small { color: #ffe1de; font-weight: 500; font-size: .86rem; }
+.nb .saform { display: grid; grid-template-columns: 20px auto minmax(0, 1fr); gap: 12px 10px; align-items: center; margin-top: 14px; } .nb .saform label { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; color: #cfe2f0; } .nb .saun { display: contents; } .nb .saun b { color: #fff; } .nb .saun > b:last-child { text-align: right; }
+.nb .saform select, .nb .saform input { width: 100%; min-height: 44px; padding: 8px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.34); background-color: #0c2c4c; color: #fff; font: inherit; } .nb .saform select.sared { border-color: ${RED}; color: #ffc4be; } .nb .saform select option { background: #0c2c4c; color: #fff; } .nb .sanote { margin: 12px 0 0; color: #cfe2f0; font-size: .86rem; } .nb .sacnt { white-space: nowrap; }
+.nb .sacols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 16px; align-items: start; } .nb .sacols > div { display: flex; flex-direction: column; gap: 12px; min-width: 0; } .nb .sauh { display: flex; align-items: center; gap: 10px; color: #fff; min-height: 44px; } .nb .sauh small { display: block; color: #a9cbe4; font-size: .84rem; } .nb .satm { border-radius: 12px; }
+.nb .satm ul { list-style: none; margin: 10px 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: .92rem; } .nb .satm li { display: flex; align-items: center; gap: 8px; } .nb .satm li small, .nb .satg small { color: #a9cbe4; font-size: .84rem; } .nb .satg { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 44px; } .nb .satg button { display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(255,255,255,.24); background: rgba(255,255,255,.06); color: #fff; font: inherit; font-size: .88rem; box-shadow: none; cursor: pointer; } .nb .satg i { width: 11px; height: 11px; border-radius: 3px; background: var(--rc); }
+.nb .samore { display: flex; flex-direction: column; gap: 12px; } .nb .samore summary { min-height: 44px; display: flex; align-items: center; gap: 5px; color: #cfe2f0; cursor: pointer; } .nb .samore > .nbcard { margin-bottom: 12px; width: 100%; }
+dialog.sadlg { width: min(600px, 94vw); } .sadlg > label { display: block; margin: 14px 0 6px; font-weight: 600; } .sadlg > input, .sadlg > select { width: 100%; } .samem { border: 1px solid var(--line); border-radius: 8px; max-height: 260px; overflow: auto; } .samem > p { margin: 0; padding: 12px; } .samr { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 8px 4px 12px; border-top: 1px solid var(--line); } .samr:first-child { border-top: 0; } .samr label { display: flex; align-items: center; gap: 10px; flex: 1; min-height: 44px; margin: 0; cursor: pointer; } .samr input { width: 20px; height: 20px; min-height: 0; flex: none; margin: 0; } .samr small { color: var(--muted); }
+.saadd { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 10px; } .saadd > * { min-width: 0; min-height: 44px; } .sadlg .sadel { margin-right: auto; } @media (max-width: 620px) { .saadd { grid-template-columns: 1fr; } }
+.sainfo { display: flex; flex-wrap: wrap; gap: 10px 26px; margin: 4px 0 12px; } .sainfo div { display: flex; flex-direction: column; gap: 2px; } .sainfo div > span { color: var(--muted); font-size: .84rem; } .sagap { color: var(--bad, #c0392b); font-weight: 600; font-size: .86rem; } .wo .saiz { margin-top: 6px; }
+@media (max-width: 1080px) { .nb .sacols { grid-template-columns: minmax(0, 1fr); } }`;
+  document.head.appendChild(st);
+  const TR185 = {
+    'Alanlar ve ekipler': ['Areas and crews', 'Участки и бригады', 'Uchastkalar va brigadalar'],
+    'Arıza kaydedilince iş emri açılır ve o alanın ekibine kendiliğinden gider': ['When a fault is recorded, a work order opens and goes to that area’s crew automatically', 'При регистрации аварии наряд открывается и автоматически уходит бригаде этого участка', 'Nosozlik qayd etilganda ish buyrugʻi ochiladi va shu uchastka brigadasiga oʻzi boradi'],
+    'Su, kanalizasyon ve yağmur suyu': ['Water, sewerage and stormwater', 'Вода, канализация и ливнёвка', 'Suv, kanalizatsiya va yomgʻir suvi'],
+    'Yol': ['Roads', 'Дороги', 'Yoʻl'],
+    'Yol, gaz, fiber ve genel bakım': ['Roads, gas, fibre and general upkeep', 'Дороги, газ, оптика и общее обслуживание', 'Yoʻl, gaz, optika va umumiy xizmat'],
+    'açıldı ve': ['opened and sent to', 'открыт и передан бригаде', 'ochildi va'],
+    'ekibine gitti': [' ', ' ', 'brigadasiga bordi'],
+    'bu alanda bu işe bakan ekip yok, iş operasyon merkezinde bekliyor': ['no crew handles this kind of job in this area; it is waiting at the operations centre', 'на этом участке нет бригады для такой работы; заявка ждёт в операционном центре', 'bu uchastkada bunday ish uchun brigada yoʻq, ish operatsiya markazida kutmoqda'],
+    'bu işe bakan ekip seçilmemiş': ['no crew chosen for this kind of job', 'бригада для такой работы не выбрана', 'bunday ish uchun brigada tanlanmagan'],
+    'Bu yer hiçbir alana girmiyor': ['This place is not in any area', 'Это место не входит ни в один участок', 'Bu joy hech bir uchastkaga kirmaydi'],
+    'İş emrini gör': ['View work order', 'Открыть наряд', 'Ish buyrugʻini koʻrish'],
+    'Başka ekip yok': ['There is no other crew', 'Другой бригады нет', 'Boshqa brigada yoʻq'],
+    'Başka ekibe aktar': ['Move to another crew', 'Передать другой бригаде', 'Boshqa brigadaga oʻtkazish'],
+    'Yeni ekip': ['New crew', 'Новая бригада', 'Yangi brigada'],
+    'Şimdiki ekip': ['Current crew', 'Текущая бригада', 'Hozirgi brigada'],
+    'işe başlamış; yeni ekip baştan kabul eder': ['already started; the new crew accepts it from the beginning', 'работа уже начата; новая бригада принимает её заново', 'ish boshlangan; yangi brigada boshidan qabul qiladi'],
+    'Gerekçeyi yazın.': ['Write the reason.', 'Напишите причину.', 'Sababini yozing.'],
+    'ekibine aktarıldı': [': moved to this crew', ': передано этой бригаде', 'brigadasiga oʻtkazildi'],
+    'Alanın ekibine kendiliğinden gitti': ['Sent to the area’s crew automatically', 'Автоматически передано бригаде участка', 'Uchastka brigadasiga oʻzi bordi'],
+    'Başka ekibe aktarıldı': ['Moved to another crew', 'Передано другой бригаде', 'Boshqa brigadaga oʻtkazildi'],
+    'Kendiliğinden': ['Automatically', 'Автоматически', 'Oʻzi'],
+    'Aktarıldı': ['Moved', 'Передано', 'Oʻtkazildi'],
+    'Ekiplere giden arıza işleri': ['Fault jobs with the crews', 'Аварийные работы у бригад', 'Brigadalardagi nosozlik ishlari'],
+    'Nasıl gitti': ['How it was sent', 'Как передано', 'Qanday bordi'],
+    'Ekiplerde açık arıza işi yok': ['The crews have no open fault jobs', 'У бригад нет открытых аварийных работ', 'Brigadalarda ochiq nosozlik ishi yoʻq'],
+    'Ekip yok': ['No crew', 'Нет бригады', 'Brigada yoʻq'],
+    'arıza ekip bekliyor. Şimdi ekibine gönderilsin mi?': ['fault(s) waiting for a crew. Send to the crew now?', 'авар. ждут бригаду. Передать бригаде сейчас?', 'ta nosozlik brigada kutmoqda. Hozir brigadaga yuborilsinmi?'],
+    'Ekibe gönder': ['Send to crew', 'Передать бригаде', 'Brigadaga yuborish'],
+    'arıza ekibine gitti': ['fault(s) sent to the crew', 'авар. передано бригаде', 'ta nosozlik brigadaga bordi'],
+    'Alanın adı': ['Area name', 'Название участка', 'Uchastka nomi'],
+    'Sorumlu alan': ['Responsible area', 'Участок', 'Uchastka'],
+    'Alan adı': ['Area name', 'Название участка', 'Uchastka nomi'],
+    'Alan adını yazın.': ['Write the area name.', 'Напишите название участка.', 'Uchastka nomini yozing.'],
+    'Bu adda bir alan var.': ['An area with this name already exists.', 'Участок с таким названием уже есть.', 'Bunday nomli uchastka bor.'],
+    'silinsin mi? Parselleri alansız kalır; oradaki yeni arızalar operasyon merkezine düşer.': ['— delete it? Its plots will have no area; new faults there go to the operations centre.', '— удалить? Участки земли останутся без закрепления; новые аварии там пойдут в операционный центр.', 'oʻchirilsinmi? Yer uchastkalari biriktirilmay qoladi; u yerdagi yangi nosozliklar operatsiya markaziga tushadi.'],
+    'Haritada en az bir parsel seçin.': ['Choose at least one plot on the map.', 'Выберите на карте хотя бы один участок земли.', 'Xaritada kamida bitta yer uchastkasini tanlang.'],
+    'Alan haritası': ['Area map', 'Карта участков', 'Uchastkalar xaritasi'],
+    'alansız': ['no area', 'без участка', 'uchastkasiz'],
+    'seçili': ['selected', 'выбрано', 'tanlangan'],
+    'Basılı tutup çevreleyin; tek parsel eklemek ya da çıkarmak için parsele basın': ['Press, hold and draw around the plots; click a plot to add or remove it', 'Удерживайте и обведите нужное место; чтобы добавить или убрать один участок земли, нажмите на него', 'Bosib turib atrofini chizing; bitta yerni qoʻshish yoki olib tashlash uchun ustiga bosing'],
+    'Ekibi ya da alanı eksik': ['Crew or area missing', 'Не хватает бригады или участка', 'Brigada yoki uchastka yetishmaydi'],
+    'Açık arıza işi': ['Open fault jobs', 'Открытые аварийные работы', 'Ochiq nosozlik ishlari'],
+    'Değişiklik yeni arızalar için geçerlidir; açık işler şimdiki ekibinde kalır.': ['The change applies to new faults; open jobs stay with their current crew.', 'Изменение действует для новых аварий; открытые работы остаются у текущей бригады.', 'Oʻzgarish yangi nosozliklar uchun amal qiladi; ochiq ishlar hozirgi brigadada qoladi.'],
+    'Parselleri değiştir': ['Change plots', 'Изменить границы', 'Yerlarni oʻzgartirish'],
+    'Adını değiştir': ['Rename', 'Переименовать', 'Nomini oʻzgartirish'],
+    'Alanı yeniden çiz': ['Redraw the area', 'Перерисовать участок', 'Uchastkani qayta chizish'],
+    'Yeni alan': ['New area', 'Новый участок', 'Yangi uchastka'],
+    'parsel seçili': ['plots selected', 'выбрано', 'ta yer tanlandi'],
+    'parselin hepsi bu alana geçer ve o alan silinir': ['plots — all of them move here and that area is deleted', '— все переходят сюда, а тот участок удаляется', 'ta yerning hammasi shu uchastkaga oʻtadi va u uchastka oʻchiriladi'],
+    'parsel bu alana geçer': ['plots move to this area', '— переходят в этот участок', 'ta yer shu uchastkaga oʻtadi'],
+    'Alanı kaydet': ['Save area', 'Сохранить участок', 'Uchastkani saqlash'],
+    'Seçimi temizle': ['Clear selection', 'Сбросить выбор', 'Tanlovni tozalash'],
+    'Ekibi olmayan yer var': ['Some places have no crew', 'Есть места без бригады', 'Brigadasiz joy bor'],
+    'Ekip seç': ['Choose crew', 'Выбрать бригаду', 'Brigada tanlash'],
+    'parsel hiçbir alanda değil': ['plots are not in any area', '— не входят ни в один участок', 'ta yer hech bir uchastkada emas'],
+    'Buralardaki arıza operasyon merkezine düşer.': ['Faults there go to the operations centre.', 'Аварии там идут в операционный центр.', 'U yerdagi nosozliklar operatsiya markaziga tushadi.'],
+    'arıza bekliyor': ['fault(s) waiting', 'авар. ждут', 'ta nosozlik kutmoqda'],
+    'alan daha': ['more areas', 'участков ещё', 'ta uchastka yana'],
+    'ekip daha': ['more crews', 'бригад ещё', 'ta brigada yana'],
+    'Henüz alan yok': ['No areas yet', 'Участков пока нет', 'Hali uchastka yoʻq'],
+    'Alan çizilene kadar bütün arızalar operasyon merkezine düşer.': ['Until an area is drawn, all faults go to the operations centre.', 'Пока участки не нарисованы, все аварии идут в операционный центр.', 'Uchastka chizilguncha barcha nosozliklar operatsiya markaziga tushadi.'],
+    'Alan çiz': ['Draw area', 'Нарисовать участок', 'Uchastka chizish'],
+    'Bir alana verilmemiş': ['Not assigned to an area', 'Не закреплена за участком', 'Uchastkaga biriktirilmagan'],
+    'Ekibi düzenle': ['Edit crew', 'Изменить бригаду', 'Brigadani tahrirlash'],
+    'Her ekip bir birime bağlıdır; şefini ve üyelerini buradan seçersiniz': ['Each crew belongs to one unit; choose its leader and members here', 'Каждая бригада относится к одной службе; здесь выбираются бригадир и состав', 'Har bir brigada bitta boʻlimga tegishli; boshligʻi va aʼzolarini shu yerda tanlaysiz'],
+    'Ekip ekle': ['Add crew', 'Добавить бригаду', 'Brigada qoʻshish'],
+    'Bu birimde ekip yok': ['This unit has no crew', 'В этой службе нет бригады', 'Bu boʻlimda brigada yoʻq'],
+    'Kişi ekle': ['Add person', 'Добавить', 'Qoʻshish'],
+    'ya da yeni kişinin adı': ['or a new person’s name', 'или имя нового человека', 'yoki yangi xodim ismi'],
+    'Henüz üye yok': ['No members yet', 'Пока никого нет', 'Hali aʼzo yoʻq'],
+    'Listeden seçin': ['Choose from list', 'Выберите из списка', 'Roʻyxatdan tanlang'],
+    'Listeden bir kişi seçin ya da adını yazın.': ['Choose a person from the list or write a name.', 'Выберите человека из списка или напишите имя.', 'Roʻyxatdan kishini tanlang yoki ismini yozing.'],
+    'Bu kişi zaten ekipte.': ['This person is already in the crew.', 'Этот человек уже в бригаде.', 'Bu kishi allaqachon brigadada.'],
+    'Ekip adını yazın.': ['Write the crew name.', 'Напишите название бригады.', 'Brigada nomini yozing.'],
+    'Bu adda bir ekip var.': ['A crew with this name already exists.', 'Бригада с таким названием уже есть.', 'Bunday nomli brigada bor.'],
+    'Ekibe en az bir kişi ekleyin.': ['Add at least one person to the crew.', 'Добавьте в бригаду хотя бы одного человека.', 'Brigadaga kamida bir kishi qoʻshing.'],
+    'Birimi değiştirmeden önce bu alanlara başka ekip seçin.': ['Choose another crew for these areas before changing the unit.', 'Прежде чем менять службу, выберите для этих участков другую бригаду.', 'Boʻlimni oʻzgartirishdan oldin bu uchastkalarga boshqa brigada tanlang.'],
+    'ekibi boş kalır; önce oraya başka kişi ekleyin.': ['would be left empty; add someone else there first.', 'останется пустой; сначала добавьте туда другого человека.', 'brigadasi boʻsh qoladi; avval u yerga boshqa kishi qoʻshing.'],
+    'Silmeden önce bu alanlara başka ekip seçin.': ['Choose another crew for these areas before deleting.', 'Перед удалением выберите для этих участков другую бригаду.', 'Oʻchirishdan oldin bu uchastkalarga boshqa brigada tanlang.'],
+    'açık iş var; önce başka ekibe aktarın.': ['open jobs; move them to another crew first.', 'открытых работ; сначала передайте их другой бригаде.', 'ta ochiq ish bor; avval boshqa brigadaga oʻtkazing.'],
+    'Son ekip silinemez.': ['The last crew cannot be deleted.', 'Последнюю бригаду удалить нельзя.', 'Oxirgi brigadani oʻchirib boʻlmaydi.'],
+    'Bu ekipte saha uygulamasını kullanan kişi var; önce onu başka ekibe alın.': ['Someone in this crew uses the field app; move them to another crew first.', 'В этой бригаде есть пользователь полевого приложения; сначала переведите его в другую бригаду.', 'Bu brigadada dala ilovasidan foydalanuvchi bor; avval uni boshqa brigadaga oʻtkazing.'],
+    'silinsin mi? Eski iş kayıtları durur.': ['— delete it? Past job records are kept.', '— удалить? Старые записи о работах сохранятся.', 'oʻchirilsinmi? Eski ish yozuvlari saqlanadi.'],
+    'Ekip adı': ['Crew name', 'Название бригады', 'Brigada nomi'],
+    'Üyeler (şefi işaretleyin)': ['Members (mark the leader)', 'Состав (отметьте бригадира)', 'Aʼzolar (boshligʻini belgilang)'],
+    'Ekibi sil': ['Delete crew', 'Удалить бригаду', 'Brigadani oʻchirish'],
+    'Ekibi olmayan alan': ['Area without a crew', 'Участок без бригады', 'Brigadasiz uchastka'],
+    'Elektrik, su ya da yol ekibi seçilmemiş alan': ['Area with no electricity, water or roads crew chosen', 'Участок, где не выбрана бригада по электричеству, воде или дорогам', 'Elektr, suv yoki yoʻl brigadasi tanlanmagan uchastka'],
+    'E ve numara: ekip araçları': ['E and number: crew vehicles', 'E и номер: машины бригад', 'E va raqam: brigada mashinalari'],
+    'Arıza kaydedilince iş emri açılır ve alanın ekibine kendiliğinden gider. Ekibi olmayan alandaki arızalar ve firma talepleri aşağıda atanmayı bekler.': ['When a fault is recorded, a work order opens and goes to the area’s crew automatically. Faults in areas without a crew, and company requests, wait below to be assigned.', 'При регистрации аварии наряд открывается и автоматически уходит бригаде участка. Аварии на участках без бригады и заявки компаний ждут назначения ниже.', 'Nosozlik qayd etilganda ish buyrugʻi ochiladi va uchastka brigadasiga oʻzi boradi. Brigadasiz uchastkadagi nosozliklar va korxona soʻrovlari quyida biriktirishni kutadi.'],
+    'İş emri açmak için Operasyon menüsünde "İş emirleri" ya da "Saha takip" ekranına gidin. Arızanın iş emri kendiliğinden açılır ve alanın ekibine gider; alanları ve ekipleri "Alanlar ve ekipler" ekranında düzenlersiniz.': ['To open a work order, go to “Work orders” or “Field tracking”. A fault’s work order opens automatically and goes to the area’s crew; edit areas and crews on the “Areas and crews” screen.', 'Чтобы открыть наряд, перейдите в «Наряды» или «Полевой контроль». Наряд по аварии открывается сам и уходит бригаде участка; участки и бригады меняются на экране «Участки и бригады».', 'Ish buyrugʻi ochish uchun «Ish buyruqlari» yoki «Dala nazorati» ekraniga oʻting. Nosozlik boʻyicha ish buyrugʻi oʻzi ochiladi va uchastka brigadasiga boradi; uchastka va brigadalarni «Uchastkalar va brigadalar» ekranida tahrirlaysiz.'],
+    'Operasyon merkezi: arıza alanın ekibine kendiliğinden gider': ['Operations centre: a fault goes to the area’s crew automatically', 'Операционный центр: авария сама уходит бригаде участка', 'Operatsiya markazi: nosozlik uchastka brigadasiga oʻzi boradi'],
+    'Arıza kaydedilince iş emri açılır ve o alanın ekibine düşer. Operasyon merkezi izler, gerekirse gerekçe yazarak başka ekibe aktarır.': ['When a fault is recorded, a work order opens for that area’s crew. The operations centre follows it and, if needed, moves it to another crew with a written reason.', 'При регистрации аварии наряд открывается для бригады этого участка. Операционный центр следит и при необходимости передаёт его другой бригаде с указанием причины.', 'Nosozlik qayd etilganda ish buyrugʻi shu uchastka brigadasiga ochiladi. Operatsiya markazi kuzatadi va kerak boʻlsa sababini yozib boshqa brigadaga oʻtkazadi.'],
+    'İşin ekibe gittiğini gör': ['See that the job reached the crew', 'Убедитесь, что работа ушла бригаде', 'Ish brigadaga borganini koʻring'],
+    'Arıza ve talepler listesinde az önce açılan arızanın satırında “İş emrini gör” düğmesine bas. Açılan pencerede ekibin Ekip-1 olduğuna bak ve pencereyi kapat.': ['In Faults and requests, press “View work order” on the row of the fault you just opened. Check that the crew is Ekip-1, then close the window.', 'В «Аварии и заявки» нажмите «Открыть наряд» в строке только что открытой аварии. Проверьте, что бригада — Ekip-1, и закройте окно.', '«Nosozliklar va soʻrovlar» roʻyxatida hozir ochilgan nosozlik qatorida «Ish buyrugʻini koʻrish» tugmasini bosing. Brigada Ekip-1 ekanini tekshiring va oynani yoping.'],
+    'Arıza kaydedilince iş emri kendiliğinden açılır ve arızanın olduğu alanın ekibine gider. Operasyon merkezi yalnız gerektiğinde, gerekçe yazarak başka ekibe aktarır.': ['When a fault is recorded, the work order opens automatically and goes to the crew of the area where the fault is. The operations centre moves it to another crew only when needed, with a written reason.', 'При регистрации аварии наряд открывается сам и уходит бригаде участка, где она произошла. Операционный центр передаёт его другой бригаде только при необходимости, указав причину.', 'Nosozlik qayd etilganda ish buyrugʻi oʻzi ochiladi va nosozlik joylashgan uchastka brigadasiga boradi. Operatsiya markazi faqat kerak boʻlganda, sababini yozib, boshqa brigadaga oʻtkazadi.'],
+    'Satır en üstte, durumu “Ekip atandı”. “Başka ekibe aktar”a basma.': ['The row is at the top with status “Crew assigned”. Do not press “Move to another crew”.', 'Строка вверху, статус «Бригада назначена». Не нажимайте «Передать другой бригаде».', 'Qator eng yuqorida, holati «Brigada biriktirildi». «Boshqa brigadaga oʻtkazish»ni bosmang.'],
+    'İş Ekip-1’de değil. Bu senaryodaki saha ekibi Ekip-1; “Adımı yeniden dene” ile geri al.': ['The job is not with Ekip-1. The crew in this scenario is Ekip-1; use “Retry step” to undo.', 'Работа не у Ekip-1. В этом сценарии бригада — Ekip-1; нажмите «Повторить шаг».', 'Ish Ekip-1 da emas. Bu ssenariydagi brigada Ekip-1; «Qadamni qayta urinish» bilan qaytaring.'],
+    'İş emri Ekip-1’de. Kimse elle atamadı; alanın elektrik ekibi olduğu için kendiliğinden gitti.': ['The work order is with Ekip-1. Nobody assigned it by hand; it went there because Ekip-1 is the area’s electrical crew.', 'Наряд у Ekip-1. Никто не назначал его вручную: он ушёл сам, потому что это бригада электриков участка.', 'Ish buyrugʻi Ekip-1 da. Hech kim qoʻlda biriktirmadi; uchastkaning elektr brigadasi boʻlgani uchun oʻzi bordi.']
+  }; Object.keys(TR185).forEach(k => { if (!I18N[k]) I18N[k] = TR185[k]; }); if (typeof TC !== 'undefined' && TC.clear) TC.clear();
+  // Önizleme kopyası bu sayfayla açılsın (önizleme kısayolu bu bloktan önce çalışıyor)
+  try { if (typeof AK_PREVIEW === 'string' && S.userId && !(((window.location && window.location.hash) || '').replace(/^#/, ''))) { const pg = AK_PREVIEW.split('~')[1]; if (pg && S.page !== pg && pageOK(pg)) S.page = pg; } } catch (e) { /* sessiz */ }
+  return { def, tag, opts, pickFor, faultBtn, sent, steps, first, areaOf, teamAt, areas };
+})();
 
 fbInit();
 applyDocLang();

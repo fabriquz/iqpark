@@ -927,3 +927,10 @@ fabriq: "gelen ekrana göre ansayfanı dijitalize et". Örnek: İQOSTİM projesi
 - "Bölge kartları" sayfasını Operatör sürümünde hiçbir hesap görmüyor (önceden de böyle).
 - Kod: iqpark/rapor-v184/build.py (taban ortak-v183/index.html). Test: 43 hesap, 682 ekran, hata 0, taşma 0 (1180, 1440); menüden ulaşılan sayfalar v183 ile aynı; dört dil; açık tema. Ekran: 208.
 - Aynı önizlemeye eklendi (fabriq 30.12: "soldaki ve üstteki menüleri ayırmak için koyduğun kutucuklar büyük"): "Bölge içi yönetim" ve "Firma ve saha işleri" etiketleri kutusuz, simgesiz tek satır; alt yazı üzerine gelince çıkar, üst şerit inceldi. Test: 43 hesap, 682 ekran (1180), hata 0. Ekran: 209.
+
+## v185 · 31.12.2026 · Saha takip S1: Alanlar ve atama (CANLIDA, fabriq kart: "Al"; ana artifact 1798676404-3516, Vercel main)
+- Yeni sekme "Alanlar ve ekipler" (Saha takip'in yanında, anahtar `alanlar`, yetki `dispatch`): haritada basılı tutup alan çizilir ya da parsel parsel seçilir; her alana elektrik, su, yol ekibi verilir; ekip eklenir, şefi, üyeleri ve birimi seçilir. Ekibi olmayan alan kırmızı.
+- Arıza (firma, telefon, şebeke ölçümü) kaydedilince iş emri açılır ve o alanın ekibine gider; alanın o işe bakan ekibi yoksa Saha takip'te operasyon merkezini bekler. Gaz ve fiber yol ekibine gider. Başka ekibe aktarma gerekçeyle; iz ve denetim kaydına düşer, yeni ekip adımlara baştan başlar.
+- Düzeldi: arıza ekranında her işin Ekip-1'e gitmesi; ekip listelerinin 3 ekiple sabit olması; dayanak satırının tablo sütunlarını kaydırması.
+- "Arızadan kapanışa" simülasyonunun 2. adımı, tur ve yardım metni yeni akışa uyarlandı.
+- Kayıt: z.fld.area, z.fld.tm. Kod: iqpark/saha-v185/ (build.py, saha-blok.js, saha-ceviri.js, e2e.js, sim.js; taban rapor-v184). Test: 43 hesap, 687 ekran, js hatası 0, taşma 0 (1440 tr, 1180 ru, 1440 en açık tema); uçtan uca akışlar ve simülasyon senaryosu geçti. Ekran: 211, 212.
